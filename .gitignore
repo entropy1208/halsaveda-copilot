@@ -9,14 +9,18 @@ __pycache__/
 *$py.class
 *.so
 .Python
+
+# Virtual environments
 venv/
 env/
 ENV/
+.venv/
+my_venv/
 
-# Data files (large, can regenerate)
+# Data files (large, regenerable scraped/embedded outputs)
+data/
 backend/data/
-*.json
-!backend/requirements.txt
+backend/ingestion/data/
 
 # IDE
 .vscode/
@@ -37,9 +41,5 @@ yarn-error.log*
 
 # Testing
 .pytest_cache/
-coverage/
 .coverage
-data/stats.json
-my_venv/
-my_venv/
-data/
+coverage/
