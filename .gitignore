@@ -40,3 +40,6 @@ yarn-error.log*
 coverage/
 .coverage
 data/stats.json
+my_venv/
+my_venv/
+data/
