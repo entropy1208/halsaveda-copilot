@@ -1,0 +1,229 @@
+{
+  "n_questions": 34,
+  "mean_faithfulness": 0.891,
+  "fully_faithful": 24,
+  "flagged": 10,
+  "per_question": [
+    {
+      "question": "What should I do if my tinnitus is bothering me, especially when it's quiet?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, including suggestions for managing tinnitus and the importance of seeking professional help."
+    },
+    {
+      "question": "What are the main types of blood vessels in the body and how do they work?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER about the types of blood vessels and their functions are supported by the CONTEXT, which describes the roles of arteries, veins, and capillaries in the circulatory system."
+    },
+    {
+      "question": "Where can I find support or guidelines for managing panic disorder in Sweden?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, including the mention of national guidelines, therapy options, support organizations, support lines, and emergency support."
+    },
+    {
+      "question": "What could be causing my neck and shoulder pain?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [],
+      "reasoning": "The claims in the ANSWER are supported by the CONTEXT, which discusses psychological factors, muscle tension, inflammation, injuries, chronic conditions, and practical steps for managing pain."
+    },
+    {
+      "question": "What types of jobs should I avoid if I have eczema?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, which discusses the types of jobs to avoid for individuals with eczema and the reasons for these recommendations."
+    },
+    {
+      "question": "What should I do if my child is refusing to eat and it's causing stress for both of us?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, including advice on avoiding power struggles, creating a positive eating environment, involving the child in food choices, and seeking professional help if necessary."
+    },
+    {
+      "question": "What kind of support is available for children with ADHD who struggle with communication and learning?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, which discusses early intervention, educational support, speech and language therapy, access to resources, community support, and translation services for children with ADHD."
+    },
+    {
+      "question": "How does our body detect different sensations like touch or pain?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [],
+      "reasoning": "The claims made in the ANSWER about how the body detects sensations like touch and pain are supported by the CONTEXT, which describes the role of sensory receptors and free nerve endings in detecting these sensations."
+    },
+    {
+      "question": "Does using my phone around my child affect them?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [],
+      "reasoning": "The claims made in the ANSWER are supported by the CONTEXT, which discusses the effects of screen use on children, including attention, modeling behavior, screen time recommendations, and the importance of discussing content."
+    },
+    {
+      "question": "I'm having a miscarriage, what should I know about what happens?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [],
+      "reasoning": "The claims in the ANSWER are supported by the CONTEXT, including definitions of miscarriage types, follow-up recommendations, emotional impacts, health concerns, and self-care advice."
+    },
+    {
+      "question": "How long does the hepatitis A vaccine protect my child?",
+      "faithfulness": 0.0,
+      "unsupported_claims": [
+        "The hepatitis A vaccine protects your child for at least 1 year after the first dose.",
+        "If your child is traveling to a high-risk area, it's advisable to get vaccinated at least two weeks before the trip for optimal protection.",
+        "For longer-lasting immunity, a second dose should be administered at least six months after the first dose, which will then provide protection for at least 30 years."
+      ],
+      "reasoning": "The context states that vaccination provides protection for at least one year after the first dose and that a second dose, given at least six months after the first, extends protection to at least 30 years, but it does not specify the exact phrasing or details as presented in the answer."
+    },
+    {
+      "question": "How does my body produce red blood cells and what role do they play?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, including the production of red blood cells in the bone marrow, their role in oxygen transport, the function of hemoglobin, and the lifespan of red blood cells."
+    },
+    {
+      "question": "What should I do if I forget to take a birth control pill?",
+      "faithfulness": 0.0,
+      "unsupported_claims": [
+        "If you forget to take a birth control pill, here's what you should do:",
+        "Consider emergency contraception: If you had unprotected sex within 24 hours before missing the pill, you may want to consider taking emergency contraception."
+      ],
+      "reasoning": "The specific phrasing of the steps in the ANSWER is not found in the CONTEXT, and the timeframe for considering emergency contraception (24 hours) is not mentioned in the CONTEXT."
+    },
+    {
+      "question": "What should I do if I have a sore throat and feel sick?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, including advice on self-care, when to seek medical care, and recommendations for soothing a sore throat."
+    },
+    {
+      "question": "What should I do about my adopted child's health check after we return to Sweden?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [
+        "It's advisable to book this appointment in advance if you know when you'll be home."
+      ],
+      "reasoning": "The context mentions that it may be a good idea to book an appointment even before you come home, but does not specifically state that it is advisable to book in advance if you know when you'll be home."
+    },
+    {
+      "question": "What should I expect during the examination if I think I have pericarditis?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the context regarding symptoms, examination procedures, and the importance of seeking medical attention for pericarditis."
+    },
+    {
+      "question": "What should I pack for my trip to take care of minor injuries and illnesses?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, including the items to pack for minor injuries and illnesses, general advice about medications, and the importance of knowing local healthcare facilities."
+    },
+    {
+      "question": "What should I know about brown spots on my skin from sun exposure?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, including the description of solar lentigines, their appearance, common locations, age of onset, prevention methods, and treatment options."
+    },
+    {
+      "question": "How much extra food should I eat during each trimester of my pregnancy?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER regarding the extra kilocalories needed during each trimester are directly supported by the CONTEXT."
+    },
+    {
+      "question": "What should I know about getting enough iron and vitamins if I'm following a vegetarian diet in Sweden?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, including information about iron sources, the importance of vitamin C for absorption, and the need for B12 and D supplementation for vegans."
+    },
+    {
+      "question": "What should I do if I have a severe allergic reaction to insect bites?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, including the need for immediate medical attention, the use of an epinephrine auto-injector, the possibility of hospitalization, and the importance of follow-up care."
+    },
+    {
+      "question": "How can I help my 6-7 year old express their feelings better?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, which discusses how to help children express their feelings, including verbal expression, validation, avoiding dismissal, providing alternative expression methods, and creating a safe environment."
+    },
+    {
+      "question": "What are some ways to support my child's language development between ages one and two?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, which discusses children's language development, conversation engagement, expression encouragement, active listening, pronunciation patience, and the role of play in language learning."
+    },
+    {
+      "question": "What should I expect in my child's development between the ages of 10 and 12?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, which discusses emotional, social, and cognitive development, as well as variability in maturity among children aged 10 to 12."
+    },
+    {
+      "question": "What happens during surgery for inflamed intestinal pouches and will I need a stoma afterwards?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the context regarding the surgical procedure for inflamed intestinal pouches, the potential need for a stoma, and the conditions under which a stoma may be created or avoided."
+    },
+    {
+      "question": "How long does my child need to stay home if they have rubella?",
+      "faithfulness": 0.0,
+      "unsupported_claims": [
+        "If your child has rubella, it's important to keep them at home to prevent spreading the virus to others.",
+        "The general guideline is that children should stay home until they are well enough to participate in regular activities at school or preschool and have been fever-free for at least one day without the use of fever-reducing medications."
+      ],
+      "reasoning": "The context does not mention rubella specifically, nor does it provide guidelines for how long children should stay home due to rubella, making the claims unsupported."
+    },
+    {
+      "question": "What can I do to help my baby with colic and gas after feeding?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, including methods for reducing gas and colic in infants."
+    },
+    {
+      "question": "How can I support a friend who is having suicidal thoughts?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, including the importance of talking openly about suicide, taking feelings seriously, encouraging professional help, supporting oneself, being available, providing practical help, and knowing when to contact emergency services."
+    },
+    {
+      "question": "What should I do if I have high blood pressure during my pregnancy?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, including the importance of contacting a midwife, monitoring for preeclampsia symptoms, managing stress, following medical advice regarding medications, and seeking immediate care."
+    },
+    {
+      "question": "How can I support my teenager who seems upset about a family member being seriously ill?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, which discusses the importance of communication, allowing questions, normalizing feelings, involving children in care, seeking professional support, and utilizing community resources."
+    },
+    {
+      "question": "How can I cope with grief after losing someone?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, with no contradictions or unsupported specifics."
+    },
+    {
+      "question": "What can I do to reduce sugar in my diet to protect my teeth?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, which discusses reducing sugar intake, the impact of sugar on teeth, and oral hygiene practices."
+    },
+    {
+      "question": "What should I do if I think I might have narcolepsy?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, including steps to take if one suspects narcolepsy, the need for medical evaluation, and the types of tests that may be required."
+    },
+    {
+      "question": "What happens to the vitreous body in the eye as I age?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the ANSWER are supported by the CONTEXT, which discusses the changes in the vitreous body with age, including its composition, detachment from the retina, visual disturbances, and the risk of retinal detachment."
+    }
+  ],
+  "known_bugs_fixed": [
+    "v1: judge context was 203-char preview field (14% of real chunk)",
+    "v1.1: judge context capped at 4000 chars (still cross-lingual EN-answer vs SV-context)",
+    "v2: context translated to English before judging — monolingual comparison only"
+  ]
+}

@@ -124,7 +124,7 @@ def main():
                 "id":     chunk["vector_id"],
                 "values": emb,
                 "metadata": {
-                    "text":          chunk["text"][:1000],  # Pinecone metadata limit
+                    "text":          chunk["text"],  # Pinecone metadata limit
                     "source":        chunk["source"],
                     "category":      chunk["category"],
                     "url":           chunk["url"],

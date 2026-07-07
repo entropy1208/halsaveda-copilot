@@ -1,0 +1,300 @@
+{
+  "n_questions": 34,
+  "mean_faithfulness": 0.641,
+  "fully_faithful": 2,
+  "flagged": 32,
+  "per_question": [
+    {
+      "question": "What should I do if my tinnitus is bothering me, especially when it's quiet?",
+      "faithfulness": 0.8,
+      "unsupported_claims": [
+        "If your tinnitus is bothering you, especially in quiet environments, here are some practical steps you can take:",
+        "Background Noise: Try playing background sounds, such as a radio or calming music.",
+        "Stress Management: Work on reducing stress.",
+        "Address Muscle Tension: If you have muscle tension in your neck, shoulders, or jaw, addressing these issues may help alleviate your tinnitus.",
+        "Hearing Aids: If you have hearing difficulties, consider using hearing aids.",
+        "Dental Consultation: If you experience jaw issues or teeth grinding (bruxism), consult a dentist, as these can contribute to tinnitus."
+      ],
+      "reasoning": "The claims in the answer provide specific recommendations and details that are not explicitly supported by the source context."
+    },
+    {
+      "question": "What are the main types of blood vessels in the body and how do they work?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the source context regarding the types of blood vessels and their functions."
+    },
+    {
+      "question": "Where can I find support or guidelines for managing panic disorder in Sweden?",
+      "faithfulness": 0.8,
+      "unsupported_claims": [
+        "Cognitive Behavioral Therapy (KBT) is the primary treatment for panic disorder."
+      ],
+      "reasoning": "While the context states that KBT is a form of treatment for panic disorder, it does not explicitly state that it is the primary treatment, which adds a specific claim not supported by the context."
+    },
+    {
+      "question": "What could be causing my neck and shoulder pain?",
+      "faithfulness": 0.7,
+      "unsupported_claims": [
+        "Cortisone injections can sometimes treat inflammation around muscle attachments in the shoulder."
+      ],
+      "reasoning": "The claim about cortisone injections is partially supported, but the context specifies that cortisone treatment is for inflammation around muscle attachments, not explicitly stating it as a treatment option for shoulder pain."
+    },
+    {
+      "question": "What types of jobs should I avoid if I have eczema?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [
+        "Healthcare Jobs",
+        "Food Service",
+        "Manufacturing or Industrial Work",
+        "Cleaning Services"
+      ],
+      "reasoning": "The specific job categories listed in the answer are not mentioned in the source context, which only discusses the general principle of avoiding jobs that expose the skin to irritants."
+    },
+    {
+      "question": "What should I do if my child is refusing to eat and it's causing stress for both of us?",
+      "faithfulness": 0.8,
+      "unsupported_claims": [
+        "If the situation does not improve, or if your child shows signs of disinterest in food, discomfort while eating, or if mealtimes turn into a struggle, it may be time to seek professional support."
+      ],
+      "reasoning": "The claim about seeking professional support if the situation does not improve or if the child shows signs of disinterest or discomfort is not explicitly supported by the source context."
+    },
+    {
+      "question": "What kind of support is available for children with ADHD who struggle with communication and learning?",
+      "faithfulness": 0.8,
+      "unsupported_claims": [
+        "Learning Support",
+        "School Assistance"
+      ],
+      "reasoning": "The claims about specific learning difficulties like dyslexia and dyscalculia, as well as the details about school assistance, are not explicitly supported by the source context."
+    },
+    {
+      "question": "How does our body detect different sensations like touch or pain?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [
+        "Each type of sensory corpuscle is responsible for a specific kind of sensation, such as detecting cold or pressure.",
+        "The information from these receptors travels to the brain, where it is processed in the sensory cortex."
+      ],
+      "reasoning": "The claims about the specific functions of sensory corpuscles and the processing location in the brain are not explicitly supported by the source context."
+    },
+    {
+      "question": "Does using my phone around my child affect them?",
+      "faithfulness": 0.8,
+      "unsupported_claims": [
+        "You can also set up the child's mobile as a child account linked to you."
+      ],
+      "reasoning": "The answer includes a claim about setting up a child's mobile as a child account linked to the parent, which is not mentioned in the source context."
+    },
+    {
+      "question": "I'm having a miscarriage, what should I know about what happens?",
+      "faithfulness": 0.8,
+      "unsupported_claims": [
+        "It is recommended to take a pregnancy test about four weeks after the miscarriage began to confirm that the pregnancy hormone has returned to normal levels."
+      ],
+      "reasoning": "The specific recommendation about taking a pregnancy test four weeks after the miscarriage to confirm hormone levels is not explicitly stated in the source context."
+    },
+    {
+      "question": "How long does the hepatitis A vaccine protect my child?",
+      "faithfulness": 0.0,
+      "unsupported_claims": [
+        "The hepatitis A vaccine provides protection for your child for at least 1 year after the first dose.",
+        "If your child needs longer protection, especially if traveling again, it's recommended to administer a second dose at least 6 months after the first.",
+        "This second dose will extend their protection to at least 30 years."
+      ],
+      "reasoning": "The claims about the duration of protection and the timing of the second dose are not explicitly supported by the source context, which only states that a second dose is needed for longer protection without specifying the exact duration of protection after the first dose."
+    },
+    {
+      "question": "How does my body produce red blood cells and what role do they play?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [
+        "The body regulates the production of red blood cells to ensure that there are enough to meet oxygen transport needs without making the blood too viscous."
+      ],
+      "reasoning": "The claim about the regulation of red blood cell production is not explicitly supported by the source context, which discusses the need for sufficient red blood cells but does not mention viscosity."
+    },
+    {
+      "question": "What should I do if I forget to take a birth control pill?",
+      "faithfulness": 0.5,
+      "unsupported_claims": [
+        "If you forget to take a birth control pill, here are the steps you should follow:",
+        "Consider protection. If more than 36 hours have passed since you were supposed to take your pill, you may not be protected against pregnancy. In this case, use condoms or another form of protection for the next seven days to prevent the risk of pregnancy.",
+        "If you had unprotected intercourse in the days leading up to missing the pill, you might want to consider taking an emergency contraceptive pill."
+      ],
+      "reasoning": "The answer includes unsupported claims about the timeframe for protection after missing a pill and the recommendation for emergency contraception, which are not explicitly stated in the source context."
+    },
+    {
+      "question": "What should I do if I have a sore throat and feel sick?",
+      "faithfulness": 0.8,
+      "unsupported_claims": [
+        "You should contact a healthcare provider if you experience severe throat pain with fever lasting for several days without cold symptoms (like a runny nose or cough)",
+        "You should contact a healthcare provider if you experience swelling on the outside of your throat",
+        "You should contact a healthcare provider if you experience a sore throat with fever and a rash",
+        "You should contact a healthcare provider if you experience a sore throat lasting for a few weeks without other symptoms"
+      ],
+      "reasoning": "The claims about when to seek medical help are not fully supported by the source context, which does not specify the exact conditions listed in the answer."
+    },
+    {
+      "question": "What should I do about my adopted child's health check after we return to Sweden?",
+      "faithfulness": 0.0,
+      "unsupported_claims": [
+        "Within two weeks of arriving in Sweden, your child should be examined by a doctor.",
+        "It is advisable to book this appointment even before you return if you know your arrival date.",
+        "During the examination, the doctor will assess your child's physical and social development.",
+        "They may also take samples (such as blood, urine, and stool tests) to check for infections or viruses, including MRSA, hepatitis B, HIV, and hepatitis C."
+      ],
+      "reasoning": "The claims about the timing of the medical examination, the recommendation to book an appointment before returning, and the specific tests conducted during the examination are not explicitly supported by the source context."
+    },
+    {
+      "question": "What should I expect during the examination if I think I have pericarditis?",
+      "faithfulness": 0.8,
+      "unsupported_claims": [
+        "You may undergo several tests, including: Echocardiogram: This ultrasound test provides information about the heart's function and structure, and can help assess the condition of the heart's valves and chambers."
+      ],
+      "reasoning": "The source context mentions the echocardiogram but does not specify that it assesses the condition of the heart's valves and chambers, which is an added detail in the answer."
+    },
+    {
+      "question": "What should I pack for my trip to take care of minor injuries and illnesses?",
+      "faithfulness": 0.0,
+      "unsupported_claims": [
+        "Pain-relieving skin ointment (bedövande hudsalva) especially for abrasions",
+        "Cooling balm for mild sunburn (kylbalsam)",
+        "Hydrocortisone cream for insect bites (hydrokortisonkräm)",
+        "Medication for traveler's diarrhea",
+        "Remedies for temporary constipation",
+        "Motion sickness medication if you tend to feel nauseous while traveling",
+        "Pain relievers (smärtstillande) for headaches or minor pains"
+      ],
+      "reasoning": "The answer includes specific items and medications that are not explicitly mentioned in the source context, which only provides general categories of items without detailing specific products or medications."
+    },
+    {
+      "question": "What should I know about brown spots on my skin from sun exposure?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by the source context."
+    },
+    {
+      "question": "How much extra food should I eat during each trimester of my pregnancy?",
+      "faithfulness": 0.0,
+      "unsupported_claims": [
+        "100 extra kilocalories per day",
+        "300 extra kilocalories per day",
+        "500 extra kilocalories per day"
+      ],
+      "reasoning": "The specific kilocalorie requirements for each trimester stated in the answer are not explicitly supported by the source context, which only mentions that energy needs increase without providing exact figures."
+    },
+    {
+      "question": "What should I know about getting enough iron and vitamins if I'm following a vegetarian diet in Sweden?",
+      "faithfulness": 0.8,
+      "unsupported_claims": [
+        "Consider supplements: If you're concerned about deficiencies, consult with a healthcare provider about taking a multivitamin or specific supplements for B12 and D."
+      ],
+      "reasoning": "The suggestion to consult a healthcare provider about taking a multivitamin or specific supplements is not explicitly supported by the source context, which only mentions the need for B12 and D supplementation without recommending a multivitamin."
+    },
+    {
+      "question": "What should I do if I have a severe allergic reaction to insect bites?",
+      "faithfulness": 0.0,
+      "unsupported_claims": [
+        "Use Your EpiPen (if available)",
+        "Call for Emergency Help",
+        "Seek Medical Attention",
+        "Recognize Warning Signs",
+        "Stay Calm and Wait for Help"
+      ],
+      "reasoning": "The answer includes specific steps and details about using an EpiPen, calling emergency services, and recognizing warning signs that are not explicitly stated in the source context."
+    },
+    {
+      "question": "How can I help my 6-7 year old express their feelings better?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the guidance provided in the source context, with no unsupported claims or contradictions."
+    },
+    {
+      "question": "What are some ways to support my child's language development between ages one and two?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the source context, but it slightly expands on the details of the activities without contradicting the original information."
+    },
+    {
+      "question": "What should I expect in my child's development between the ages of 10 and 12?",
+      "faithfulness": 0.8,
+      "unsupported_claims": [
+        "Children may feel a strong desire to fit in and gain acceptance from peers. This can lead to conflicts and intricate social dynamics among friends."
+      ],
+      "reasoning": "The claim about children feeling a strong desire to fit in and the resulting conflicts is not explicitly supported by the source context, which discusses the importance of friendships but does not mention conflicts or social dynamics."
+    },
+    {
+      "question": "What happens during surgery for inflamed intestinal pouches and will I need a stoma afterwards?",
+      "faithfulness": 0.8,
+      "unsupported_claims": [
+        "If a stoma is required, it is often temporary, and the intestine can sometimes be reconnected 3 to 6 months later.",
+        "the surgeon may be able to connect the intestine directly, avoiding the need for a stoma altogether."
+      ],
+      "reasoning": "The claims about the stoma being often temporary and the specific timeframe of 3 to 6 months for reconnection are not explicitly supported by the source context."
+    },
+    {
+      "question": "How long does my child need to stay home if they have rubella?",
+      "faithfulness": 0.0,
+      "unsupported_claims": [
+        "Children should stay home until they are fully recovered and no longer contagious.",
+        "Children should be free of fever and feel well enough to participate in normal activities before returning to school or preschool.",
+        "Ensure your child does not attend any group activities until they are symptom-free and have been advised by a healthcare professional to return."
+      ],
+      "reasoning": "The answer includes claims about the duration of absence and conditions for returning to school that are not supported by the source context, which specifically mentions that children should stay home until they are no longer contagious and provides different guidelines for various illnesses."
+    },
+    {
+      "question": "What can I do to help my baby with colic and gas after feeding?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [
+        "It's recommended to perform this massage twice a day for optimal effect, though it may take one to two weeks to notice improvements."
+      ],
+      "reasoning": "The specific recommendation of performing the massage twice a day and the timeframe for noticing improvements are not present in the source context."
+    },
+    {
+      "question": "How can I support a friend who is having suicidal thoughts?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the source context, but it slightly rephrases and organizes the information, which is acceptable as long as the core messages are preserved."
+    },
+    {
+      "question": "What should I do if I have high blood pressure during my pregnancy?",
+      "faithfulness": 0.0,
+      "unsupported_claims": [
+        "Medication if Necessary: If your blood pressure remains high, your healthcare provider may prescribe medication to help lower it.",
+        "In some cases, hospitalization may be required for closer monitoring."
+      ],
+      "reasoning": "The source context states that there is no medication that can remove preeclampsia, and while it mentions that medication may be given to lower blood pressure, it does not support the claim that hospitalization may be required for closer monitoring."
+    },
+    {
+      "question": "How can I support my teenager who seems upset about a family member being seriously ill?",
+      "faithfulness": 0.0,
+      "unsupported_claims": [
+        "The answer mentions 'youth clinics and mental health services designed to help young people cope with such situations,' which is not explicitly supported by the source context."
+      ],
+      "reasoning": "The answer includes claims about specific resources and services for youth that are not present in the source context, leading to unsupported claims."
+    },
+    {
+      "question": "How can I cope with grief after losing someone?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the source context, providing practical steps for coping with grief without introducing unsupported claims or specifics."
+    },
+    {
+      "question": "What can I do to reduce sugar in my diet to protect my teeth?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the source context, but it slightly overstates the importance of avoiding sugary foods by specifying 'especially on weekdays,' which is not mentioned in the context."
+    },
+    {
+      "question": "What should I do if I think I might have narcolepsy?",
+      "faithfulness": 0.8,
+      "unsupported_claims": [
+        "Both tests may be necessary for a conclusive diagnosis."
+      ],
+      "reasoning": "The claim about both tests being necessary for a conclusive diagnosis is not explicitly supported by the source context, which only states that sometimes both tests may be needed."
+    },
+    {
+      "question": "What happens to the vitreous body in the eye as I age?",
+      "faithfulness": 0.9,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information in the source context regarding the changes in the vitreous body with age, including composition changes, shrinking and detachment, visual effects, and potential risks."
+    }
+  ]
+}

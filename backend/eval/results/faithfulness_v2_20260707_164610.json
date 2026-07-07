@@ -1,0 +1,226 @@
+{
+  "n_questions": 34,
+  "mean_faithfulness": 0.969,
+  "fully_faithful": 32,
+  "flagged": 2,
+  "per_question": [
+    {
+      "question": "What should I do if my tinnitus is bothering me, especially when it's quiet?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, including suggestions for managing tinnitus, the importance of contacting a healthcare provider if symptoms persist, and the use of hearing aids."
+    },
+    {
+      "question": "What are the main types of blood vessels in the body and how do they work?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, detailing the functions of arteries, veins, and capillaries, as well as the systemic and pulmonary circulations."
+    },
+    {
+      "question": "Where can I find support or guidelines for managing panic disorder in Sweden?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, including information about support organizations, national guidelines, cognitive behavioral therapy, and when to contact healthcare providers."
+    },
+    {
+      "question": "What could be causing my neck and shoulder pain?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, addressing psychological factors, inflammation, surgical needs, herniated discs, environmental factors, lifestyle factors, self-care, and recommendations for seeking medical attention."
+    },
+    {
+      "question": "What types of jobs should I avoid if I have eczema?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by the context, specifically regarding the types of jobs to avoid with eczema and the recommendation to contact workplace safety representatives or specialists."
+    },
+    {
+      "question": "What should I do if my child is refusing to eat and it's causing stress for both of us?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, including the cycle of anxiety, suggestions for increasing appetite, and when to seek help."
+    },
+    {
+      "question": "What kind of support is available for children with ADHD who struggle with communication and learning?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, detailing the types of support available for children with ADHD who struggle with communication and learning."
+    },
+    {
+      "question": "How does our body detect different sensations like touch or pain?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, detailing how sensations are detected, the role of sensory receptors and free nerve endings, signal transmission to the brain, and the protective function of pain."
+    },
+    {
+      "question": "Does using my phone around my child affect them?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by the context, including the effects of screen use on parental attention, the importance of communication with children about screen use, and the establishment of family rules regarding screens."
+    },
+    {
+      "question": "I'm having a miscarriage, what should I know about what happens?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, including definitions, symptoms, when to seek care, emotional impact, and physical recovery after a miscarriage."
+    },
+    {
+      "question": "How long does the hepatitis A vaccine protect my child?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by the context, specifically regarding the duration of protection provided by the hepatitis A vaccine after the second and third doses."
+    },
+    {
+      "question": "How does my body produce red blood cells and what role do they play?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, including the production of red blood cells in the bone marrow, their role in oxygen transport, the function of hemoglobin, and the regulation of red blood cell production by the kidneys."
+    },
+    {
+      "question": "What should I do if I forget to take a birth control pill?",
+      "faithfulness": 0.10000000000000009,
+      "unsupported_claims": [
+        "If you forget to take a birth control pill, here’s what you should do based on the type of pill.",
+        "If more than 36 hours have passed since the last pill, there is a risk that you are no longer protected against pregnancy.",
+        "You should use a condom for the next week if you have vaginal intercourse during this time.",
+        "If you had intercourse within the day before missing the pill, consider taking an emergency contraceptive pill.",
+        "It takes about four hours for the body to absorb the hormone in the pill, so if you vomit or have severe diarrhea within that time, take another pill from a different pack.",
+        "If you miss a pill, you are not protected against pregnancy for seven days after missing it."
+      ],
+      "reasoning": "The context does not provide specific guidance on what to do based on the type of pill, nor does it specify the 36-hour timeframe or the need for condom use for a week; it also does not mention the emergency contraceptive pill in relation to the day before missing a pill, nor does it clarify the four-hour absorption time in the same way as the answer."
+    },
+    {
+      "question": "What should I do if I have a sore throat and feel sick?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, including advice on staying home, self-care methods, and when to seek medical care."
+    },
+    {
+      "question": "What should I do about my adopted child's health check after we return to Sweden?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, including the timing of the health check, the need for documentation, and the types of tests that may be conducted."
+    },
+    {
+      "question": "What should I expect during the examination if I think I have pericarditis?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context regarding the examination process for pericarditis, including symptom discussion, physical examination, diagnostic tests like ECG, and ultrasound examination."
+    },
+    {
+      "question": "What should I pack for my trip to take care of minor injuries and illnesses?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, detailing the items to pack for minor injuries and illnesses, as well as safety considerations when flying."
+    },
+    {
+      "question": "What should I know about brown spots on my skin from sun exposure?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, confirming the nature, appearance, common locations, age of onset, prevention, treatment, and when to seek care regarding brown spots on the skin from sun exposure."
+    },
+    {
+      "question": "How much extra food should I eat during each trimester of my pregnancy?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by the context, which provides specific calorie needs for each trimester and examples of food that meet those needs."
+    },
+    {
+      "question": "What should I know about getting enough iron and vitamins if I'm following a vegetarian diet in Sweden?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, including details about iron sources, the importance of vitamin C for absorption, zinc and selenium sources, protein sources, omega-3 fatty acids, and the need for vitamin B12 and D supplementation for vegans."
+    },
+    {
+      "question": "What should I do if I have a severe allergic reaction to insect bites?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by the context, including the use of an adrenaline pen, taking antihistamines, seeking medical attention, and calling for help in case of severe symptoms."
+    },
+    {
+      "question": "How can I help my 6-7 year old express their feelings better?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, which discuss how to help children express their feelings, including verbalizing feelings, avoiding dismissal, discussing after conflicts, alternative expressions, and creating a safe space."
+    },
+    {
+      "question": "What are some ways to support my child's language development between ages one and two?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, including the importance of conversation, reading, using rhymes and songs, encouraging expression, routine and repetition, and being patient and listening."
+    },
+    {
+      "question": "What should I expect in my child's development between the ages of 10 and 12?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, detailing emotional, social, cognitive development, and interests of children aged 10-12."
+    },
+    {
+      "question": "What happens during surgery for inflamed intestinal pouches and will I need a stoma afterwards?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, including details about anesthesia, the removal of the damaged intestine, the possibility of stitching the intestine together or creating a stoma, the timeline for potentially no longer needing a stoma, and the use of laparoscopic techniques."
+    },
+    {
+      "question": "How long does my child need to stay home if they have rubella?",
+      "faithfulness": 0.85,
+      "unsupported_claims": [
+        "The retrieved information doesn't specify how long a child needs to stay home if they have rubella."
+      ],
+      "reasoning": "The context does not mention rubella specifically, nor does it provide information about how long a child should stay home for any illness, including rubella."
+    },
+    {
+      "question": "What can I do to help my baby with colic and gas after feeding?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, including methods for holding the baby upright, burping, feeding techniques, frequent smaller feedings, infant massage, and consulting healthcare providers."
+    },
+    {
+      "question": "How can I support a friend who is having suicidal thoughts?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, confirming the importance of taking suicidal thoughts seriously, encouraging professional help, and the need for self-care."
+    },
+    {
+      "question": "What should I do if I have high blood pressure during my pregnancy?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, including the importance of contacting a midwifery clinic or emergency care for preeclampsia symptoms, seeking care after week 22, the need for rest and stress avoidance, regular check-ups, the lack of medication to eliminate preeclampsia, and the possibility of hospitalization for monitoring."
+    },
+    {
+      "question": "How can I support my teenager who seems upset about a family member being seriously ill?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, addressing the importance of communication, expression of feelings, involvement in care, reassurance, seeking additional support, and community resources."
+    },
+    {
+      "question": "How can I cope with grief after losing someone?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, including talking about feelings, joining support groups, writing about grief, participating in ceremonies, taking breaks from grief, seeking clarity, and maintaining routine."
+    },
+    {
+      "question": "What can I do to reduce sugar in my diet to protect my teeth?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, which provide specific recommendations for reducing sugar intake and protecting teeth."
+    },
+    {
+      "question": "What should I do if I think I might have narcolepsy?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by corresponding sentences in the context, including the need to contact a healthcare center, the possibility of being referred to a neurologist, the role of sleep tests and spinal fluid samples in diagnosis, and the availability of medications to alleviate symptoms."
+    },
+    {
+      "question": "What happens to the vitreous body in the eye as I age?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by the context, including the changes in the vitreous body with age, the detachment from the retina, and the potential for seeing flashes of light, as well as the recommendation to see an ophthalmologist if these symptoms occur."
+    }
+  ],
+  "known_bugs_fixed": [
+    "v1: judge context was 203-char preview field (14% of real chunk)",
+    "v1.1: judge context capped at 4000 chars (still cross-lingual EN-answer vs SV-context)",
+    "v2: context translated to English before judging — monolingual comparison only"
+  ]
+}

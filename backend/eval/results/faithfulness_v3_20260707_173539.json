@@ -1,0 +1,2118 @@
+{
+  "n_questions": 34,
+  "mean_faithfulness": 0.956,
+  "fully_faithful": 27,
+  "flagged": 7,
+  "per_question": [
+    {
+      "question": "What should I do if my tinnitus is bothering me, especially when it's quiet?",
+      "faithfulness": 1.0,
+      "total_claims": 10,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "If your tinnitus is bothering you, especially in quiet environments, there are several self-help strategies you can try",
+          "verdict": "SUPPORTED",
+          "evidence": "There are many things you can do yourself to prevent tinnitus and reduce symptoms."
+        },
+        {
+          "claim": "Consider turning on the radio or another pleasant background noise to help mask the tinnitus sounds",
+          "verdict": "SUPPORTED",
+          "evidence": "If you are disturbed by tinnitus in a quiet environment or have difficulty sleeping, you can try turning on the radio or some other pleasant background noise."
+        },
+        {
+          "claim": "Try to reduce stress and ensure you have time for recovery and relaxation",
+          "verdict": "SUPPORTED",
+          "evidence": "Try to stress less and ensure that you have time for recovery and relaxation."
+        },
+        {
+          "claim": "Regular exercise can also help prevent fatigue, stress, and depression",
+          "verdict": "SUPPORTED",
+          "evidence": "It is good to exercise regularly as it prevents exhaustion, stress, and depression."
+        },
+        {
+          "claim": "Address any muscle tension in your neck, shoulders, and jaw, as this can contribute to tinnitus",
+          "verdict": "SUPPORTED",
+          "evidence": "Treat muscle tension in the neck, shoulders, and jaws."
+        },
+        {
+          "claim": "If needed, use hearing aids to assist with hearing",
+          "verdict": "SUPPORTED",
+          "evidence": "Use hearing aids if you need them."
+        },
+        {
+          "claim": "If your tinnitus is causing significant irritation, concentration difficulties, depression, or sleep problems, or if it persists for several weeks, you should contact a healthcare provider",
+          "verdict": "SUPPORTED",
+          "evidence": "Contact a healthcare center if you have one or more of the following issues: You are so troubled by tinnitus that you become irritated, have difficulty concentrating, feel depressed, or have sleep problems."
+        },
+        {
+          "claim": "They may perform a physical examination and hearing test to determine the cause and appropriate treatment for your tinnitus",
+          "verdict": "SUPPORTED",
+          "evidence": "When you seek care, the doctor usually performs a physical examination and a hearing test."
+        },
+        {
+          "claim": "For urgent cases, such as sudden tinnitus or hearing loss after exposure to a loud noise, seek immediate care at a healthcare center or emergency room",
+          "verdict": "SUPPORTED",
+          "evidence": "If it is urgent, contact a healthcare center or an emergency clinic immediately if you have developed tinnitus or hearing loss after being exposed to a sudden very loud sound near the ear."
+        },
+        {
+          "claim": "If you need further assistance or specific advice, please contact 1177 or your healthcare provider directly",
+          "verdict": "SUPPORTED",
+          "evidence": "Call the phone number 1177 if you want medical advice."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What are the main types of blood vessels in the body and how do they work?",
+      "faithfulness": 1.0,
+      "total_claims": 11,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "The main types of blood vessels in the body are arteries, veins, and capillaries, each serving distinct functions",
+          "verdict": "SUPPORTED",
+          "evidence": "The circulatory system consists of a connected system of blood vessels. It is usually divided into two parts, the systemic circulation and the pulmonary circulation."
+        },
+        {
+          "claim": "Blood is pumped from the heart's left ventricle through the aorta and other arteries to reach the body's tissues and organs",
+          "verdict": "SUPPORTED",
+          "evidence": "Blood is pumped out from the left ventricle of the heart, through the aorta and other arteries."
+        },
+        {
+          "claim": "This is part of the systemic circulation",
+          "verdict": "SUPPORTED",
+          "evidence": "The systemic circulation reaches the entire body. The systemic circulation is the blood circulation that reaches throughout the entire body."
+        },
+        {
+          "claim": "Capillaries are the smallest blood vessels, forming a network that allows for the exchange of oxygen, nutrients, and waste products between blood and tissues",
+          "verdict": "SUPPORTED",
+          "evidence": "The capillaries are the smallest blood vessels. The capillaries form a network of very small and thin blood vessels."
+        },
+        {
+          "claim": "The walls of capillaries are thin enough for substances to pass through easily",
+          "verdict": "SUPPORTED",
+          "evidence": "The walls of the capillaries are so thin that fluid, nutrients, and waste products can pass through them."
+        },
+        {
+          "claim": "Blood returns to the heart through veins",
+          "verdict": "SUPPORTED",
+          "evidence": "The blood is then returned to the right atrium of the heart through the veins."
+        },
+        {
+          "claim": "The muscles around the veins help push the blood in the right direction",
+          "verdict": "SUPPORTED",
+          "evidence": "Contractions in the muscles compress the veins and direct the blood in the right direction."
+        },
+        {
+          "claim": "There are small valves inside the veins that prevent blood from flowing backward",
+          "verdict": "SUPPORTED",
+          "evidence": "Inside the veins, there are also small valves. They close off the blood vessels so that blood cannot flow back."
+        },
+        {
+          "claim": "There is a smaller circulation known as the pulmonary circulation",
+          "verdict": "SUPPORTED",
+          "evidence": "The small circulation goes to the lungs. The small circulation is also called the pulmonary circulation."
+        },
+        {
+          "claim": "Blood is pumped from the heart's right ventricle to the lungs via the pulmonary arteries to pick up oxygen and release carbon dioxide",
+          "verdict": "SUPPORTED",
+          "evidence": "The right ventricle of the heart pumps blood to the lungs through the pulmonary arteries."
+        },
+        {
+          "claim": "The oxygenated blood then returns to the heart's left atrium through the pulmonary veins",
+          "verdict": "SUPPORTED",
+          "evidence": "The oxygenated blood is returned to the left atrium of the heart through the pulmonary veins."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "Where can I find support or guidelines for managing panic disorder in Sweden?",
+      "faithfulness": 1.0,
+      "total_claims": 9,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "You can seek advice from support organizations such as Ångestförbundet ÅSS or Anhörigas riksförbund.",
+          "verdict": "SUPPORTED",
+          "evidence": "you can seek advice from support organizations such as the Anxiety Association ÅSS or the National Association of Relatives."
+        },
+        {
+          "claim": "If you prefer to talk or chat anonymously, you can contact a support line.",
+          "verdict": "SUPPORTED",
+          "evidence": "If you want to talk or chat with someone anonymously, you can contact a support line."
+        },
+        {
+          "claim": "There are national guidelines for panic disorder that outline recommended examinations and treatments.",
+          "verdict": "SUPPORTED",
+          "evidence": "There are national guidelines for panic disorder."
+        },
+        {
+          "claim": "These guidelines are developed by the Socialstyrelsen (Swedish National Board of Health and Welfare).",
+          "verdict": "SUPPORTED",
+          "evidence": "It is the National Board of Health and Welfare that develops the national guidelines."
+        },
+        {
+          "claim": "The guidelines are available in versions for both healthcare professionals and patients.",
+          "verdict": "SUPPORTED",
+          "evidence": "The guidelines are written for managers and other decision-makers, but there are also versions written directly for those affected."
+        },
+        {
+          "claim": "The primary treatment for panic disorder is cognitive behavioral therapy (KBT).",
+          "verdict": "SUPPORTED",
+          "evidence": "[Paniksyndrom] is primarily treated with cognitive behavioral therapy, known as CBT."
+        },
+        {
+          "claim": "KBT can be provided individually or in groups, and sometimes online.",
+          "verdict": "SUPPORTED",
+          "evidence": "You can receive CBT treatment individually or in a group. Sometimes you can also receive CBT treatment online."
+        },
+        {
+          "claim": "If you have experienced multiple panic attacks over at least a month or if your anxiety is significantly affecting your life, you should contact a healthcare center.",
+          "verdict": "SUPPORTED",
+          "evidence": "Contact a healthcare center if one or more of the following applies to you: You have had several panic attacks for at least one month."
+        },
+        {
+          "claim": "You can also call 1177 for healthcare advice to assess your symptoms or find where to seek care.",
+          "verdict": "SUPPORTED",
+          "evidence": "Call the number 1177 if you want medical advice. You can get help assessing symptoms or assistance with where to seek care."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What could be causing my neck and shoulder pain?",
+      "faithfulness": 1.0,
+      "total_claims": 11,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "Pain in the neck can be influenced by your mental state.",
+          "verdict": "SUPPORTED",
+          "evidence": "Pain in the neck can be experienced differently depending on your mental state."
+        },
+        {
+          "claim": "If you feel anxious or sad, you may experience more pain and find it harder to cope with it.",
+          "verdict": "SUPPORTED",
+          "evidence": "If you feel anxious and sad, you may feel more of the pain and have a harder time coping with it."
+        },
+        {
+          "claim": "Conversely, feeling good and being content can reduce pain perception.",
+          "verdict": "SUPPORTED",
+          "evidence": "Often, it hurts less if you feel good and are satisfied with your life."
+        },
+        {
+          "claim": "Inflammation around muscle attachments in the shoulder can be alleviated with corticosteroid injections or local anesthetics.",
+          "verdict": "SUPPORTED",
+          "evidence": "Inflammation around the muscle attachments in the shoulder can be alleviated by injections of cortisone or local anesthesia."
+        },
+        {
+          "claim": "In some cases, surgery may be necessary, especially if there are issues with the shoulder joint stability, a condition known as 'frozen shoulder,' or severe impingement in the shoulder.",
+          "verdict": "SUPPORTED",
+          "evidence": "Sometimes surgery is necessary. Sometimes you may need to undergo surgery. This may be the case if you have problems with the shoulder joint, especially if the stability of the joint is poor or in the case of so-called frozen shoulder. Severe issues with impingement in the shoulder can also be surgically treated."
+        },
+        {
+          "claim": "Herniated discs in the neck usually heal without surgery, but severe pain may require surgical intervention.",
+          "verdict": "SUPPORTED",
+          "evidence": "A herniated disc in the neck usually heals without surgery, but in cases of severe pain, you may need to be operated on."
+        },
+        {
+          "claim": "Poor working conditions can also contribute to neck and shoulder pain.",
+          "verdict": "SUPPORTED",
+          "evidence": "Sometimes it relates to factors in your environment. This could, for example, be a poor working environment."
+        },
+        {
+          "claim": "Taking breaks during work, especially if you have a sedentary job, can help.",
+          "verdict": "SUPPORTED",
+          "evidence": "If you have a sedentary job, it is good to move around at regular intervals. Take breaks at work so that your muscles can relax properly."
+        },
+        {
+          "claim": "Regular movement and avoiding stress are recommended to reduce pain.",
+          "verdict": "SUPPORTED",
+          "evidence": "Also, try to avoid stressing. Take care of yourself so that you feel good and enjoy what you do."
+        },
+        {
+          "claim": "If your neck and shoulder pain persists for more than two weeks, it is advisable to contact a healthcare center or a physiotherapist, chiropractor, or naprapath for further evaluation.",
+          "verdict": "SUPPORTED",
+          "evidence": "Contact a health center if you have neck and shoulder pain that does not improve within two weeks. You can also contact a physiotherapist, naprapath, or chiropractor."
+        },
+        {
+          "claim": "If you experience sudden severe headaches or pain following an injury, please contact a healthcare provider immediately.",
+          "verdict": "SUPPORTED",
+          "evidence": "Contact a health center or an emergency clinic immediately if any of the following applies to you: You suddenly experience severe headache from the neck that does not go away. You have neck or shoulder pain after an injury."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What types of jobs should I avoid if I have eczema?",
+      "faithfulness": 1.0,
+      "total_claims": 4,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "If you have eczema, it is advisable to avoid certain jobs that may exacerbate your condition.",
+          "verdict": "SUPPORTED",
+          "evidence": "Some professions are unsuitable if you have eczema."
+        },
+        {
+          "claim": "Specifically, you should not choose occupations where your skin is exposed to irritation from water or chemicals.",
+          "verdict": "SUPPORTED",
+          "evidence": "Therefore, it may be inappropriate to choose a profession where the skin is exposed to irritation from, for example, water or chemicals."
+        },
+        {
+          "claim": "even if your eczema disappears in adulthood, you may still have a reduced protective barrier in your skin, leading to increased sensitivity to external stressors.",
+          "verdict": "SUPPORTED",
+          "evidence": "Even if the eczema disappears when you become an adult, you still have a poorer protective barrier in the skin. This results in increased sensitivity to external stressors."
+        },
+        {
+          "claim": "If you suspect that something in your workplace is worsening your eczema, it is recommended to contact a workplace safety representative or a specialist in occupational dermatology for further investigation.",
+          "verdict": "SUPPORTED",
+          "evidence": "Contact a workplace environment representative at your workplace if you suspect that something you work with is causing you eczema. Sometimes a specialist in so-called occupational dermatology can help investigate your workplace."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What should I do if my child is refusing to eat and it's causing stress for both of us?",
+      "faithfulness": 1.0,
+      "total_claims": 15,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "If your child is refusing to eat and it's causing stress for both of you, it's important to recognize that this situation can create a cycle of anxiety.",
+          "verdict": "SUPPORTED",
+          "evidence": "It can create worry and stress for you as a parent. The child may sense this and react with a decreased desire to eat."
+        },
+        {
+          "claim": "The child may sense your stress, which can lead to a decreased desire to eat, further increasing your worry.",
+          "verdict": "SUPPORTED",
+          "evidence": "The child may sense this and react with a decreased desire to eat. This can, in turn, lead to even more worry and stress for you."
+        },
+        {
+          "claim": "Share meals with your child.",
+          "verdict": "SUPPORTED",
+          "evidence": "Eat together with the child; they should not have to sit alone and eat."
+        },
+        {
+          "claim": "Children often mimic adult behavior, so showing enjoyment while eating can encourage them to eat as well.",
+          "verdict": "SUPPORTED",
+          "evidence": "Children do as adults do."
+        },
+        {
+          "claim": "Take your child grocery shopping.",
+          "verdict": "SUPPORTED",
+          "evidence": "Another tip to increase the child's interest in food is to shop together sometimes when you have plenty of time."
+        },
+        {
+          "claim": "Letting them pick out vegetables or other foods can spark their curiosity about eating.",
+          "verdict": "SUPPORTED",
+          "evidence": "If the child helps pick out vegetables, for example, they may become more curious about eating them."
+        },
+        {
+          "claim": "Do not use food as a comfort, bribe, or punishment.",
+          "verdict": "SUPPORTED",
+          "evidence": "Food should not be comfort, reward, or punishment."
+        },
+        {
+          "claim": "This can create negative associations with eating.",
+          "verdict": "SUPPORTED",
+          "evidence": "The child may think of food as something unpleasant or bad if you punish them for not eating as you want."
+        },
+        {
+          "claim": "Present food in a manner your child enjoys, whether mixed or separate.",
+          "verdict": "SUPPORTED",
+          "evidence": "Serve the food in the way that the child likes best."
+        },
+        {
+          "claim": "Encourage them to explore it through touch and taste.",
+          "verdict": "SUPPORTED",
+          "evidence": "Let younger children explore the food by feeling, playing, smelling, and tasting."
+        },
+        {
+          "claim": "Continue to serve meals that the rest of the family enjoys, as your child may eventually want to try them.",
+          "verdict": "SUPPORTED",
+          "evidence": "Continue to serve the dish if the rest of the family likes it."
+        },
+        {
+          "claim": "If you find that your child is uninterested in food, seems uncomfortable eating, or if mealtimes become a struggle, it may be time to seek help.",
+          "verdict": "SUPPORTED",
+          "evidence": "Seek care if any of the following applies: The child is uninterested in food. The child seems to find eating unpleasant. Meals become a struggle between you and the child."
+        },
+        {
+          "claim": "Contact a child health center (BVC) if your child is under six years old, or a healthcare center if they are older.",
+          "verdict": "SUPPORTED",
+          "evidence": "If the child is under six years old, contact a child health center (BVC) if the child is under six years old. If the child is over six years old, if the child is six years or older, you can contact a health center or the school health service."
+        },
+        {
+          "claim": "They can provide an assessment and support.",
+          "verdict": "SUPPORTED",
+          "evidence": "If necessary, you will receive an assessment and treatment."
+        },
+        {
+          "claim": "If you have further concerns or feel overwhelmed, consider reaching out to a healthcare provider for additional support and guidance.",
+          "verdict": "SUPPORTED",
+          "evidence": "You have questions or feel worried that the child is not eating enough."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What kind of support is available for children with ADHD who struggle with communication and learning?",
+      "faithfulness": 1.0,
+      "total_claims": 12,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "Children with ADHD may have difficulty expressing themselves, finding words, and formulating their thoughts.",
+          "verdict": "SUPPORTED",
+          "evidence": "Children with ADHD may struggle to find words, to formulate their thoughts, and to express what they think and want."
+        },
+        {
+          "claim": "This can lead to conflicts, so it's important to take their communication challenges seriously and seek help early.",
+          "verdict": "SUPPORTED",
+          "evidence": "Therefore, take the child's problems seriously and seek help as early as possible."
+        },
+        {
+          "claim": "Many children with ADHD experience difficulties in learning.",
+          "verdict": "SUPPORTED",
+          "evidence": "Many need support and help with learning. It is common to have difficulty learning things."
+        },
+        {
+          "claim": "Early assistance is crucial.",
+          "verdict": "SUPPORTED",
+          "evidence": "It is important that the child receives help early."
+        },
+        {
+          "claim": "Some children may also have dyslexia, requiring support in reading and writing.",
+          "verdict": "SUPPORTED",
+          "evidence": "In that case, the child needs support in reading and writing."
+        },
+        {
+          "claim": "Some children may also have dyscalculia, needing help with math and numerical information.",
+          "verdict": "SUPPORTED",
+          "evidence": "Dyscalculia may also be common. In that case, the child needs support in counting and handling information with numbers."
+        },
+        {
+          "claim": "There are parent education programs available in many areas, such as Komet, which teaches strategies to reduce conflicts at home and school.",
+          "verdict": "SUPPORTED",
+          "evidence": "One program is Komet, which aims to teach how to reduce fights and conflicts at home and in school."
+        },
+        {
+          "claim": "Cope offers additional support.",
+          "verdict": "SUPPORTED",
+          "evidence": "Another program is Cope."
+        },
+        {
+          "claim": "Schools can provide special educational support, which may include teaching from a special educator or placement in a special education group.",
+          "verdict": "SUPPORTED",
+          "evidence": "Special support can include the following: Special educational support in a specific subject, for example, teaching by a special teacher over a longer period."
+        },
+        {
+          "claim": "If the child does not meet knowledge goals despite adjustments, special education group placement may be necessary.",
+          "verdict": "SUPPORTED",
+          "evidence": "If the child, despite adjustments, does not meet the knowledge goals, the school should investigate and decide if special support is needed."
+        },
+        {
+          "claim": "Parents can receive support from the municipality and Försäkringskassan (the Swedish Social Insurance Agency).",
+          "verdict": "SUPPORTED",
+          "evidence": "You can also receive support from, for example, the municipality and the Social Insurance Agency."
+        },
+        {
+          "claim": "There is also a possibility for a coordinated individual plan (SIP) if the child receives support from both the municipality and healthcare services.",
+          "verdict": "SUPPORTED",
+          "evidence": "If you receive support and services from both the municipality and healthcare, you can request a so-called SIP, coordinated individual plan."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "How does our body detect different sensations like touch or pain?",
+      "faithfulness": 1.0,
+      "total_claims": 12,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "Our body detects different sensations such as touch, pressure, temperature, and pain through specialized sensory receptors.",
+          "verdict": "SUPPORTED",
+          "evidence": "Sensation can be different things, such as the experience of touch, pressure, heat, cold, or pain. There are specific sensory receptors that allow us to have sensation."
+        },
+        {
+          "claim": "These sensations are registered by sensory receptors known as 'känselkroppar' (sensory corpuscles).",
+          "verdict": "SUPPORTED",
+          "evidence": "You feel touch, pressure, heat, and cold with the help of so-called sensory receptors."
+        },
+        {
+          "claim": "Each type of sensory corpuscle responds to a specific kind of sensation, such as cold or pressure.",
+          "verdict": "SUPPORTED",
+          "evidence": "Each sensory receptor only receives information about one type of sensory experience, such as cold or pressure."
+        },
+        {
+          "claim": "These receptors are located in the skin, just beneath the outer layer, as well as in joints, muscles, tendons, and internal organs.",
+          "verdict": "SUPPORTED",
+          "evidence": "There are sensory receptors in the skin, beneath the outermost layer of skin. The sensory receptors are also found in joints, muscles, tendons, and in the internal organs."
+        },
+        {
+          "claim": "Pain is detected by 'fria nervändar' (free nerve endings), which are different from sensory corpuscles.",
+          "verdict": "SUPPORTED",
+          "evidence": "Pain is not registered by sensory receptors, but by so-called free nerve endings."
+        },
+        {
+          "claim": "These free nerve endings are found throughout the body, including the skin, muscles, joints, and internal organs.",
+          "verdict": "SUPPORTED",
+          "evidence": "They are found everywhere you can feel pain, such as in the skin, muscles, joints, and tendons."
+        },
+        {
+          "claim": "They respond to various forms of intense stimuli that can cause harm, such as strong pressure or extreme temperatures.",
+          "verdict": "SUPPORTED",
+          "evidence": "Pain is an unpleasant feeling that you get from various types of strong influences that harm, or can harm, the body."
+        },
+        {
+          "claim": "The sensory receptors send signals to the brain through nerve fibers.",
+          "verdict": "SUPPORTED",
+          "evidence": "The sensory receptors send signals about touch to the brain."
+        },
+        {
+          "claim": "These signals first reach a part of the brain called the thalamus, and then they are relayed to the cerebral cortex, where we become aware of the sensations.",
+          "verdict": "SUPPORTED",
+          "evidence": "The signals are transmitted through nerve fibers to a part of the brain called the thalamus. After that, the signals continue through nerve fibers to the brain's cerebral cortex."
+        },
+        {
+          "claim": "Pain serves as a protective signal, alerting us to potential damage to the body.",
+          "verdict": "SUPPORTED",
+          "evidence": "Pain can serve as a protection for the body."
+        },
+        {
+          "claim": "When we experience pain, it triggers various reactions in the brain, including an increase in heart rate and blood pressure.",
+          "verdict": "SUPPORTED",
+          "evidence": "The information about pain reaches several areas in the brain and triggers several reactions. You become aware of the pain, and at the same time, your pulse increases and blood pressure rises."
+        },
+        {
+          "claim": "It often leads to reflex actions, such as quickly withdrawing a body part from a harmful stimulus.",
+          "verdict": "SUPPORTED",
+          "evidence": "Additionally, you have a reflex that causes you to quickly withdraw a body part from what is harming it, for example, if you place your hand on something hot and burn yourself."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "Does using my phone around my child affect them?",
+      "faithfulness": 0.75,
+      "total_claims": 8,
+      "unsupported_claims": [
+        {
+          "claim": "Creating a family agreement on screen use can also help, as it sets clear expectations for everyone and reduces potential conflicts.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        },
+        {
+          "claim": "If you have specific concerns about how screen time might be affecting your child, please contact 1177 or your healthcare provider for more personalized advice.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        }
+      ],
+      "all_checked_claims": [
+        {
+          "claim": "Using your phone around your child can affect them in several ways.",
+          "verdict": "SUPPORTED",
+          "evidence": "Research has shown that parents who use screens while with their children become less attentive to what the child needs."
+        },
+        {
+          "claim": "Research indicates that parents who use screens while spending time with their children become less attentive to their children's needs.",
+          "verdict": "SUPPORTED",
+          "evidence": "Research has shown that parents who use screens while with their children become less attentive to what the child needs."
+        },
+        {
+          "claim": "Children need to feel seen and heard by their parents for their well-being.",
+          "verdict": "SUPPORTED",
+          "evidence": "Children need to feel that their parents see and listen to them. This is important for children's well-being."
+        },
+        {
+          "claim": "It's important to establish routines where screens are put away during family interactions, such as meals, to foster better communication and connection.",
+          "verdict": "SUPPORTED",
+          "evidence": "Agree to put away your phone when you spend time together, for example, when you eat together."
+        },
+        {
+          "claim": "If you need to use your phone while with your child, it's helpful to explain to them why you need to do so.",
+          "verdict": "SUPPORTED",
+          "evidence": "In that case, tell the child that you need to take care of, for example, a task."
+        },
+        {
+          "claim": "Ensuring they understand that you are not choosing the phone over them.",
+          "verdict": "SUPPORTED",
+          "evidence": "The child needs to know that you are not choosing the phone over them."
+        },
+        {
+          "claim": "Creating a family agreement on screen use can also help, as it sets clear expectations for everyone and reduces potential conflicts.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        },
+        {
+          "claim": "If you have specific concerns about how screen time might be affecting your child, please contact 1177 or your healthcare provider for more personalized advice.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "I'm having a miscarriage, what should I know about what happens?",
+      "faithfulness": 1.0,
+      "total_claims": 16,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "A miscarriage is when a pregnancy ends on its own before the fetus is fully developed, specifically before week 22.",
+          "verdict": "SUPPORTED",
+          "evidence": "A miscarriage is when the pregnancy ends on its own before week 22 and the fetus is expelled from the uterus."
+        },
+        {
+          "claim": "Most miscarriages occur before week 12, which is referred to as an early miscarriage.",
+          "verdict": "SUPPORTED",
+          "evidence": "Most miscarriages occur before week 12, which is called an early miscarriage."
+        },
+        {
+          "claim": "Miscarriages that happen between weeks 12 and 22 are called late miscarriages and are less common.",
+          "verdict": "SUPPORTED",
+          "evidence": "Miscarriages that occur between week 12 and week 22 are called late miscarriages and are less common."
+        },
+        {
+          "claim": "In some cases, a miscarriage may occur without immediate symptoms, such as bleeding or pain.",
+          "verdict": "SUPPORTED",
+          "evidence": "Sometimes a pregnancy stops developing without you noticing it immediately. You may not experience any bleeding or pain at first."
+        },
+        {
+          "claim": "This is known as a missed abortion or delayed miscarriage, where the pregnancy stops developing but you may not notice it right away.",
+          "verdict": "SUPPORTED",
+          "evidence": "This is called a missed or delayed miscarriage."
+        },
+        {
+          "claim": "It can take several weeks before bleeding begins, and it might be detected during an ultrasound.",
+          "verdict": "SUPPORTED",
+          "evidence": "It can take several weeks before bleeding begins. It can also be detected during an ultrasound examination."
+        },
+        {
+          "claim": "Most people who experience an early miscarriage do not need to seek medical care.",
+          "verdict": "SUPPORTED",
+          "evidence": "Most people who experience an early miscarriage do not need to seek care."
+        },
+        {
+          "claim": "However, if you are beyond week 22 of your pregnancy and experience bleeding, you should contact a maternity ward immediately, even if the bleeding is light.",
+          "verdict": "SUPPORTED",
+          "evidence": "Contact a maternity ward immediately if you are pregnant at week 22+0 or later. Seek care even if the bleeding is small."
+        },
+        {
+          "claim": "For advice on symptoms or where to seek care, you can call 1177.",
+          "verdict": "SUPPORTED",
+          "evidence": "Call the phone number 1177 if you want medical advice."
+        },
+        {
+          "claim": "It's important to acknowledge your feelings during this time, as a miscarriage can be very sad or even a relief for some.",
+          "verdict": "SUPPORTED",
+          "evidence": "A miscarriage can be experienced differently, both for you who were pregnant and for you who are close to the person. It can feel very sad or be a relief."
+        },
+        {
+          "claim": "There is no right or wrong way to feel.",
+          "verdict": "SUPPORTED",
+          "evidence": "No reaction is strange or wrong."
+        },
+        {
+          "claim": "Talking to someone about your experience, whether it's a loved one, a midwife, or a counselor, can be helpful.",
+          "verdict": "SUPPORTED",
+          "evidence": "It is important to take your feelings seriously. Regardless of how you feel, it can help to talk to someone about what has happened."
+        },
+        {
+          "claim": "Support is available at midwifery clinics, gynecological clinics, or youth clinics if you are young.",
+          "verdict": "SUPPORTED",
+          "evidence": "There is help available at midwifery clinics, gynecological clinics, or youth clinics if you are young."
+        },
+        {
+          "claim": "Complications after a miscarriage are uncommon, but infections can occur.",
+          "verdict": "SUPPORTED",
+          "evidence": "Complications after a miscarriage are uncommon."
+        },
+        {
+          "claim": "Symptoms of an infection may include pain similar to menstrual cramps, fever, and increased discharge.",
+          "verdict": "SUPPORTED",
+          "evidence": "With an infection, you will experience pain, similar to menstrual cramps, may have a fever, and have more discharge than usual."
+        },
+        {
+          "claim": "If you suspect an infection, you may need treatment with antibiotics.",
+          "verdict": "SUPPORTED",
+          "evidence": "In that case, you may need treatment with antibiotics."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "How long does the hepatitis A vaccine protect my child?",
+      "faithfulness": 1.0,
+      "total_claims": 4,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "The hepatitis A vaccine provides protection for at least one year after the first dose.",
+          "verdict": "SUPPORTED",
+          "evidence": "If you need longer protection or are traveling again, you should receive an additional dose, at the earliest six months after the first dose."
+        },
+        {
+          "claim": "An additional dose can be given at least six months after the first dose, which then provides protection for at least 30 years.",
+          "verdict": "SUPPORTED",
+          "evidence": "You should receive an additional dose, at the earliest six months after the first dose. You will then have protection for at least 30 years."
+        },
+        {
+          "claim": "There can be a gap of at least 15 years between the two doses without needing to restart the vaccination process.",
+          "verdict": "SUPPORTED",
+          "evidence": "There can be at least 15 years between the two doses without needing to restart the vaccination."
+        },
+        {
+          "claim": "For children receiving a combination vaccine for hepatitis A and hepatitis B, after the third dose, they also have protection against hepatitis A for at least 30 years.",
+          "verdict": "SUPPORTED",
+          "evidence": "After the third dose of the combination vaccine, children and young people have protection against hepatitis A for at least 30 years."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "How does my body produce red blood cells and what role do they play?",
+      "faithfulness": 1.0,
+      "total_claims": 14,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "Red blood cells are produced in the bone marrow",
+          "verdict": "SUPPORTED",
+          "evidence": "The red blood cells are formed in the bone marrow and are necessary for the body's various organs to receive sufficient oxygen."
+        },
+        {
+          "claim": "Red blood cells are essential for transporting oxygen to the body's organs",
+          "verdict": "SUPPORTED",
+          "evidence": "The red blood cells transport the body's oxygen."
+        },
+        {
+          "claim": "The main component of red blood cells is hemoglobin",
+          "verdict": "SUPPORTED",
+          "evidence": "The most important component of the red blood cells is hemoglobin."
+        },
+        {
+          "claim": "Hemoglobin is an iron-containing substance that gives blood its red color",
+          "verdict": "SUPPORTED",
+          "evidence": "It is an iron-containing substance that gives blood its red color."
+        },
+        {
+          "claim": "Hemoglobin captures and transports oxygen from the lungs to the body's cells",
+          "verdict": "SUPPORTED",
+          "evidence": "Hemoglobin captures and transports oxygen from the lungs to the body's cells."
+        },
+        {
+          "claim": "Oxygen is necessary for various processes, including metabolism, muscle functions, and mental functions",
+          "verdict": "SUPPORTED",
+          "evidence": "Oxygen is necessary in many processes in all of the body's cells. This applies to both metabolism, muscle functions, and mental functions."
+        },
+        {
+          "claim": "Red blood cells transport carbon dioxide back to the lungs",
+          "verdict": "SUPPORTED",
+          "evidence": "The red blood cells also transport carbon dioxide to the lungs."
+        },
+        {
+          "claim": "Carbon dioxide is expelled from the body when you exhale",
+          "verdict": "SUPPORTED",
+          "evidence": "Then the carbon dioxide leaves the body with the air you exhale."
+        },
+        {
+          "claim": "The body regulates the production of red blood cells to ensure there are enough for effective oxygen transport without making the blood too viscous",
+          "verdict": "SUPPORTED",
+          "evidence": "The body regulates the production of red blood cells so that there are always enough to ensure that the transport of oxygen functions well, but not so many that the blood becomes too viscous."
+        },
+        {
+          "claim": "When the oxygen level in the blood decreases, a signal is sent to specific cells in the kidneys to increase the production of a hormone called Epo",
+          "verdict": "SUPPORTED",
+          "evidence": "A signal is then sent to special cells in the kidneys to increase the production of a hormone called Epo."
+        },
+        {
+          "claim": "Epo stimulates the bone marrow to produce more red blood cells",
+          "verdict": "SUPPORTED",
+          "evidence": "This stimulates the bone marrow to increase the production of red blood cells."
+        },
+        {
+          "claim": "Red blood cells have a lifespan of about 120 days",
+          "verdict": "SUPPORTED",
+          "evidence": "Lives for four months. A red blood cell lives for about 120 days."
+        },
+        {
+          "claim": "Old red blood cells are broken down in the spleen and liver",
+          "verdict": "SUPPORTED",
+          "evidence": "Old blood cells are broken down in the spleen and liver."
+        },
+        {
+          "claim": "The iron from these cells is recycled back to the bone marrow for the production of new red blood cells",
+          "verdict": "SUPPORTED",
+          "evidence": "The iron that was in the blood cell is transported back to the bone marrow to be used to form new red blood cells."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What should I do if I forget to take a birth control pill?",
+      "faithfulness": 0.889,
+      "total_claims": 9,
+      "unsupported_claims": [
+        {
+          "claim": "In both cases, if you are unsure or have further questions, contact a healthcare provider or a midwife for guidance.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        }
+      ],
+      "all_checked_claims": [
+        {
+          "claim": "If you forget to take a birth control pill, take the missed pill as soon as you remember.",
+          "verdict": "SUPPORTED",
+          "evidence": "For most combined pills and mini-pills, you should take your pill as soon as you remember that you forgot to take it."
+        },
+        {
+          "claim": "This may mean taking two pills on the same day.",
+          "verdict": "SUPPORTED",
+          "evidence": "This means that you may end up taking two pills on the same day."
+        },
+        {
+          "claim": "If more than 36 hours have passed since the last pill, there is a risk that you are no longer protected against pregnancy.",
+          "verdict": "SUPPORTED",
+          "evidence": "There is a risk that you are no longer protected against pregnancy if more than 36 hours pass between two pills."
+        },
+        {
+          "claim": "In this case, you should use a condom for the next seven days if you have vaginal intercourse.",
+          "verdict": "SUPPORTED",
+          "evidence": "Use a condom as protection if you have vaginal intercourse within seven days and do not want to risk getting pregnant."
+        },
+        {
+          "claim": "If you had intercourse within the day before missing the pill, consider taking an emergency contraceptive pill.",
+          "verdict": "SUPPORTED",
+          "evidence": "Therefore, take an emergency contraceptive pill if you had vaginal intercourse the day before you missed taking your pill."
+        },
+        {
+          "claim": "For mini-pills, take the missed pill as soon as you remember, which may also result in taking two pills on the same day.",
+          "verdict": "SUPPORTED",
+          "evidence": "Similarly, take the missed pill as soon as you remember, which may also result in taking two pills on the same day."
+        },
+        {
+          "claim": "You will not be protected against pregnancy for seven days after missing a pill, so use a condom during this time if you have vaginal intercourse.",
+          "verdict": "SUPPORTED",
+          "evidence": "It takes seven days before you are protected against pregnancy again after you have missed a pill."
+        },
+        {
+          "claim": "If you had intercourse within the day before missing the pill, consider taking an emergency contraceptive pill.",
+          "verdict": "SUPPORTED",
+          "evidence": "Therefore, take an emergency contraceptive pill if you had vaginal intercourse the day before you missed taking your pill."
+        },
+        {
+          "claim": "In both cases, if you are unsure or have further questions, contact a healthcare provider or a midwife for guidance.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What should I do if I have a sore throat and feel sick?",
+      "faithfulness": 1.0,
+      "total_claims": 10,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "It's advisable to stay home until you feel better to reduce the risk of spreading illness to others",
+          "verdict": "SUPPORTED",
+          "evidence": "Staying home when you feel sick can reduce the risk of others getting sick as well. Stay home until you feel better."
+        },
+        {
+          "claim": "Drinking warm beverages like tea can be soothing for a sore throat",
+          "verdict": "SUPPORTED",
+          "evidence": "Warm drinks, such as tea, can feel soothing if you have a sore throat."
+        },
+        {
+          "claim": "Eating cold foods like yogurt or ice cream may also feel good",
+          "verdict": "SUPPORTED",
+          "evidence": "Ice cream and yogurt can also feel good."
+        },
+        {
+          "claim": "Sucking on throat lozenges can provide relief",
+          "verdict": "SUPPORTED",
+          "evidence": "Sometimes it feels better to have something to suck on. You can try throat lozenges that are available at pharmacies and some grocery stores."
+        },
+        {
+          "claim": "You should contact a healthcare provider if you experience a sore throat with fever lasting several days without cold symptoms",
+          "verdict": "SUPPORTED",
+          "evidence": "Contact a health center or an urgent care clinic as soon as possible if you have one or more of the following issues: You have a sore throat and fever for several days, but no cold symptoms such as a runny nose, cough, or nasal congestion."
+        },
+        {
+          "claim": "You should contact a healthcare provider if you experience swelling on the outside of your throat",
+          "verdict": "SUPPORTED",
+          "evidence": "You have a sore throat and are also swollen on the outside of the neck."
+        },
+        {
+          "claim": "You should contact a healthcare provider if you experience a sore throat with fever and small, bumpy skin rashes",
+          "verdict": "SUPPORTED",
+          "evidence": "You have a sore throat, fever, and small bumpy skin rashes."
+        },
+        {
+          "claim": "You should contact a healthcare provider if you experience a sore throat lasting for a couple of weeks without other symptoms",
+          "verdict": "SUPPORTED",
+          "evidence": "You have a sore throat for a couple of weeks and have no other symptoms."
+        },
+        {
+          "claim": "You should contact a healthcare provider if you experience severe pain on one side of the throat and difficulty opening your mouth",
+          "verdict": "SUPPORTED",
+          "evidence": "Contact a health center or an urgent care clinic immediately if you have one or more of the following issues: You have severe pain on one side of the throat and have difficulty opening your mouth."
+        },
+        {
+          "claim": "If you have any of these concerning symptoms, please contact a healthcare provider or call 1177 for advice on where to seek care",
+          "verdict": "SUPPORTED",
+          "evidence": "Call the phone number 1177 if you want medical advice."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What should I do about my adopted child's health check after we return to Sweden?",
+      "faithfulness": 1.0,
+      "total_claims": 7,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "you should arrange for a health check within two weeks",
+          "verdict": "SUPPORTED",
+          "evidence": "Within two weeks after you have come home to Sweden, the child should be examined by a doctor."
+        },
+        {
+          "claim": "It is advisable to book an appointment with a healthcare center (vårdcentral) before you arrive in Sweden, if possible",
+          "verdict": "SUPPORTED",
+          "evidence": "It may be good to book an appointment even before you come home, if you know when that will be."
+        },
+        {
+          "claim": "a doctor will examine your child to assess their physical and social development",
+          "verdict": "SUPPORTED",
+          "evidence": "The doctor examines the child and sees how they have developed physically and socially."
+        },
+        {
+          "claim": "You should bring any written documentation regarding your child's health and development, including information about their birth and growth patterns",
+          "verdict": "SUPPORTED",
+          "evidence": "You will go through the information you have about the child's health and development, and which vaccinations the child has received. Bring all written documentation, such as information about the birth and how the child has grown and changed in weight."
+        },
+        {
+          "claim": "The child may need to provide samples, such as blood, urine, and stool tests",
+          "verdict": "SUPPORTED",
+          "evidence": "The child will provide some samples, such as blood samples, urine samples, and stool samples."
+        },
+        {
+          "claim": "which will be checked for various infections and conditions",
+          "verdict": "SUPPORTED",
+          "evidence": "The samples are examined for bacteria such as MRSA, and viruses such as hepatitis B, HIV, and hepatitis C."
+        },
+        {
+          "claim": "If your child exhibits any symptoms like fever or diarrhea, you should contact a healthcare center or call 1177 for advice",
+          "verdict": "SUPPORTED",
+          "evidence": "Call a health center or the phone number 1177 if the child has a fever or diarrhea."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What should I expect during the examination if I think I have pericarditis?",
+      "faithfulness": 0.9,
+      "total_claims": 10,
+      "unsupported_claims": [
+        {
+          "claim": "This can help identify issues such as previous heart attacks, oxygen deprivation, or arrhythmias.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        }
+      ],
+      "all_checked_claims": [
+        {
+          "claim": "During the examination for suspected pericarditis (hjärtsäcksinflammation), you can expect the following:",
+          "verdict": "SUPPORTED",
+          "evidence": "Examinations and investigations When you meet the doctor, you will describe your symptoms and whether you have had any illnesses in the past."
+        },
+        {
+          "claim": "You will describe your symptoms to the doctor, including any previous illnesses and your mental well-being, as this can affect the assessment.",
+          "verdict": "SUPPORTED",
+          "evidence": "You will describe your symptoms and whether you have had any illnesses in the past. Your mental well-being is also important for the doctor's assessment."
+        },
+        {
+          "claim": "You may also discuss your daily activities and relationships.",
+          "verdict": "SUPPORTED",
+          "evidence": "Therefore, you may also be asked to talk about your relationships and what you do during the day."
+        },
+        {
+          "claim": "The doctor will perform a physical examination and listen to your heart.",
+          "verdict": "SUPPORTED",
+          "evidence": "The doctor will then perform a physical examination and listen to your heart."
+        },
+        {
+          "claim": "An EKG will likely be conducted to assess how your heart is functioning.",
+          "verdict": "SUPPORTED",
+          "evidence": "Usually, you will be examined with an ECG to see how the heart is functioning."
+        },
+        {
+          "claim": "This can help identify issues such as previous heart attacks, oxygen deprivation, or arrhythmias.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        },
+        {
+          "claim": "Depending on your symptoms, you may undergo further tests, such as:",
+          "verdict": "SUPPORTED",
+          "evidence": "You may also undergo one or more of the following examinations depending on your symptoms."
+        },
+        {
+          "claim": "An ultrasound of the heart can show if there is an increase in fluid around the heart, which may indicate inflammation.",
+          "verdict": "SUPPORTED",
+          "evidence": "An ultrasound examination of the heart can show, among other things, if the amount of fluid in the pericardium has increased."
+        },
+        {
+          "claim": "A stress test may also be performed to evaluate heart function during physical exertion.",
+          "verdict": "SUPPORTED",
+          "evidence": "You will usually also perform an exercise test where the ECG is recorded before, during, and after exertion."
+        },
+        {
+          "claim": "If you have symptoms that you believe may be due to pericarditis, it is important to seek care promptly, either at a healthcare center or an emergency department if necessary.",
+          "verdict": "SUPPORTED",
+          "evidence": "Contact a healthcare center or an emergency clinic immediately if you have symptoms that you believe may be due to pericarditis."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What should I pack for my trip to take care of minor injuries and illnesses?",
+      "faithfulness": 1.0,
+      "total_claims": 16,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "it's advisable to pack a travel pharmacy (reseapotek) that includes items for minor injuries and illnesses",
+          "verdict": "SUPPORTED",
+          "evidence": "Pack a travel pharmacy."
+        },
+        {
+          "claim": "Adhesive bandages (plåster) and compresses",
+          "verdict": "SUPPORTED",
+          "evidence": "Here are tips on what might be good to bring: adhesive bandages and compresses."
+        },
+        {
+          "claim": "Adhesive tape (sårtejp) for small gaps in wounds",
+          "verdict": "SUPPORTED",
+          "evidence": "wound tape for small gaps in wounds."
+        },
+        {
+          "claim": "Elastic bandage (elastisk binda) for sprains",
+          "verdict": "SUPPORTED",
+          "evidence": "elastic bandage for sprains."
+        },
+        {
+          "claim": "Numbing skin ointment (bedövande hudsalva) for cleaning, especially for abrasions",
+          "verdict": "SUPPORTED",
+          "evidence": "numbing skin ointment to clean especially abrasions."
+        },
+        {
+          "claim": "Cooling balm (kylbalsam) for mild sunburn",
+          "verdict": "SUPPORTED",
+          "evidence": "Here are tips on what might be good to bring: cooling balm for mild sunburn."
+        },
+        {
+          "claim": "Hydrocortisone cream (hydrokortisonkräm) for insect bites",
+          "verdict": "SUPPORTED",
+          "evidence": "Hydrocortisone cream for insect bites."
+        },
+        {
+          "claim": "Insect repellent (myggmedel) and mosquito net (myggnät)",
+          "verdict": "SUPPORTED",
+          "evidence": "Insect repellent and mosquito nets."
+        },
+        {
+          "claim": "Oral rehydration solutions (vätskeersättning) if you experience vomiting or diarrhea",
+          "verdict": "SUPPORTED",
+          "evidence": "electrolyte solution if you vomit or have diarrhea."
+        },
+        {
+          "claim": "Medication for traveler's diarrhea (medel mot turistdiarré)",
+          "verdict": "SUPPORTED",
+          "evidence": "Medication for traveler's diarrhea."
+        },
+        {
+          "claim": "Medication for temporary constipation (medel vid tillfällig förstoppning)",
+          "verdict": "SUPPORTED",
+          "evidence": "Medication for temporary constipation."
+        },
+        {
+          "claim": "Motion sickness medication (läkemedel mot åksjuka)",
+          "verdict": "SUPPORTED",
+          "evidence": "Medication for motion sickness if you feel nauseous while traveling."
+        },
+        {
+          "claim": "Pain relief and fever-reducing medication (smärtstillande och febernedsättande läkemedel)",
+          "verdict": "SUPPORTED",
+          "evidence": "Pain relievers and fever reducers."
+        },
+        {
+          "claim": "Antihistamine allergy tablets (allergitabletter med antihistamin)",
+          "verdict": "SUPPORTED",
+          "evidence": "Allergy tablets with antihistamine."
+        },
+        {
+          "claim": "Fever thermometer (febertermometer)",
+          "verdict": "SUPPORTED",
+          "evidence": "Fever thermometer."
+        },
+        {
+          "claim": "you cannot bring sharp objects in your carry-on luggage when flying",
+          "verdict": "SUPPORTED",
+          "evidence": "Keep in mind that when flying, you are not allowed to bring sharp objects in your carry-on luggage."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What should I know about brown spots on my skin from sun exposure?",
+      "faithfulness": 1.0,
+      "total_claims": 15,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "Brown spots on the skin from sun exposure are known as 'lentigo solaris' or solar spots.",
+          "verdict": "SUPPORTED",
+          "evidence": "Lentigo solaris are harmless brown pigment spots on the skin. They are also called sun spots."
+        },
+        {
+          "claim": "Lentigo solaris are harmless brown pigment spots caused by ultraviolet radiation from the sun.",
+          "verdict": "SUPPORTED",
+          "evidence": "The pigment spots are caused by the sun's ultraviolet radiation."
+        },
+        {
+          "claim": "They typically appear on the upper side of the hands and the face, but can also be found on the neck, shoulders, and upper back.",
+          "verdict": "SUPPORTED",
+          "evidence": "They most often form on the backs of the hands and on the face. Primarily, they appear on the face and the backs of the hands, but also on the neck, shoulders, and upper back."
+        },
+        {
+          "claim": "They are smooth and resemble freckles.",
+          "verdict": "SUPPORTED",
+          "evidence": "Sun spots are smooth and look like freckles."
+        },
+        {
+          "claim": "The spots can vary in size from about half a centimeter to several centimeters and are beige to medium brown in color on light skin.",
+          "verdict": "SUPPORTED",
+          "evidence": "They can vary in size from about half a centimeter to several centimeters. The color is beige to medium brown on light skin."
+        },
+        {
+          "claim": "They are harder to see on darker skin.",
+          "verdict": "SUPPORTED",
+          "evidence": "They are harder to see the darker the skin is."
+        },
+        {
+          "claim": "Solar spots can start to appear in a person's 30s, but they are more common from the age of 40.",
+          "verdict": "SUPPORTED",
+          "evidence": "Sun spots can appear in the 30s, but they most often occur from the age of 40."
+        },
+        {
+          "claim": "You can reduce the risk of developing solar spots by using sunscreen with a high SPF when sunbathing or spending extended time in the sun.",
+          "verdict": "SUPPORTED",
+          "evidence": "You can reduce the risk of sun spots by using sunscreen with a high sun protection factor when you sunbathe or spend a long time in the sun."
+        },
+        {
+          "claim": "The spots may also become less noticeable with sunscreen use.",
+          "verdict": "SUPPORTED",
+          "evidence": "The spots also become less noticeable if you use sunscreen."
+        },
+        {
+          "claim": "Solar spots do not need treatment as they are harmless.",
+          "verdict": "SUPPORTED",
+          "evidence": "Sun spots do not need to be treated as they are harmless."
+        },
+        {
+          "claim": "Most people with solar spots do not need to seek medical care.",
+          "verdict": "SUPPORTED",
+          "evidence": "Most people with sun spots do not need to seek care."
+        },
+        {
+          "claim": "You should contact a healthcare center if you are unsure whether the spots are solar spots.",
+          "verdict": "SUPPORTED",
+          "evidence": "You can contact a healthcare center if any of the following applies to you: You are unsure if what you have are sun spots."
+        },
+        {
+          "claim": "You should contact a healthcare center if you have a spot that bleeds.",
+          "verdict": "SUPPORTED",
+          "evidence": "You can contact a healthcare center if any of the following applies to you: You have a spot that is bleeding."
+        },
+        {
+          "claim": "You should contact a healthcare center if you have a solar spot that changes, such as becoming darker or more raised.",
+          "verdict": "SUPPORTED",
+          "evidence": "You can contact a healthcare center if any of the following applies to you: You have a sun spot that is changing, for example, becoming darker or more raised in any part."
+        },
+        {
+          "claim": "You should contact a healthcare center if you have a spot with a sore that does not heal and does not improve over several weeks.",
+          "verdict": "SUPPORTED",
+          "evidence": "You can contact a healthcare center if any of the following applies to you: You have a spot with a sore that is not healing and is not improving after a few weeks."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "How much extra food should I eat during each trimester of my pregnancy?",
+      "faithfulness": 1.0,
+      "total_claims": 5,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "During pregnancy, your energy and nutritional needs increase with each trimester.",
+          "verdict": "SUPPORTED",
+          "evidence": "The need for energy and nutrition increases with each trimester."
+        },
+        {
+          "claim": "First Trimester (up to 12 weeks): You need approximately 100 kilocalories extra per day.",
+          "verdict": "SUPPORTED",
+          "evidence": "During the first 12 weeks, you need approximately 100 kilocalories extra per day."
+        },
+        {
+          "claim": "Second Trimester (weeks 13 to 27): Your requirement increases to about 300 kilocalories extra per day.",
+          "verdict": "SUPPORTED",
+          "evidence": "Between weeks 13 and 27, you need to consume approximately 300 kilocalories extra per day."
+        },
+        {
+          "claim": "Third Trimester (weeks 28 to 40): You will need around 500 kilocalories extra per day.",
+          "verdict": "SUPPORTED",
+          "evidence": "In the last trimester, you need to consume approximately 500 kilocalories extra per day."
+        },
+        {
+          "claim": "It's important to focus not only on extra energy but also on getting sufficient nutrients, such as vitamins and minerals, during your pregnancy.",
+          "verdict": "SUPPORTED",
+          "evidence": "It is not only extra energy that is needed during pregnancy but also nutrition in the form of vitamins and minerals."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What should I know about getting enough iron and vitamins if I'm following a vegetarian diet in Sweden?",
+      "faithfulness": 1.0,
+      "total_claims": 12,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "It's important to consume iron-rich foods such as beans, peas, lentils, and whole grains.",
+          "verdict": "SUPPORTED",
+          "evidence": "It is important to consume enough iron-rich foods, beans, peas, lentils, whole grains, and rapeseed oil."
+        },
+        {
+          "claim": "Iron from plant sources is not absorbed as well as iron from meat, so pairing these foods with vitamin C can enhance iron absorption.",
+          "verdict": "SUPPORTED",
+          "evidence": "By eating a lot of vitamin C with each meal, the absorption of iron works better."
+        },
+        {
+          "claim": "Good sources of vitamin C include citrus fruits, kiwi, broccoli, bell peppers, and all types of cabbage.",
+          "verdict": "SUPPORTED",
+          "evidence": "Vitamin C is abundant in citrus fruits, kiwi, broccoli, bell peppers, and all kinds of cabbage."
+        },
+        {
+          "claim": "Ensure you get enough zinc and selenium.",
+          "verdict": "SUPPORTED",
+          "evidence": "Be careful with zinc and selenium."
+        },
+        {
+          "claim": "Foods high in zinc include whole grain bread, beans, lentils, peas, nuts, and seeds.",
+          "verdict": "SUPPORTED",
+          "evidence": "Examples of such foods are whole grain bread, beans, lentils, peas, nuts, and seeds."
+        },
+        {
+          "claim": "Selenium can be found in green and red lentils and chickpeas.",
+          "verdict": "SUPPORTED",
+          "evidence": "Selenium can be found in, for example, green and red lentils and chickpeas."
+        },
+        {
+          "claim": "You can obtain sufficient protein from legumes, whole grains, nuts, and seeds.",
+          "verdict": "SUPPORTED",
+          "evidence": "Protein is found in legumes, whole grains, nuts, and seeds."
+        },
+        {
+          "claim": "These foods also provide many other essential nutrients.",
+          "verdict": "SUPPORTED",
+          "evidence": "In addition to protein, these foods contain many other important nutrients."
+        },
+        {
+          "claim": "If you do not eat fish, you might lack beneficial omega-3 fatty acids.",
+          "verdict": "SUPPORTED",
+          "evidence": "Those who do not eat fish may get too little of the beneficial fatty acids with omega-3."
+        },
+        {
+          "claim": "Good plant sources include rapeseed oil, walnuts, and flaxseed oil.",
+          "verdict": "SUPPORTED",
+          "evidence": "Rapeseed oil, walnuts, and flaxseed oil are good plant-based sources of omega-3."
+        },
+        {
+          "claim": "If you are vegan, you may need to supplement with vitamins B12 and D, as these are harder to obtain from a strictly plant-based diet.",
+          "verdict": "SUPPORTED",
+          "evidence": "Sometimes you may need to supplement with vitamins B12 and D. This is especially true if you are vegan."
+        },
+        {
+          "claim": "The more exclusively vegetarian your diet is, the more important it is to eat a varied diet from multiple food groups to ensure you get all necessary nutrients.",
+          "verdict": "SUPPORTED",
+          "evidence": "The more exclusively vegetarian food you eat, the more important it is to eat a varied diet from several food groups, so that you get enough of all the nutrients you need."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What should I do if I have a severe allergic reaction to insect bites?",
+      "faithfulness": 1.0,
+      "total_claims": 11,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "If you experience a severe allergic reaction to insect bites, you should seek medical care immediately.",
+          "verdict": "SUPPORTED",
+          "evidence": "If you have had a severe reaction after an insect sting, you need to get care quickly."
+        },
+        {
+          "claim": "If you have a prescribed epinephrine pen (adrenaline), use it first.",
+          "verdict": "SUPPORTED",
+          "evidence": "When you have a severe reaction, you should always use the adrenaline auto-injector first."
+        },
+        {
+          "claim": "After using the epinephrine pen, call 112 for emergency assistance.",
+          "verdict": "SUPPORTED",
+          "evidence": "If you have an adrenaline pen at home, you should take it first and then call 112."
+        },
+        {
+          "claim": "It’s advisable to have someone with you until help arrives.",
+          "verdict": "SUPPORTED",
+          "evidence": "It is good if you have someone with you until help arrives."
+        },
+        {
+          "claim": "You may need to stay at a healthcare facility for a few hours so that staff can monitor your condition.",
+          "verdict": "SUPPORTED",
+          "evidence": "You may need to stay for a few hours at the clinic so that the staff can see that you are doing well."
+        },
+        {
+          "claim": "In very severe cases, you might need to be hospitalized for further treatment, such as intravenous fluids and additional medications.",
+          "verdict": "SUPPORTED",
+          "evidence": "If you have a very severe reaction to insect venom, you may need to be admitted to the hospital. There, you can receive fluids directly into your bloodstream and additional medications if necessary."
+        },
+        {
+          "claim": "If you have previously had a severe reaction, it's important to carry emergency medications, which typically include two epinephrine injectors and antihistamine tablets.",
+          "verdict": "SUPPORTED",
+          "evidence": "If you have previously had a severe reaction to an insect sting, you may need to carry so-called emergency medications with you. This usually includes two adrenaline auto-injectors and antihistamine tablets."
+        },
+        {
+          "claim": "If you have asthma, you may also need corticosteroid tablets.",
+          "verdict": "SUPPORTED",
+          "evidence": "If you have asthma, you may also need corticosteroid tablets."
+        },
+        {
+          "claim": "Your doctor can provide guidance on how and when to use these emergency medications.",
+          "verdict": "SUPPORTED",
+          "evidence": "Your doctor will go over how and when you should use emergency medications."
+        },
+        {
+          "claim": "If you feel faint or have difficulty breathing, call 112 immediately.",
+          "verdict": "SUPPORTED",
+          "evidence": "Call 112 immediately if you feel faint or have difficulty breathing."
+        },
+        {
+          "claim": "Avoid being alone and seek help from someone nearby.",
+          "verdict": "SUPPORTED",
+          "evidence": "Ask for help from another person if you feel very unwell. Avoid being alone."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "How can I help my 6-7 year old express their feelings better?",
+      "faithfulness": 1.0,
+      "total_claims": 13,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "Encourage your child to express their feelings in words.",
+          "verdict": "SUPPORTED",
+          "evidence": "You can help the child by trying to put into words what the child seems to be feeling."
+        },
+        {
+          "claim": "You can help by naming the emotions they seem to be experiencing.",
+          "verdict": "SUPPORTED",
+          "evidence": "You can help the child by trying to put into words what the child seems to be feeling."
+        },
+        {
+          "claim": "For example, you might say, 'It seems like you are sad right now.'",
+          "verdict": "SUPPORTED",
+          "evidence": "For example: 'It seems like you are sad right now.'"
+        },
+        {
+          "claim": "Sometimes, children may express sadness through anger.",
+          "verdict": "SUPPORTED",
+          "evidence": "Sometimes, the child may be sad even if they react with, for example, anger."
+        },
+        {
+          "claim": "You can also say, 'You sound angry, but maybe you feel sad?'",
+          "verdict": "SUPPORTED",
+          "evidence": "You can also try to talk about that. For example: 'You sound angry, but maybe you feel sad?'"
+        },
+        {
+          "claim": "It's important not to joke about, ignore, or downplay what your child is feeling.",
+          "verdict": "SUPPORTED",
+          "evidence": "Avoid joking about, ignoring, downplaying, or dismissing what the child feels."
+        },
+        {
+          "claim": "Their experiences are real and significant, and acknowledging this is crucial for their self-perception.",
+          "verdict": "SUPPORTED",
+          "evidence": "What the child is experiencing is real and important, and is part of how the child thinks and feels about themselves."
+        },
+        {
+          "claim": "After a disagreement or outburst, once your child has calmed down, ask them how they felt during the conflict.",
+          "verdict": "SUPPORTED",
+          "evidence": "When the child has calmed down after a fight or an outburst, you can ask how they felt when you were arguing."
+        },
+        {
+          "claim": "Sharing your own feelings can also help them understand and articulate their emotions better.",
+          "verdict": "SUPPORTED",
+          "evidence": "You can also share how it felt for you."
+        },
+        {
+          "claim": "Allow them to express themselves through other means such as drawing, writing, or playing.",
+          "verdict": "SUPPORTED",
+          "evidence": "Give the child the opportunity to express themselves and process their feelings in other ways. Drawing, writing, or playing are other methods that may be easier."
+        },
+        {
+          "claim": "These activities can help them process their feelings in a way that feels more comfortable.",
+          "verdict": "SUPPORTED",
+          "evidence": "These activities can help them process their feelings in a way that feels more comfortable."
+        },
+        {
+          "claim": "After a difficult situation, you can ask your child if there’s a different, happier ending to a story they might want to create.",
+          "verdict": "SUPPORTED",
+          "evidence": "Ask the child if there is another, better ending to the story."
+        },
+        {
+          "claim": "This can help them feel more in control and hopeful about their experiences.",
+          "verdict": "SUPPORTED",
+          "evidence": "This helps the child understand that things can change, and the feeling of being stuck in something unpleasant can decrease."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What are some ways to support my child's language development between ages one and two?",
+      "faithfulness": 1.0,
+      "total_claims": 11,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "Discuss what you are experiencing together.",
+          "verdict": "SUPPORTED",
+          "evidence": "Talking with the child about what you experience together is developing and exciting for the child."
+        },
+        {
+          "claim": "Listening to your child and talking about their experiences can enhance their vocabulary and help them express themselves better.",
+          "verdict": "SUPPORTED",
+          "evidence": "Listening to the child, talking, and storytelling increases vocabulary, and the child gets words for what they experience."
+        },
+        {
+          "claim": "Reading books to your child is beneficial as it increases their vocabulary.",
+          "verdict": "SUPPORTED",
+          "evidence": "Reading books to the child is beneficial; it increases the child's vocabulary."
+        },
+        {
+          "claim": "Pause while reading to discuss the content and ask open-ended questions about what is happening in the story.",
+          "verdict": "SUPPORTED",
+          "evidence": "Feel free to pause while reading and talk about the content of the book. Ask open-ended questions about what is happening in the book and connect it to things the child is familiar with."
+        },
+        {
+          "claim": "Many children enjoy short stories, finger plays, rhymes, and songs.",
+          "verdict": "SUPPORTED",
+          "evidence": "Stories and rhymes are popular and good for development. Many children enjoy short stories, finger plays, rhymes, and songs."
+        },
+        {
+          "claim": "Engaging with these can be very good for language development.",
+          "verdict": "SUPPORTED",
+          "evidence": "Singing, rhymes, and chants are good for language development."
+        },
+        {
+          "claim": "By having short conversations where your child can take turns speaking and responding, you help them practice their language skills.",
+          "verdict": "SUPPORTED",
+          "evidence": "The child can take turns speaking and responding, as long as you take responsibility for keeping the conversation going."
+        },
+        {
+          "claim": "If your child mispronounces words, instead of correcting them directly, repeat the word correctly in your response so they can hear how it should sound.",
+          "verdict": "SUPPORTED",
+          "evidence": "Do not correct the child but say the word yourself so the child hears how it should sound."
+        },
+        {
+          "claim": "Establish routines that include language, such as saying a rhyme during diaper changes, which can help your child recognize and respond to language patterns.",
+          "verdict": "SUPPORTED",
+          "evidence": "For example, say a little rhyme when you change the child's diaper."
+        },
+        {
+          "claim": "Allow your child to finish speaking without interruption, showing that you want to listen and understand them.",
+          "verdict": "SUPPORTED",
+          "evidence": "Let the child finish speaking in peace and quiet. Show that you want to listen and understand."
+        },
+        {
+          "claim": "If you don’t understand, ask them to show you what they mean.",
+          "verdict": "SUPPORTED",
+          "evidence": "Ask if you do not understand what the child is saying. Ask the child to show in another way what they want to say, for example, by pointing."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What should I expect in my child's development between the ages of 10 and 12?",
+      "faithfulness": 0.833,
+      "total_claims": 12,
+      "unsupported_claims": [
+        {
+          "claim": "These years are crucial for building self-esteem and supporting your child's development.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context."
+        },
+        {
+          "claim": "Being actively involved in their lives is important.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context."
+        }
+      ],
+      "all_checked_claims": [
+        {
+          "claim": "Between the ages of 10 and 12, your child will experience significant development as they transition from childhood to adolescence.",
+          "verdict": "SUPPORTED",
+          "evidence": "These are the years between childhood and adolescence."
+        },
+        {
+          "claim": "Children in this age group still need close relationships with their parents, but friendships become increasingly important.",
+          "verdict": "SUPPORTED",
+          "evidence": "The need for close relationships with parents remains, but friends become increasingly important."
+        },
+        {
+          "claim": "They may feel a strong desire to fit in and be accepted by their peers, which can lead to conflicts and intrigues among friends.",
+          "verdict": "SUPPORTED",
+          "evidence": "Children want to be popular and to be accepted by their friends. Intrigues and conflicts among friends are not uncommon."
+        },
+        {
+          "claim": "Children will improve their ability to understand complex situations and perspectives.",
+          "verdict": "SUPPORTED",
+          "evidence": "Children at this age become increasingly better at imagining things other than what is visible and understand how things are interconnected."
+        },
+        {
+          "claim": "They can analyze others' thoughts and feelings better and recognize that people can have contradictory traits (e.g., being both kind and mean).",
+          "verdict": "SUPPORTED",
+          "evidence": "It is good if the child gets to practice analyzing others' thoughts and feelings... it also usually becomes easier to realize that situations and people can be complex and contradictory."
+        },
+        {
+          "claim": "Many children develop strong interests in specific activities, such as sports, reading, or hobbies.",
+          "verdict": "SUPPORTED",
+          "evidence": "Often, a particular interest is especially strong, such as computers, horseback riding, reading, or swimming."
+        },
+        {
+          "claim": "They may also become more concerned about their appearance and experiment with their style, including hairstyles and clothing.",
+          "verdict": "SUPPORTED",
+          "evidence": "Children are more interested in how they look. They look in the mirror and experiment with hairstyles, makeup, or clothes."
+        },
+        {
+          "claim": "Around the age of 10, children often experience a period of emotional calmness, where family remains important, and the need for independence is not yet strong.",
+          "verdict": "SUPPORTED",
+          "evidence": "The 10-year-old often has a calm period. Children around 10 years old can have an emotionally calm period in their lives."
+        },
+        {
+          "claim": "They may want to keep some secrets and may still hold onto childhood items like stuffed animals for a while.",
+          "verdict": "SUPPORTED",
+          "evidence": "The child still needs a close relationship with their parents, but also wants to have their secrets to themselves. But often stuffed animals and similar items remain for a while longer."
+        },
+        {
+          "claim": "It is essential to maintain open communication with your child, as they may have many questions about life, death, and their role in the family and school.",
+          "verdict": "SUPPORTED",
+          "evidence": "Talk to the child. Children at this age can have many thoughts about life and death, and their own role and place in the family and at school."
+        },
+        {
+          "claim": "These years are crucial for building self-esteem and supporting your child's development.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context."
+        },
+        {
+          "claim": "Being actively involved in their lives is important.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What happens during surgery for inflamed intestinal pouches and will I need a stoma afterwards?",
+      "faithfulness": 1.0,
+      "total_claims": 7,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "During surgery for inflamed intestinal pouches, you will be anesthetized.",
+          "verdict": "SUPPORTED",
+          "evidence": "You will be anesthetized during the operation."
+        },
+        {
+          "claim": "The surgeon will remove the damaged part of the intestine.",
+          "verdict": "SUPPORTED",
+          "evidence": "The surgeon removes the damaged part of the intestine."
+        },
+        {
+          "claim": "The surgeon may either stitch the intestine parts together or create an opening in the abdomen for a stoma.",
+          "verdict": "SUPPORTED",
+          "evidence": "After that, the surgeon can either sew the parts of the intestine together or create an opening in the abdomen to bring out a piece of the intestine."
+        },
+        {
+          "claim": "A stoma is an opening where waste is collected in a bag.",
+          "verdict": "SUPPORTED",
+          "evidence": "This is called having a stoma."
+        },
+        {
+          "claim": "Often, the intestine parts can be stitched together after three to six months, and you may no longer need the stoma.",
+          "verdict": "SUPPORTED",
+          "evidence": "Often, the parts of the intestine can be sewn together after three to six months, and you will no longer need the stoma."
+        },
+        {
+          "claim": "If the surgery is performed using laparoscopic techniques, a stoma may not be necessary at all.",
+          "verdict": "SUPPORTED",
+          "evidence": "With laparoscopic technique, no stoma is needed after the operation."
+        },
+        {
+          "claim": "The type of surgery performed depends on several factors, including how inflamed the pouch is and your overall health.",
+          "verdict": "SUPPORTED",
+          "evidence": "The type of operation performed depends on several factors, such as how inflamed the diverticulum is, how much the diverticulum has ruptured, and how you are feeling."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "How long does my child need to stay home if they have rubella?",
+      "faithfulness": 0.5,
+      "total_claims": 2,
+      "unsupported_claims": [
+        {
+          "claim": "please contact 1177 or your healthcare provider directly for this detail",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        }
+      ],
+      "all_checked_claims": [
+        {
+          "claim": "The retrieved information doesn't specify how long a child needs to stay home if they have rubella",
+          "verdict": "SUPPORTED",
+          "evidence": "The duration for which children may need to stay home from preschool or school varies."
+        },
+        {
+          "claim": "please contact 1177 or your healthcare provider directly for this detail",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What can I do to help my baby with colic and gas after feeding?",
+      "faithfulness": 1.0,
+      "total_claims": 8,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "Hold the baby upright after feeding",
+          "verdict": "SUPPORTED",
+          "evidence": "You can help the child by holding them slightly upright after feeding."
+        },
+        {
+          "claim": "Burp the baby during feeding",
+          "verdict": "SUPPORTED",
+          "evidence": "It may help to take breaks during feeding so that the child can rest and perhaps burp occasionally."
+        },
+        {
+          "claim": "Gentle massage can help with colic and gas",
+          "verdict": "SUPPORTED",
+          "evidence": "The massage can also help with stomach cramps and gas in the stomach."
+        },
+        {
+          "claim": "It is recommended to massage the baby twice a day",
+          "verdict": "SUPPORTED",
+          "evidence": "It is good to massage twice a day."
+        },
+        {
+          "claim": "It may take one to two weeks to notice effects from the massage",
+          "verdict": "SUPPORTED",
+          "evidence": "It may take one to two weeks before you notice that the massage is effective for infant colic."
+        },
+        {
+          "claim": "If you are bottle-feeding, consider using a nipple with a smaller hole to slow down the flow of milk",
+          "verdict": "SUPPORTED",
+          "evidence": "If the child is on formula, you can try using a nipple with smaller holes in the bottle."
+        },
+        {
+          "claim": "If breastfeeding, ensure that the baby has as much of the areola in their mouth as possible and that their lips are flanged out",
+          "verdict": "SUPPORTED",
+          "evidence": "If you are breastfeeding, it is important that the child has as much of the areola in their mouth as possible and that the lips are flanged out."
+        },
+        {
+          "claim": "Consider contacting a child healthcare center (BVC) for guidance",
+          "verdict": "SUPPORTED",
+          "evidence": "Contact a child health center, BVC, for advice and support."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "How can I support a friend who is having suicidal thoughts?",
+      "faithfulness": 1.0,
+      "total_claims": 11,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "It's important to take their feelings seriously and act promptly.",
+          "verdict": "SUPPORTED",
+          "evidence": "If you suspect that someone close to you has thoughts or plans to take their own life, it is important that you take action immediately."
+        },
+        {
+          "claim": "Don't hesitate to ask your friend how they are feeling.",
+          "verdict": "SUPPORTED",
+          "evidence": "Dare to ask how the person is feeling and take the time to listen."
+        },
+        {
+          "claim": "It's safe to talk about suicide, and such conversations can actually help prevent it.",
+          "verdict": "SUPPORTED",
+          "evidence": "It is not dangerous to talk about suicide, and it does not increase the risk that the person will take their life. On the contrary, such a conversation can prevent suicide."
+        },
+        {
+          "claim": "Give your friend time to express their feelings and listen attentively.",
+          "verdict": "SUPPORTED",
+          "evidence": "A conversation can go a long way for someone who is feeling bad."
+        },
+        {
+          "claim": "Help your friend seek additional support.",
+          "verdict": "SUPPORTED",
+          "evidence": "You can also help the person seek additional support elsewhere."
+        },
+        {
+          "claim": "This could involve accompanying them to a healthcare appointment or assisting them in finding resources.",
+          "verdict": "SUPPORTED",
+          "evidence": "It can also be beneficial to have someone accompany them for support during the visit, who can hear what is said and serve as support afterward."
+        },
+        {
+          "claim": "Make sure to take care of your own mental health and seek support if needed.",
+          "verdict": "SUPPORTED",
+          "evidence": "It is important that you remember to take care of yourself, especially if you need to be a support for a longer period."
+        },
+        {
+          "claim": "Consider contacting a support line or a healthcare provider for guidance on how to proceed.",
+          "verdict": "SUPPORTED",
+          "evidence": "For both the person with suicidal thoughts and the supporter, it can be a good start to contact someone on a support line or helpline."
+        },
+        {
+          "claim": "They can offer advice and support for both you and your friend.",
+          "verdict": "SUPPORTED",
+          "evidence": "Here, there is someone who listens and can provide advice and support on how to move forward and where to turn if you need more help."
+        },
+        {
+          "claim": "Even small actions can make a significant difference.",
+          "verdict": "SUPPORTED",
+          "evidence": "As a fellow human being, you can think that even a small effort makes a big difference."
+        },
+        {
+          "claim": "It's always better to do something than nothing at all.",
+          "verdict": "SUPPORTED",
+          "evidence": "It is always better to do something than to not act at all."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What should I do if I have high blood pressure during my pregnancy?",
+      "faithfulness": 1.0,
+      "total_claims": 10,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "If you have high blood pressure during your pregnancy, it is important to contact a midwife clinic or an emergency care center immediately if you experience symptoms of preeclampsia.",
+          "verdict": "SUPPORTED",
+          "evidence": "Contact a midwifery clinic or an emergency open clinic immediately if you experience symptoms of preeclampsia."
+        },
+        {
+          "claim": "If the clinic is closed, seek care at an emergency department or a gynecological emergency unit.",
+          "verdict": "SUPPORTED",
+          "evidence": "If it is closed, seek care at an emergency department or a gynecological emergency department."
+        },
+        {
+          "claim": "You can also call 1177 for healthcare advice to help assess your symptoms and guide you on where to seek care.",
+          "verdict": "SUPPORTED",
+          "evidence": "Call the phone number 1177 if you want medical advice. You will receive help to assess symptoms and guidance on where to seek care."
+        },
+        {
+          "claim": "It is crucial to rest and avoid stress, as stress can further increase blood pressure.",
+          "verdict": "SUPPORTED",
+          "evidence": "It is important to rest and avoid stress if you have preeclampsia. Stress can cause blood pressure to rise further."
+        },
+        {
+          "claim": "Regular check-ups at the midwife clinic will include monitoring your blood pressure and checking for protein in your urine.",
+          "verdict": "SUPPORTED",
+          "evidence": "During the regular check-ups at the midwifery clinic, your blood pressure will be checked, and whether there is protein in your urine."
+        },
+        {
+          "claim": "If you have high blood pressure or preeclampsia, you may need extra check-ups, including ultrasound examinations.",
+          "verdict": "SUPPORTED",
+          "evidence": "If you have high blood pressure or preeclampsia, you may also be scheduled for extra check-ups, for example, to be examined with ultrasound."
+        },
+        {
+          "claim": "There is no medication that can eliminate preeclampsia, but you may receive medication to lower your blood pressure.",
+          "verdict": "SUPPORTED",
+          "evidence": "There is no medication that can eliminate pregnancy poisoning. However, you can receive medication that lowers blood pressure."
+        },
+        {
+          "claim": "Some individuals may need to be hospitalized for closer monitoring of their blood pressure and overall health.",
+          "verdict": "SUPPORTED",
+          "evidence": "Some may be admitted to the hospital. This allows healthcare staff to monitor blood pressure and your condition more easily."
+        },
+        {
+          "claim": "If your blood pressure becomes too high or if your kidneys and liver are significantly affected, it may be necessary for the baby to be born prematurely.",
+          "verdict": "SUPPORTED",
+          "evidence": "Babies may need to be born prematurely if, for example, your blood pressure becomes too high, or if your kidneys and liver are too severely affected by the disease."
+        },
+        {
+          "claim": "In such cases, medications may be given to facilitate early delivery, either by inducing labor or through a cesarean section.",
+          "verdict": "SUPPORTED",
+          "evidence": "In that case, you may receive medication that facilitates the baby being born prematurely. Either labor is induced, or the doctor performs a cesarean section."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "How can I support my teenager who seems upset about a family member being seriously ill?",
+      "faithfulness": 0.769,
+      "total_claims": 13,
+      "unsupported_claims": [
+        {
+          "claim": "It's crucial to validate their feelings and let them know that it's okay to feel this way.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        },
+        {
+          "claim": "This can help them feel included and understand the situation better.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        },
+        {
+          "claim": "There may be specific programs or groups that can provide additional assistance.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        }
+      ],
+      "all_checked_claims": [
+        {
+          "claim": "It's important to talk to your teenager about what is happening.",
+          "verdict": "SUPPORTED",
+          "evidence": "Children need to know what is happening and have the right to that information."
+        },
+        {
+          "claim": "Explain the situation in a simple way, ensuring that the information is truthful but not overwhelming.",
+          "verdict": "SUPPORTED",
+          "evidence": "Explain in simple terms what has happened and what will happen."
+        },
+        {
+          "claim": "Children and teenagers have the right to know what is going on and should be encouraged to ask questions and express their feelings.",
+          "verdict": "SUPPORTED",
+          "evidence": "Children need to be able to ask questions and receive answers about the illness of their relative."
+        },
+        {
+          "claim": "Allow your teenager to share how they feel about the situation.",
+          "verdict": "SUPPORTED",
+          "evidence": "Children need to talk about how they are doing and what they think, feel, and believe."
+        },
+        {
+          "claim": "They may experience a range of emotions such as sadness, worry, anger, or shame.",
+          "verdict": "SUPPORTED",
+          "evidence": "They may become sad, worried, angry, disappointed, and embarrassed."
+        },
+        {
+          "claim": "It's crucial to validate their feelings and let them know that it's okay to feel this way.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        },
+        {
+          "claim": "If possible, let your teenager be present when the family member receives care.",
+          "verdict": "SUPPORTED",
+          "evidence": "Allow the child to be present where the sick person is receiving care, when possible."
+        },
+        {
+          "claim": "This can help them feel included and understand the situation better.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        },
+        {
+          "claim": "Offer hope and comfort by explaining that the sick family member is receiving help to get better.",
+          "verdict": "SUPPORTED",
+          "evidence": "Try to provide hope and comfort. For example, tell them that the sick person is receiving help to feel better."
+        },
+        {
+          "claim": "If your teenager needs more support, encourage them to talk to trusted adults, such as school nurses or counselors.",
+          "verdict": "SUPPORTED",
+          "evidence": "Talk to trusted adults nearby. If you are in school, you can also contact, for example, the school nurse or the counselor."
+        },
+        {
+          "claim": "They can also reach out to youth clinics for conversation support.",
+          "verdict": "SUPPORTED",
+          "evidence": "You can also contact a youth clinic for conversation support."
+        },
+        {
+          "claim": "Check with your local municipality for available support services for young people who are close to someone who is seriously ill.",
+          "verdict": "SUPPORTED",
+          "evidence": "Contact your municipality to find out what support is available where you live."
+        },
+        {
+          "claim": "There may be specific programs or groups that can provide additional assistance.",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "How can I cope with grief after losing someone?",
+      "faithfulness": 0.857,
+      "total_claims": 14,
+      "unsupported_claims": [
+        {
+          "claim": "Seek Professional Help: If you're struggling, don't hesitate to reach out to healthcare professionals for support",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        },
+        {
+          "claim": "It's okay to seek help and take the time you need to heal",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        }
+      ],
+      "all_checked_claims": [
+        {
+          "claim": "Coping with grief after losing someone can be a challenging process",
+          "verdict": "SUPPORTED",
+          "evidence": "Learning to live with grief takes different amounts of time for different people."
+        },
+        {
+          "claim": "it's important to know that there are various ways to manage your feelings",
+          "verdict": "SUPPORTED",
+          "evidence": "There are things that can make it easier when you are grieving."
+        },
+        {
+          "claim": "Talk About Your Feelings: Share your feelings with others, even if it sometimes feels like no one truly understands",
+          "verdict": "SUPPORTED",
+          "evidence": "Tell others. Share with others how you feel, even if it sometimes seems like no one really understands."
+        },
+        {
+          "claim": "It can be helpful to express what kind of support you need from those around you",
+          "verdict": "SUPPORTED",
+          "evidence": "It is helpful if you can try to express what kind of support you want."
+        },
+        {
+          "claim": "Join a Support Group: Consider contacting a healthcare center or hospital to connect with a self-help group or start your own",
+          "verdict": "SUPPORTED",
+          "evidence": "Contact a support group. Some people find it helpful to talk more with someone or some people who have similar experiences."
+        },
+        {
+          "claim": "Support groups can provide a space to talk with others who have similar experiences",
+          "verdict": "SUPPORTED",
+          "evidence": "Some people find it helpful to talk more with someone or some people who have similar experiences."
+        },
+        {
+          "claim": "Write Down Your Thoughts: Try writing about how your grief feels, both during your saddest moments and when you feel a bit better",
+          "verdict": "SUPPORTED",
+          "evidence": "You can try writing about how the grief feels. Both when you are at your saddest and when you feel less sad."
+        },
+        {
+          "claim": "You can also write letters to the person who has passed away to express your thoughts and feelings",
+          "verdict": "SUPPORTED",
+          "evidence": "You can write to the person who has died and explain your thoughts and feelings."
+        },
+        {
+          "claim": "Participate in Ceremonies: Being part of farewell ceremonies, like funerals, can help make the loss feel more real and provide closure",
+          "verdict": "SUPPORTED",
+          "evidence": "It is usually good to participate in ceremonies to say goodbye to the one who has died, such as a funeral."
+        },
+        {
+          "claim": "Take Breaks from Grief: Allow yourself to engage in activities you usually enjoy or need to do",
+          "verdict": "SUPPORTED",
+          "evidence": "Grief can feel a little lighter if you can occasionally allow yourself to try to do things that you usually enjoy or that you need to do."
+        },
+        {
+          "claim": "Maintain Regular Routines: Try to eat and sleep at regular times",
+          "verdict": "SUPPORTED",
+          "evidence": "Try to eat and sleep at regular times."
+        },
+        {
+          "claim": "Seek Professional Help: If you're struggling, don't hesitate to reach out to healthcare professionals for support",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        },
+        {
+          "claim": "the process of grieving is unique to each individual and can take different amounts of time",
+          "verdict": "SUPPORTED",
+          "evidence": "Learning to live with grief takes different amounts of time for different people."
+        },
+        {
+          "claim": "It's okay to seek help and take the time you need to heal",
+          "verdict": "UNSUPPORTED",
+          "evidence": "NO MATCHING SENTENCE FOUND after checking all context"
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What can I do to reduce sugar in my diet to protect my teeth?",
+      "faithfulness": 1.0,
+      "total_claims": 9,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "Avoid sweets: Steer clear of candy, ice cream, cakes, and pastries, especially on weekdays.",
+          "verdict": "SUPPORTED",
+          "evidence": "Avoid eating candy, ice cream, cookies, and pastries, especially on weekdays."
+        },
+        {
+          "claim": "Limit sugary drinks: It's particularly important to avoid soda and other sweet beverages, including sweetened coffee or tea.",
+          "verdict": "SUPPORTED",
+          "evidence": "It is particularly important not to drink soda and other sweet beverages. This also applies to hot drinks like sweetened coffee or tea."
+        },
+        {
+          "claim": "Choose lower-sugar foods: Opt for bread, cereals, yogurt, and muesli that are marked with the 'Nyckelhålet' symbol, as these contain less sugar than those without the label.",
+          "verdict": "SUPPORTED",
+          "evidence": "A good way to reduce sugar is to choose bread, cereals, yogurt, and muesli that are marked with the Keyhole symbol. These foods contain less sugar than foods that do not have the label."
+        },
+        {
+          "claim": "Be mindful of food labels: Check the ingredient list; if sugar is listed at the beginning, the food contains a lot of sugar.",
+          "verdict": "SUPPORTED",
+          "evidence": "The food contains a lot of sugar if it is listed at the beginning of the ingredient list."
+        },
+        {
+          "claim": "Eat regular meals: Try to eat at consistent times and avoid snacking between meals to allow saliva to repair minor damage caused by acids.",
+          "verdict": "SUPPORTED",
+          "evidence": "Eat at regular times. Avoid snacking between meals. This allows saliva to repair the small damage caused by the acid."
+        },
+        {
+          "claim": "Let your teeth rest: Allow at least two hours between meals.",
+          "verdict": "SUPPORTED",
+          "evidence": "Let the teeth rest for at least two hours between meals."
+        },
+        {
+          "claim": "Stay hydrated: Drink water if you're thirsty between meals.",
+          "verdict": "SUPPORTED",
+          "evidence": "Drink water if you are thirsty between meals."
+        },
+        {
+          "claim": "Choose fibrous foods: Eat foods that require a lot of chewing, such as fruits and vegetables, which can help produce more saliva to protect your teeth from acid.",
+          "verdict": "SUPPORTED",
+          "evidence": "Preferably eat foods that require a lot of chewing, such as fruits and vegetables that are high in fiber. This produces more saliva, which protects the teeth from acid in the mouth."
+        },
+        {
+          "claim": "Additionally, avoid acidic foods and drinks, and if you consume them, rinse your mouth with water and wait at least an hour before brushing your teeth to prevent enamel damage.",
+          "verdict": "SUPPORTED",
+          "evidence": "Avoid acidic drinks and foods, which increase the risk of erosive damage to the teeth. Rinse your mouth with water and wait at least one hour before brushing your teeth if you have consumed acidic drinks, such as juice or soda."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What should I do if I think I might have narcolepsy?",
+      "faithfulness": 1.0,
+      "total_claims": 7,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "If you think you might have narcolepsy, you should contact a healthcare center (vårdcentral) to see a doctor.",
+          "verdict": "SUPPORTED",
+          "evidence": "Contact a healthcare center to see a doctor if you think you have narcolepsy."
+        },
+        {
+          "claim": "If the doctor suspects that you have narcolepsy, you may be referred to a neurologist.",
+          "verdict": "SUPPORTED",
+          "evidence": "If they suspect that you have narcolepsy, you may be referred to a neurologist."
+        },
+        {
+          "claim": "You can also call the number 1177 for healthcare advice, where you can receive help in assessing your symptoms or guidance on where to seek care.",
+          "verdict": "SUPPORTED",
+          "evidence": "Call the phone number 1177 if you want medical advice. You can get help assessing symptoms or assistance with where to seek care."
+        },
+        {
+          "claim": "During your visit, you will discuss your sleep habits and symptoms with the doctor.",
+          "verdict": "SUPPORTED",
+          "evidence": "You will be able to tell the doctor about your sleep habits and your problems."
+        },
+        {
+          "claim": "You may need to undergo a sleep test and possibly provide a spinal fluid sample, as both tests might be necessary for a diagnosis.",
+          "verdict": "SUPPORTED",
+          "evidence": "After that, you may undergo a sleep test and provide a cerebrospinal fluid sample. Sometimes you may need to do both for the doctor to be able to make a diagnosis."
+        },
+        {
+          "claim": "Narcolepsy cannot be completely cured, but there are several medications available that can help alleviate symptoms, including those that increase wakefulness during the day, reduce cataplexy attacks, and improve nighttime sleep.",
+          "verdict": "SUPPORTED",
+          "evidence": "Narcolepsy cannot be completely cured, but there are several medications that can alleviate the symptoms. There are medications that increase wakefulness during the day, reduce attacks of cataplexy, and improve nighttime sleep."
+        },
+        {
+          "claim": "Sometimes, multiple medications may be required to manage the condition effectively.",
+          "verdict": "SUPPORTED",
+          "evidence": "It may sometimes be necessary for you to use several different medications."
+        }
+      ],
+      "judge_error": null
+    },
+    {
+      "question": "What happens to the vitreous body in the eye as I age?",
+      "faithfulness": 1.0,
+      "total_claims": 8,
+      "unsupported_claims": [],
+      "all_checked_claims": [
+        {
+          "claim": "As you age, the vitreous body in your eye undergoes several changes.",
+          "verdict": "SUPPORTED",
+          "evidence": "The vitreous body shrinks."
+        },
+        {
+          "claim": "From around the age of 50, the vitreous body becomes more fluid-like, resembling water.",
+          "verdict": "SUPPORTED",
+          "evidence": "From the age of 50, the vitreous body becomes even more fluid, like water."
+        },
+        {
+          "claim": "it shrinks and eventually detaches from the retina.",
+          "verdict": "SUPPORTED",
+          "evidence": "The vitreous body also shrinks and eventually detaches from the retina."
+        },
+        {
+          "claim": "This process is known as vitreous detachment and is very common.",
+          "verdict": "SUPPORTED",
+          "evidence": "This is called vitreous detachment. It is very common."
+        },
+        {
+          "claim": "Most people experience this in middle age or later in life.",
+          "verdict": "SUPPORTED",
+          "evidence": "Most people experience vitreous detachment in middle age or later in life."
+        },
+        {
+          "claim": "it typically does not cause serious issues; it is a part of the aging process.",
+          "verdict": "SUPPORTED",
+          "evidence": "It usually does not cause any serious problems, but is a part of aging."
+        },
+        {
+          "claim": "if the vitreous body pulls on the retina during this detachment, you may see flashes of light.",
+          "verdict": "SUPPORTED",
+          "evidence": "If the vitreous body pulls on the retina when it detaches. Sometimes the vitreous body pulls on the retina when it detaches. Then you may see flashes of light."
+        },
+        {
+          "claim": "it is important to have your eye examined by an ophthalmologist, as you may need treatment.",
+          "verdict": "SUPPORTED",
+          "evidence": "You need to have your eye examined by an ophthalmologist. You may need treatment."
+        }
+      ],
+      "judge_error": null
+    }
+  ],
+  "methodology_note": "Score is computed programmatically from supported/total claim ratio, not a self-reported float. Every UNSUPPORTED verdict requires the judge to have searched the full context and found no matching sentence. Every SUPPORTED verdict requires a verbatim quote. This does not guarantee the quote is real — spot-check flagged AND a sample of clean answers against source text before treating any run as final.",
+  "known_bugs_fixed": [
+    "v1: judge context was 203-char preview field (14% of real chunk)",
+    "v1.1: judge context capped at 4000 chars (still cross-lingual EN-answer vs SV-context)",
+    "v2: context translated to English, but reasoning was ONE sentence covering ALL flagged claims — judge reverted to vague impressions under multi-claim load",
+    "v3: every claim gets its own quote-or-absence entry, score computed programmatically"
+  ]
+}
