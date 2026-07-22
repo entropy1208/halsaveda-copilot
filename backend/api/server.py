@@ -222,7 +222,7 @@ async def get_stats():
                 "index_name": "halsaveda-index"
             },
             "models": {
-                "embedding": "text-embedding-3-small",
+                "embedding": "text-embedding-3-large",
                 "llm": "gpt-4o-mini"
             },
             "usage": {

@@ -30,8 +30,8 @@ load_dotenv()
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
-EMBEDDING_MODEL = "text-embedding-3-small"
-EMBEDDING_DIM   = 1536
+EMBEDDING_MODEL = "text-embedding-3-large"
+EMBEDDING_DIM   = 3072
 INDEX_NAME      = "halsaveda-index"
 BATCH_SIZE      = 100   # Pinecone max per upsert call
 EMBED_BATCH     = 50    # OpenAI embeddings per request (balance latency/cost)

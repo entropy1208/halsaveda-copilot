@@ -1,0 +1,244 @@
+{
+  "n_questions": 34,
+  "mean_faithfulness": 0.978,
+  "fully_faithful": 30,
+  "flagged": 4,
+  "per_question": [
+    {
+      "question": "What should I do if my tinnitus is bothering me, especially when it's quiet?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding self-help strategies for managing tinnitus."
+    },
+    {
+      "question": "What are the main types of blood vessels in the body and how do they work?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately summarizes the types of blood vessels and their functions as described in the context."
+    },
+    {
+      "question": "Where can I find support or guidelines for managing panic disorder in Sweden?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding support and guidelines for managing panic disorder in Sweden."
+    },
+    {
+      "question": "What could be causing my neck and shoulder pain?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding the causes of neck and shoulder pain."
+    },
+    {
+      "question": "What types of jobs should I avoid if I have eczema?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding jobs to avoid if you have eczema."
+    },
+    {
+      "question": "What should I do if my child is refusing to eat and it's causing stress for both of us?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context without introducing unsupported claims."
+    },
+    {
+      "question": "What kind of support is available for children with ADHD who struggle with communication and learning?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the support available for children with ADHD as described in the context."
+    },
+    {
+      "question": "How does our body detect different sensations like touch or pain?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding how the body detects different sensations."
+    },
+    {
+      "question": "Does using my phone around my child affect them?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding the effects of phone use around children and recommendations for screen time."
+    },
+    {
+      "question": "I'm having a miscarriage, what should I know about what happens?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding miscarriages and does not contain unsupported claims."
+    },
+    {
+      "question": "How long does the hepatitis A vaccine protect my child?",
+      "faithfulness": 0.7,
+      "unsupported_claims": [
+        {
+          "claim": "The hepatitis A vaccine provides protection for your child for at least 30 years after the third dose of the combination vaccine (which includes both hepatitis A and hepatitis B).",
+          "search_note": "I checked for information regarding the duration of protection after the third dose of the hepatitis A vaccine. The context states that after the third dose, children have protection against hepatitis A for at least 30 years, but it does not specify that this is specifically after the third dose of the combination vaccine, which includes both hepatitis A and B. The context does not clarify that the protection duration is the same for the combination vaccine as it is for the hepatitis A vaccine alone."
+        },
+        {
+          "claim": "If your child is traveling within a month and only needs two doses, a strengthened vaccine can be given, which also provides protection for at least 30 years after the second dose.",
+          "search_note": "I searched for details about the protection duration of the strengthened vaccine after two doses. The context mentions that an enhanced vaccine can be given if traveling within a month and that it provides protection for at least 30 years after the second dose, but it does not specify that this is a 'strengthened vaccine' or that it is equivalent to the combination vaccine's protection duration."
+        }
+      ],
+      "reasoning": "The answer contains unsupported claims regarding the specifics of the hepatitis A vaccine's protection duration and the terminology used for the vaccine."
+    },
+    {
+      "question": "How does my body produce red blood cells and what role do they play?",
+      "faithfulness": 0.85,
+      "unsupported_claims": [
+        {
+          "claim": "A red blood cell lives for about 120 days.",
+          "search_note": "I searched for the lifespan of red blood cells in the context, and while it discusses the breakdown of old blood cells, it does not specify the lifespan of red blood cells as 120 days."
+        }
+      ],
+      "reasoning": "The answer includes a specific lifespan for red blood cells that is not mentioned in the context."
+    },
+    {
+      "question": "What should I do if I forget to take a birth control pill?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding what to do if a birth control pill is missed."
+    },
+    {
+      "question": "What should I do if I have a sore throat and feel sick?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context without introducing unsupported claims."
+    },
+    {
+      "question": "What should I do about my adopted child's health check after we return to Sweden?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding the health check for the adopted child after returning to Sweden."
+    },
+    {
+      "question": "What should I expect during the examination if I think I have pericarditis?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "All claims in the answer are supported by the context provided."
+    },
+    {
+      "question": "What should I pack for my trip to take care of minor injuries and illnesses?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding what to pack for minor injuries and illnesses while traveling."
+    },
+    {
+      "question": "What should I know about brown spots on my skin from sun exposure?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding brown spots on the skin from sun exposure."
+    },
+    {
+      "question": "How much extra food should I eat during each trimester of my pregnancy?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding the extra caloric needs during each trimester of pregnancy."
+    },
+    {
+      "question": "What should I know about getting enough iron and vitamins if I'm following a vegetarian diet in Sweden?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding iron, vitamins, and dietary considerations for a vegetarian diet in Sweden."
+    },
+    {
+      "question": "What should I do if I have a severe allergic reaction to insect bites?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding the management of severe allergic reactions to insect bites."
+    },
+    {
+      "question": "How can I help my 6-7 year old express their feelings better?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the strategies for helping a 6-7 year old express their feelings as described in the context."
+    },
+    {
+      "question": "What are some ways to support my child's language development between ages one and two?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding supporting a child's language development between ages one and two."
+    },
+    {
+      "question": "What should I expect in my child's development between the ages of 10 and 12?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding the developmental changes in children aged 10 to 12."
+    },
+    {
+      "question": "What happens during surgery for inflamed intestinal pouches and will I need a stoma afterwards?",
+      "faithfulness": 0.85,
+      "unsupported_claims": [
+        {
+          "claim": "Typically, the intestine parts can be sewn together after three to six months, and you may no longer need the stoma.",
+          "search_note": "I searched for the timeframe regarding when the intestine parts can be sewn together and the potential need for a stoma. The context states that the parts can often be sewn together after three to six months, but it does not specify that this is typical or that you may no longer need the stoma, making this claim unsupported."
+        }
+      ],
+      "reasoning": "The claim about the typical timeframe for sewing intestine parts together and the potential to no longer need a stoma is not explicitly supported by the context."
+    },
+    {
+      "question": "How long does my child need to stay home if they have rubella?",
+      "faithfulness": 0.85,
+      "unsupported_claims": [
+        {
+          "claim": "children should stay home until they are well enough to participate in regular activities and have been fever-free for one day without taking fever-reducing medication",
+          "search_note": "I checked for specific guidelines on how long children should stay home if they have rubella. The context states that the child's condition determines when they can return, and they should be able to participate in regular activities and be fever-free for one day without fever-reducing medication, but it does not specify that they should stay home until they are well enough to participate in regular activities."
+        }
+      ],
+      "reasoning": "The answer includes a claim about when children should return to activities that is not fully supported by the context."
+    },
+    {
+      "question": "What can I do to help my baby with colic and gas after feeding?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding strategies to help a baby with colic and gas after feeding."
+    },
+    {
+      "question": "How can I support a friend who is having suicidal thoughts?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the context provided without introducing unsupported claims."
+    },
+    {
+      "question": "What should I do if I have high blood pressure during my pregnancy?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding high blood pressure during pregnancy and preeclampsia."
+    },
+    {
+      "question": "How can I support my teenager who seems upset about a family member being seriously ill?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the context and provides appropriate support strategies for a teenager dealing with a family member's serious illness."
+    },
+    {
+      "question": "How can I cope with grief after losing someone?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the context provided, summarizing coping strategies for grief without introducing unsupported claims."
+    },
+    {
+      "question": "What can I do to reduce sugar in my diet to protect my teeth?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the recommendations for reducing sugar intake and protecting teeth as outlined in the context."
+    },
+    {
+      "question": "What should I do if I think I might have narcolepsy?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding what to do if one suspects they have narcolepsy."
+    },
+    {
+      "question": "What happens to the vitreous body in the eye as I age?",
+      "faithfulness": 1.0,
+      "unsupported_claims": [],
+      "reasoning": "The answer accurately reflects the information provided in the context regarding the aging process of the vitreous body."
+    }
+  ],
+  "methodology_note": "Score computed programmatically from flagged-claim count, not a self-reported float. Every flagged claim carries a search_note — verify it against source text by hand before trusting it. This harness has produced false positives in every prior version; treat every flag as unverified until manually checked.",
+  "known_bugs_fixed": [
+    "v1: judge context was 203-char preview (14% of real chunk)",
+    "v1.1: judge context capped at 4000 chars, cross-lingual mismatch",
+    "v2: monolingual judging, but ONE reasoning sentence covered ALL flagged claims per question — judge gave vague impressions under multi-claim load instead of real per-claim verification",
+    "v3: forced full-answer atomization, which caused the judge to flag empathetic filler and the chatbot's own required safety-fallback sentence as ungrounded medical claims",
+    "v2+quotation fix (this file): per-FLAGGED-claim search_note required, transitional/empathetic/safety-redirect language explicitly excluded from being claims, single .format() call (no double-format brace collision)"
+  ]
+}

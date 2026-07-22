@@ -21,7 +21,7 @@ class HealthQueryEngine:
             api_key=openai_key,
             http_client=http_client
         )
-        self.embedding_model = 'text-embedding-3-small'
+        self.embedding_model = 'text-embedding-3-large'
         
         # Pinecone
         pinecone_key = os.getenv('PINECONE_API_KEY')
