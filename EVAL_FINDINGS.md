@@ -127,33 +127,49 @@ found all session:**
 
 **Real corrected faithfulness: 33/34.**
 
-### The one confirmed real defect — characterized precisely
+### The one confirmed real defect — characterized precisely (corrected twice)
 
-Initial hypothesis (wrong, corrected after checking full untruncated chunk
-text): cross-entity conflation, i.e. the chatbot borrowing measles's
-stay-home rule for a rubella question because no rubella-specific rule was
-retrieved.
+Two wrong hypotheses along the way, both corrected by checking actual
+retrieval output rather than trusting inference — documenting the mistakes,
+not hiding them:
 
-**Actual finding after full verification:** a rubella-specific rule *was*
-retrieved (rank 3 of 5, score 0.451) — **"Barnet ska vara hemma i minst åtta
-dagar efter att hen har fått utslag"** (child must stay home at least 8 days
-after rash onset) — but the chatbot's answer never used this number. It
-defaulted entirely to generic criteria (fever-free one day, well enough for
-normal activities) that appear across several childhood-illness sections in
-the same chunk, and dropped the one rubella-specific fact it had access to.
+1. **First hypothesis (wrong):** cross-entity conflation — chatbot borrowing
+   measles's stay-home rule because no rubella-specific rule was retrieved.
+   Corrected after checking full untruncated chunk text, which showed a
+   rubella-specific rule *does* exist in the corpus.
 
-**This is an omission/underuse defect, not fabrication and not cross-entity
-conflation.** The chatbot did not invent or misattribute anything — it had
-the correct specific answer in context and gave a generically-true but
-incomplete answer instead. Arguably worse in practice than a clean
-"I don't know" (which the chatbot does correctly in other cases): the answer
-*looks* complete and authoritative while quietly missing the number the user
-actually asked for.
+2. **Second hypothesis (also wrong):** omission/underuse — the chatbot had
+   the rubella-specific number in context and failed to use it. This looked
+   right until a targeted prompt fix ("state specific numbers when
+   available") was added and tested: four consecutive runs, same "the
+   retrieved information doesn't specify" answer, zero change. That result
+   only makes sense if the number was never actually in the chatbot's
+   context — which prompted checking retrieval at the chatbot's REAL default
+   top_k=3 (the original investigation had used top_k=5 to find the number,
+   silently changing the experiment).
 
-**Proposed fix (untested, next session):** add an explicit instruction to
-`chatbot.py`'s system prompt — when a retrieved chunk contains a specific
-number that directly answers the question, that number must be stated; a
-generic criterion must not be substituted for an available specific one.
+**Actual, confirmed root cause:** the rubella-specific rule — **"Barnet ska
+vara hemma i minst åtta dagar efter att hen har fått utslag"** (at least 8
+days after rash onset) — sits at rank 4 (score 0.451) for this query. The
+chatbot's default `top_k=3` never retrieves it. Confirmed directly:
+querying at top_k=3 and checking all 3 returned chunks for "åtta dagar"
+returns zero matches, every time.
+
+**This is a retrieval-depth defect, not omission and not fabrication.** The
+chatbot's answer ("the retrieved information doesn't specify... contact
+1177") is the CORRECT, safe response given what it could actually see — it's
+not failing, it's accurately reporting a real gap in its own context window.
+The source document (a combined childhood-illness guide covering measles,
+rubella, scarlet fever, and more) packs several disease-specific rules into
+similarly-scored chunks; three outscore the rubella-specific one by a thin
+margin (0.45–0.50 range), pushing it just past `top_k=3`.
+
+**Fix status:** not applied. Raising `top_k` globally is a plausible fix but
+untested and has real tradeoffs (more tokens per call, more opportunity for
+the entity-conflation risk found earlier in the session, no guarantee it
+doesn't just shift some other answer's needed chunk below the new cutoff).
+Needs its own isolated, measured test — not a reflexive change. Logged as an
+open item, not fixed this session.
 
 ---
 
@@ -257,9 +273,15 @@ Not "100% recall, 97% faithful, ship it." The real findings:
 
 ## Open items for future work
 
-- [ ] `chatbot.py`: add instruction to prefer specific numbers from context
-      over generic criteria when both are available (targets the rubella
-      omission defect directly)
+- [ ] Retrieval depth: test whether raising default `top_k` (3→5) closes the
+      rubella-style gap without introducing new entity-conflation risk or
+      degrading other questions — isolated, measured test, not a reflexive
+      global change
+- [x] `chatbot.py`: "prefer specific numbers" instruction added and tested —
+      confirmed NOT the fix (four consecutive runs, no change), because the
+      root cause was retrieval depth, not prompt behavior. Instruction left
+      in place since it's harmless and correct for cases where the number
+      IS in context; just wasn't the fix for this specific case
 - [ ] `agent_chatbot.py`: reduce `MAX_TOOL_ITERATIONS` default to 1; re-test
       retry value now that base embeddings are stronger
 - [ ] Judge: automated faithfulness score should be treated as a triage
