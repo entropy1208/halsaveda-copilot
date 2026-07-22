@@ -1,0 +1,283 @@
+{
+  "n_questions": 34,
+  "recall_at_k": {
+    "recall@1": 0.794,
+    "recall@3": 1.0,
+    "recall@5": 1.0
+  },
+  "mrr": 0.882,
+  "per_question": [
+    {
+      "question": "What should I do if my tinnitus is bothering me, especially when it's quiet?",
+      "expected_url": "https://www.1177.se/sjukdomar--besvar/oron-nasa-och-hals/horsel/tinnitus/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/oron-nasa-och-hals/horsel/tinnitus/",
+      "top_score": 0.552
+    },
+    {
+      "question": "What are the main types of blood vessels in the body and how do they work?",
+      "expected_url": "https://www.1177.se/liv--halsa/sa-fungerar-kroppen/hjarta-och-blodomlopp/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/liv--halsa/sa-fungerar-kroppen/hjarta-och-blodomlopp/",
+      "top_score": 0.419
+    },
+    {
+      "question": "Where can I find support or guidelines for managing panic disorder in Sweden?",
+      "expected_url": "https://www.1177.se/sjukdomar--besvar/psykiska-sjukdomar-och-besvar/angest/paniksyndrom/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/psykiska-sjukdomar-och-besvar/angest/paniksyndrom/",
+      "top_score": 0.669
+    },
+    {
+      "question": "What could be causing my neck and shoulder pain?",
+      "expected_url": "https://www.1177.se/sjukdomar--besvar/skelett-leder-och-muskler/rygg-och-nacke/ont-i-nacke-och-axlar/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/skelett-leder-och-muskler/rygg-och-nacke/ont-i-nacke-och-axlar/",
+      "top_score": 0.47
+    },
+    {
+      "question": "What types of jobs should I avoid if I have eczema?",
+      "expected_url": "https://www.1177.se/sjukdomar--besvar/hud-har-och-naglar/klada-utslag-och-eksem/atopiskt-eksem--bojveckseksem/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/hud-har-och-naglar/klada-utslag-och-eksem/atopiskt-eksem--bojveckseksem/",
+      "top_score": 0.473
+    },
+    {
+      "question": "What should I do if my child is refusing to eat and it's causing stress for both of us?",
+      "expected_url": "https://www.1177.se/barn--gravid/att-ta-hand-om-barn/mat-och-dryck-for-barn/nar-barn-har-svart-att-ata/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/barn--gravid/att-ta-hand-om-barn/mat-och-dryck-for-barn/nar-barn-har-svart-att-ata/",
+      "top_score": 0.462
+    },
+    {
+      "question": "What kind of support is available for children with ADHD who struggle with communication and learning?",
+      "expected_url": "https://www.1177.se/sjukdomar--besvar/hjarna-och-nerver/neuropsykiatriska-funktionsnedsattningar/adhd/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/hjarna-och-nerver/neuropsykiatriska-funktionsnedsattningar/adhd/",
+      "top_score": 0.509
+    },
+    {
+      "question": "How does our body detect different sensations like touch or pain?",
+      "expected_url": "https://www.1177.se/liv--halsa/sa-fungerar-kroppen/sa-fungerar-kanseln/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/liv--halsa/sa-fungerar-kroppen/sa-fungerar-kanseln/",
+      "top_score": 0.495
+    },
+    {
+      "question": "Does using my phone around my child affect them?",
+      "expected_url": "https://www.1177.se/liv--halsa/sunda-vanor/barn-och-skarmar/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/liv--halsa/sunda-vanor/barn-och-skarmar/",
+      "top_score": 0.404
+    },
+    {
+      "question": "I'm having a miscarriage, what should I know about what happens?",
+      "expected_url": "https://www.1177.se/barn--gravid/graviditet/avbruten-graviditet/missfall/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/barn--gravid/graviditet/avbruten-graviditet/missfall/",
+      "top_score": 0.432
+    },
+    {
+      "question": "How long does the hepatitis A vaccine protect my child?",
+      "expected_url": "https://www.1177.se/liv--halsa/reserad-och-vaccinationer/vaccinationer/vaccination-mot-hepatit-a/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/liv--halsa/reserad-och-vaccinationer/vaccinationer/vaccination-mot-hepatit-a/",
+      "top_score": 0.571
+    },
+    {
+      "question": "How does my body produce red blood cells and what role do they play?",
+      "expected_url": "https://www.1177.se/liv--halsa/sa-fungerar-kroppen/blodet/",
+      "first_correct_rank": 3,
+      "reciprocal_rank": 0.333,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/hjarta-och-blodkarl/blodsjukdomar/blodbrist/",
+      "top_score": 0.477
+    },
+    {
+      "question": "What should I do if I forget to take a birth control pill?",
+      "expected_url": "https://www.1177.se/liv--halsa/sexuell-halsa/skydd-mot-graviditet/p-piller/",
+      "first_correct_rank": 2,
+      "reciprocal_rank": 0.5,
+      "top_result_url": "https://www.1177.se/liv--halsa/sexuell-halsa/skydd-mot-graviditet/mellanpiller-och-minipiller/",
+      "top_score": 0.489
+    },
+    {
+      "question": "What should I do if I have a sore throat and feel sick?",
+      "expected_url": "https://www.1177.se/sjukdomar--besvar/oron-nasa-och-hals/hals/ont-i-halsen/",
+      "first_correct_rank": 2,
+      "reciprocal_rank": 0.5,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/infektioner/forkylning-och-influensa/forkylning/",
+      "top_score": 0.465
+    },
+    {
+      "question": "What should I do about my adopted child's health check after we return to Sweden?",
+      "expected_url": "https://www.1177.se/barn--gravid/att-vara-foralder/foraldraskap-och-relationen-med-barnet/adoption/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/barn--gravid/att-vara-foralder/foraldraskap-och-relationen-med-barnet/adoption/",
+      "top_score": 0.719
+    },
+    {
+      "question": "What should I expect during the examination if I think I have pericarditis?",
+      "expected_url": "https://www.1177.se/sjukdomar--besvar/hjarta-och-blodkarl/inflammation-och-infektion-i-hjartat/hjartsacksinflammation/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/hjarta-och-blodkarl/inflammation-och-infektion-i-hjartat/hjartsacksinflammation/",
+      "top_score": 0.459
+    },
+    {
+      "question": "What should I pack for my trip to take care of minor injuries and illnesses?",
+      "expected_url": "https://www.1177.se/liv--halsa/reserad-och-vaccinationer/allmanna-reserad/reseapotek/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/liv--halsa/reserad-och-vaccinationer/allmanna-reserad/reseapotek/",
+      "top_score": 0.532
+    },
+    {
+      "question": "What should I know about brown spots on my skin from sun exposure?",
+      "expected_url": "https://www.1177.se/sjukdomar--besvar/hud-har-och-naglar/fodelsemarken-och-hudforandringar/lentigo-solaris--solflackar/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/hud-har-och-naglar/fodelsemarken-och-hudforandringar/lentigo-solaris--solflackar/",
+      "top_score": 0.531
+    },
+    {
+      "question": "How much extra food should I eat during each trimester of my pregnancy?",
+      "expected_url": "https://www.1177.se/barn--gravid/graviditet/livsstil-och-halsa-under-graviditeten/bra-mat-nar-du-ar-gravid/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/barn--gravid/graviditet/livsstil-och-halsa-under-graviditeten/bra-mat-nar-du-ar-gravid/",
+      "top_score": 0.596
+    },
+    {
+      "question": "What should I know about getting enough iron and vitamins if I'm following a vegetarian diet in Sweden?",
+      "expected_url": "https://www.1177.se/liv--halsa/ata-for-att-ma-bra/att-ata-vegetariskt/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/liv--halsa/ata-for-att-ma-bra/att-ata-vegetariskt/",
+      "top_score": 0.636
+    },
+    {
+      "question": "What should I do if I have a severe allergic reaction to insect bites?",
+      "expected_url": "https://www.1177.se/sjukdomar--besvar/allergier-och-overkanslighet/insektsallergi/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/allergier-och-overkanslighet/insektsallergi/",
+      "top_score": 0.559
+    },
+    {
+      "question": "How can I help my 6-7 year old express their feelings better?",
+      "expected_url": "https://www.1177.se/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-6-7-ar/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-6-7-ar/",
+      "top_score": 0.468
+    },
+    {
+      "question": "What are some ways to support my child's language development between ages one and two?",
+      "expected_url": "https://www.1177.se/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-1-2-ar/",
+      "first_correct_rank": 2,
+      "reciprocal_rank": 0.5,
+      "top_result_url": "https://www.1177.se/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-2-3-ar/",
+      "top_score": 0.504
+    },
+    {
+      "question": "What should I expect in my child's development between the ages of 10 and 12?",
+      "expected_url": "https://www.1177.se/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-10-12-ar/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-10-12-ar/",
+      "top_score": 0.542
+    },
+    {
+      "question": "What happens during surgery for inflamed intestinal pouches and will I need a stoma afterwards?",
+      "expected_url": "https://www.1177.se/sjukdomar--besvar/mage-och-tarm/tarmbesvar/inflammerade-tarmfickor/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/mage-och-tarm/tarmbesvar/inflammerade-tarmfickor/",
+      "top_score": 0.62
+    },
+    {
+      "question": "How long does my child need to stay home if they have rubella?",
+      "expected_url": "https://www.1177.se/barn--gravid/vanliga-besvar-och-sjukdomar-hos-barn/vanliga-sjukdomar-och-besvar-hos-barn--aldre-an-1-ar/barnsjukdomar--smittguide/",
+      "first_correct_rank": 2,
+      "reciprocal_rank": 0.5,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/hud-har-och-naglar/infektioner-pa-huden/massling/",
+      "top_score": 0.497
+    },
+    {
+      "question": "What can I do to help my baby with colic and gas after feeding?",
+      "expected_url": "https://www.1177.se/barn--gravid/vanliga-besvar-och-sjukdomar-hos-barn/vanliga-sjukdomar-och-besvar-hos-barn-0-1-ar/spadbarnskolik/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/barn--gravid/vanliga-besvar-och-sjukdomar-hos-barn/vanliga-sjukdomar-och-besvar-hos-barn-0-1-ar/spadbarnskolik/",
+      "top_score": 0.543
+    },
+    {
+      "question": "How can I support a friend who is having suicidal thoughts?",
+      "expected_url": "https://www.1177.se/sjukdomar--besvar/psykiska-sjukdomar-och-besvar/sjalvmordstankar/hur-kan-du-hjalpa-en-person-som-har-sjalvmordstankar/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/psykiska-sjukdomar-och-besvar/sjalvmordstankar/hur-kan-du-hjalpa-en-person-som-har-sjalvmordstankar/",
+      "top_score": 0.487
+    },
+    {
+      "question": "What should I do if I have high blood pressure during my pregnancy?",
+      "expected_url": "https://www.1177.se/barn--gravid/graviditet/graviditetsbesvar-och-sjukdomar/havandeskapsforgiftning/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/barn--gravid/graviditet/graviditetsbesvar-och-sjukdomar/havandeskapsforgiftning/",
+      "top_score": 0.509
+    },
+    {
+      "question": "How can I support my teenager who seems upset about a family member being seriously ill?",
+      "expected_url": "https://www.1177.se/barn--gravid/nar-familjelivet-ar-svart/att-ma-daligt-som-foralder/att-prata-med-barn-nar-en-foralder-ar-allvarligt-sjuk/",
+      "first_correct_rank": 3,
+      "reciprocal_rank": 0.333,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/hjarna-och-nerver/larande-forstaelse-och-minne/narstaende-till-nagon-med-en-demenssjukdom/",
+      "top_score": 0.482
+    },
+    {
+      "question": "How can I cope with grief after losing someone?",
+      "expected_url": "https://www.1177.se/liv--halsa/psykisk-halsa/sorg-nar-nagon-har-dott/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/liv--halsa/psykisk-halsa/sorg-nar-nagon-har-dott/",
+      "top_score": 0.483
+    },
+    {
+      "question": "What can I do to reduce sugar in my diet to protect my teeth?",
+      "expected_url": "https://www.1177.se/liv--halsa/tandhalsa/bra-mat-och-dryck-for-tanderna/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/liv--halsa/tandhalsa/bra-mat-och-dryck-for-tanderna/",
+      "top_score": 0.54
+    },
+    {
+      "question": "What should I do if I think I might have narcolepsy?",
+      "expected_url": "https://www.1177.se/sjukdomar--besvar/hjarna-och-nerver/langvarig-trotthet-och-narkolepsi/narkolepsi/",
+      "first_correct_rank": 1,
+      "reciprocal_rank": 1.0,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/hjarna-och-nerver/langvarig-trotthet-och-narkolepsi/narkolepsi/",
+      "top_score": 0.478
+    },
+    {
+      "question": "What happens to the vitreous body in the eye as I age?",
+      "expected_url": "https://www.1177.se/sjukdomar--besvar/ogon/ogonsjukdomar/glaskroppsavlossning/",
+      "first_correct_rank": 3,
+      "reciprocal_rank": 0.333,
+      "top_result_url": "https://www.1177.se/sjukdomar--besvar/ogon/ogonsjukdomar/",
+      "top_score": 0.491
+    }
+  ]
+}

@@ -171,6 +171,24 @@ doesn't just shift some other answer's needed chunk below the new cutoff).
 Needs its own isolated, measured test — not a reflexive change. Logged as an
 open item, not fixed this session.
 
+### Second defect: within-document numeric conflation (birth control)
+
+Confirmed via judge search_note plus manual cross-check against source text.
+The birth-control pill article contains multiple distinct trigger conditions
+with different numbers (24-hour/day-before window for emergency contraception
+eligibility; separate 7-day condom-use window for a different scenario). One
+generated answer merged these into a single incorrect compound claim ("if
+unprotected intercourse within seven days... consider emergency
+contraception"), which is not supported by the source — the source ties EC
+specifically to the day-before-missing case, not a 7-day window.
+
+Same failure class as the earlier hepatitis A/hepatitis B conflation, but
+within a single document rather than across two related documents — multiple
+distinct numeric rules in one source, blended incorrectly into one answer.
+Not fixed this session. Candidate fix: same entity-separation style
+instruction, extended explicitly to cover distinct scenarios/conditions
+within a single source document, not just across different named entities.
+
 ---
 
 ## 4. Embedding model upgrade — `text-embedding-3-small` → `text-embedding-3-large`
