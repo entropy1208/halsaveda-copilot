@@ -311,3 +311,10 @@ Not "100% recall, 97% faithful, ship it." The real findings:
 - [ ] Untested: whether `top_k=3` provides adequate coverage for long,
       multi-section articles (some pages have 39 chunks; only 3 are seen by
       default generation)
+
+## LoRA
+
+-  Local training (RTX 5060, 8GB) hit a confirmed, evidence-backed VRAM ceiling across 5 configurations — not a tuning failure, a real hardware constraint
+-  Migrated to Colab (T4, 16GB free tier), ran Llama 3.1 8B Instruct at full settings (r=16, batch=2, seq=4096) on the verified 612-example dataset
+-  Verified the adapter against the exact confirmed defect (birth-control entity/scenario conflation) — 3/3 consistent runs, correctly separated all three trigger conditions with zero blending
+-  Two real data-pipeline bugs found and fixed along the way (numeric-checker citation false-positive, category-blind length-capping that nearly wiped Category C twice)
