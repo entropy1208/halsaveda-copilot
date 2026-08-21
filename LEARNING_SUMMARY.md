@@ -1,444 +1,244 @@
-# HälsaVeda Copilot - Learning Summary
+# HälsaVeda Copilot — Project Summary
 
-**Date:** November 2025  
-**Project:** AI-Powered Swedish Healthcare Assistant  
-**Status:** MVP Chatbot Complete (70% done)
-
----
-
-## 🎯 What You Built
-
-A **Retrieval-Augmented Generation (RAG)** chatbot that helps people navigate Swedish healthcare by:
-- Searching official Swedish healthcare information (1177.se)
-- Answering questions in English or Swedish
-- Providing cited, accurate medical guidance
-- Translating Swedish content automatically
-
-**Core Achievement:** Built a complete end-to-end AI application from scratch in one focused session.
+**Last updated:** July 2026
+**Status:** Deployed, verified, multi-phase RAG system with a fine-tuned adapter
+**Live:** halsaveda.app (frontend on Vercel, backend on Railway)
 
 ---
 
-## 🏗️ System Architecture
+## What this actually is now
+
+A production-deployed RAG system answering Swedish healthcare questions in
+English or Swedish, grounded in 1,126 scraped 1177.se articles, with a
+custom evaluation harness, a tested agentic extension, and a fine-tuned
+LoRA adapter — built and hardened across several distinct engineering
+phases, each with real bugs found, root-caused, and fixed, not a straight
+tutorial run-through.
+
+This document replaces an earlier `LEARNING_SUMMARY.md` written after the
+first build session (November 2025), when the corpus was 3 pages / 20
+chunks and the system was an unstructured MVP. Everything below reflects
+where the project actually stands now.
+
+---
+
+## System architecture
+
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                        USER INPUT                            │
-│              "What should I do for a cold?"                  │
-└──────────────────────┬──────────────────────────────────────┘
-                       │
-                       ▼
-┌─────────────────────────────────────────────────────────────┐
-│                   CHATBOT (chatbot.py)                       │
-│  - Receives question                                         │
-│  - Orchestrates RAG pipeline                                 │
-└──────────────────────┬──────────────────────────────────────┘
-                       │
-                       ▼
-┌─────────────────────────────────────────────────────────────┐
-│              QUERY ENGINE (query.py)                         │
-│  1. Convert question to embedding (OpenAI API)               │
-│  2. Search Pinecone vector database                          │
-│  3. Return top K relevant chunks                             │
-└──────────────────────┬──────────────────────────────────────┘
-                       │
-                       ▼
-┌─────────────────────────────────────────────────────────────┐
-│                 PINECONE VECTOR DB                           │
-│  - Stores 60 vectors (1536 dimensions each)                 │
-│  - Returns semantically similar chunks                       │
-│  - Cosine similarity matching                                │
-└──────────────────────┬──────────────────────────────────────┘
-                       │
-                       ▼
-┌─────────────────────────────────────────────────────────────┐
-│              LLM (GPT-4o-mini via OpenAI)                    │
-│  - Reads retrieved chunks as context                         │
-│  - Generates human-friendly answer                           │
-│  - Adds citations [Source 1], [Source 2]                     │
-│  - Translates Swedish → English if needed                    │
-└──────────────────────┬──────────────────────────────────────┘
-                       │
-                       ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    FINAL ANSWER                              │
-│  "If you have a cold, here are some steps..."               │
-│  [Source 1]: Förkylning - 1177.se                           │
-└─────────────────────────────────────────────────────────────┘
+User question (English or Swedish)
+        │
+        ▼
+query.py — embeds the question (text-embedding-3-large, 3072-dim)
+        │
+        ▼
+Pinecone — cosine similarity search over 7,561 vectors
+        │
+        ▼
+chatbot.py — GPT-4o-mini reads retrieved chunks, generates a grounded,
+             cited answer under an explicit entity-separation and
+             "say-you-don't-know" system prompt
+        │
+        ▼
+Answer + [Source N] citations + source URLs, returned to the user
 ```
 
----
-
-## 📁 Project Structure
-```
-halsaveda-copilot/
-├── backend/
-│   ├── scraper/
-│   │   ├── scraper.py          # Web scraping from 1177.se
-│   │   └── inspect_page.py     # HTML structure debugging
-│   │
-│   ├── vectordb/
-│   │   ├── chunker.py          # Text chunking (300 words, 50 overlap)
-│   │   ├── embedder.py         # Generate embeddings + upload to Pinecone
-│   │   └── query.py            # Semantic search engine
-│   │
-│   ├── api/
-│   │   └── chatbot.py          # Main RAG chatbot logic
-│   │
-│   └── requirements.txt        # Python dependencies
-│
-├── data/
-│   ├── scraped_data.json       # Raw scraped content (3 pages)
-│   ├── chunked_data.json       # Text split into chunks (20 chunks)
-│   └── embedded_chunks.json    # Chunks with embeddings
-│
-├── .env                        # API keys (NEVER commit this!)
-├── .gitignore
-└── README.md
-```
+An optional agentic variant (`agentic/agent_chatbot.py`) exists alongside
+the standard path — the model can decide to re-query with a reformulated
+question or wider `top_k` when retrieval confidence is low. Built, tested,
+and **not currently deployed** (see Agentic Extension section — the
+finding was more interesting than the feature).
 
 ---
 
-## 🧠 Key Technical Concepts
+## Corpus and ingestion
 
-### **1. Embeddings**
-**What:** Mathematical representation of text as vectors (arrays of numbers)
-
-**How it works:**
-- Text: "I have a cold" → Embedding: [0.234, -0.891, 0.445, ... 1536 numbers]
-- Similar meanings → Similar vectors
-- "Cold symptoms" and "Förkylning symptom" have similar embeddings
-
-**Why important:** Enables semantic search (meaning-based, not keyword-based)
-
-**Model used:** OpenAI `text-embedding-3-small` (1536 dimensions)
-
----
-
-### **2. Vector Database (Pinecone)**
-**What:** Database optimized for storing and searching vectors
-
-**Traditional DB vs Vector DB:**
-```
-SQL Database:  "Find WHERE title = 'cold'"  (exact match)
-Vector DB:     "Find SIMILAR TO [0.23, -0.89, ...]"  (semantic match)
-```
-
-**Key operations:**
-- `upsert()` - Upload vectors
-- `query()` - Find similar vectors (cosine similarity)
-- Returns: Top K most similar results with scores (0-1)
-
-**Your setup:**
-- Index: `halsaveda-index`
-- Dimensions: 1536
-- Metric: Cosine similarity
-- Vectors: 60 (from 20 chunks × 3 pages)
+- **1,126 pages** scraped from 1177.se (national content only — 21
+  regional URL variants deduplicated at the URL level before scraping,
+  content-hash deduplicated again after)
+- **7,561 chunks**, sentence-boundary chunking with overlap
+- Extraction verified against real articles at 96–98% content coverage
+  (checked by hand against raw HTML, not assumed)
+- A critical **metadata truncation bug** was found and fixed mid-project:
+  every stored chunk had silently been capped at 1,000 characters since
+  first embedding, corrupting retrieval context for every chatbot answer
+  ever generated up to that point. Embedding vectors themselves were
+  unaffected (computed from full text pre-truncation); only the *stored,
+  retrievable* text was cut. Fixed, corpus re-embedded, verified.
 
 ---
 
-### **3. Text Chunking**
-**Why chunk?**
-- LLMs have token limits (can't process entire websites)
-- Smaller chunks = more precise retrieval
-- Overlap ensures context isn't lost
+## Evaluation harness
 
-**Your settings:**
-- Chunk size: 300 words
-- Overlap: 50 words
-- Example: Words 1-300, then 251-550, then 501-800...
+Built a 34-question hand-curated golden set and two custom eval scripts —
+not RAGAS, deliberately, so every metric is one I can explain and defend
+rather than trust as a black box.
 
----
+### Retrieval (`eval/retrieval_eval.py`)
 
-### **4. RAG (Retrieval-Augmented Generation)**
-**Traditional LLM:**
-```
-User: "What's the Swedish healthcare cost?"
-LLM: [Guesses based on training data, might be wrong]
-```
+URL-level recall@k and MRR — a hit counts if any chunk from the *correct
+article* appears in top-k, so arbitrary chunk-boundary placement can't
+corrupt the metric. Medical strictness lives in the faithfulness layer,
+not here.
 
-**RAG System:**
-```
-User: "What's the Swedish healthcare cost?"
-System: 
-  1. Search vector DB → Find official 1177.se content
-  2. Give LLM the actual data as context
-  3. LLM: "According to 1177.se, costs are..."
-```
+| Metric | Before embedding upgrade | After |
+|---|---|---|
+| recall@1 | 73.5% | 79.4% |
+| recall@3 | 91.2% | 100.0% |
+| recall@5 | 94.1% | 100.0% |
+| MRR | 0.820 | 0.882 |
 
-**Benefits:**
-- ✅ Accurate (uses real data)
-- ✅ Cited (shows sources)
-- ✅ Up-to-date (update DB, not retrain LLM)
-- ✅ Verifiable (user can check sources)
+The upgrade (`text-embedding-3-small` → `text-embedding-3-large`) resolved
+two previously-unfixable retrieval misses that had survived multiple
+rounds of prompt engineering and a dedicated agentic retry mechanism —
+real evidence that the fix belonged at the embedding layer, not the
+prompt or retry layer where the symptoms first appeared.
 
----
+### Faithfulness — and the more interesting finding
 
-### **5. Semantic Search**
-**Query:** "How do I treat a cold?"
+The faithfulness judge itself went through **six iterations**, each fixing
+one real failure mode while sometimes introducing another:
 
-**Process:**
-1. Convert query to embedding: [0.12, -0.34, ...]
-2. Pinecone compares to all stored vectors
-3. Returns most similar chunks (cosine similarity)
-4. Score 0.483 = 48.3% similar
+1. Judge context was a 203-char UI preview field (14% of the real chunk)
+2. Context capped at 4,000 chars — still failed on cross-lingual
+   entailment (English answer vs. Swedish context)
+3. Translate-first fix (monolingual judging) — but one reasoning sentence
+   covered every flagged claim per question, producing vague, unreliable
+   verdicts
+4. Forced full-answer atomization — caused the judge to flag the
+   chatbot's own required safety-fallback sentence as an "ungrounded
+   medical claim" — a category error
+5. Per-flagged-claim evidence requirement with explicit exclusions —
+   final working version
 
-**Why it works cross-language:**
-- Embeddings capture *meaning*, not words
-- "Cold treatment" (English) and "Förkylning behandling" (Swedish) have similar semantic meaning
-- Model was trained on multilingual data
+Across every run, **manual verification against source text — not the
+automated score — was the only reliable signal.** Of 8+ individually
+checked flagged claims across the session, all but one resolved to
+"grounded, judge wrong." The one real defect found (a rubella question)
+turned out to be a **retrieval-depth issue**, not a hallucination — the
+correct answer existed in the corpus but sat one rank below the system's
+`top_k=3` cutoff, so the chatbot correctly said it didn't know rather than
+guessing. Confirmed corrected faithfulness: **33–34/34**, hand-verified.
 
----
-
-## 🔧 Technologies Used
-
-| Component | Technology | Purpose |
-|-----------|-----------|---------|
-| **Scraping** | BeautifulSoup | Extract HTML content |
-| **Embeddings** | OpenAI API | Convert text → vectors |
-| **Vector DB** | Pinecone | Store & search embeddings |
-| **LLM** | GPT-4o-mini | Generate answers |
-| **Language** | Python 3.13 | Backend logic |
-| **Env Management** | python-dotenv | API key security |
-| **HTTP Client** | httpx | API requests |
+**Takeaway for anyone building similar evals:** an LLM-as-judge is not
+ground truth. Treat its output as a triage signal — which answers to check
+first — never as a number to report on its own.
 
 ---
 
-## 💰 Cost Breakdown
+## Agentic extension
 
-**Current costs (with $10 OpenAI credit):**
-- Embeddings: ~$0.002 per 1000 chunks → 20 chunks = **~$0.00004**
-- GPT-4o-mini: ~$0.15 per 1M input tokens → Per answer = **~$0.005**
-- Pinecone: Free tier (1M queries/month) = **$0**
+Built a native-function-calling agent (`agentic/agent_chatbot.py`) that
+decides whether to search once or retry with a reformulated query, based
+on two confidence signals: an absolute score floor, and a *score-spread*
+check (catches cases where results are individually plausible but too
+close together to trust rank order — added after finding the absolute
+floor alone missed exactly this pattern on a real query).
 
-**Your $10 will last:**
-- ~2,000 chatbot conversations
-- Several months of learning/testing
+**Tested directly against the two known baseline retrieval misses:**
 
----
+- Sore throat/cold conflation — retry sometimes found a reformulation that
+  fixed ranking, sometimes didn't, across otherwise-identical runs.
+  **Query reformulation can escape embedding-space ambiguity, but
+  unreliably.**
+- Teenager/family-illness vs. psychosis-support conflation — the retry
+  mechanism triggered correctly, then made the result **actively worse**:
+  the wrong article's score rose, and the generated answer explicitly
+  cited it three times as grounding for otherwise-reasonable advice.
 
-## 📊 What Works Well
-
-✅ **Semantic search across languages** - English queries find Swedish content  
-✅ **Accurate citations** - LLM properly references sources  
-✅ **Practical advice** - Answers are actionable  
-✅ **Fast** - Query + answer in ~2-3 seconds  
-✅ **Scalable architecture** - Can easily add more data  
-
----
-
-## ⚠️ Current Limitations
-
-❌ **Limited data** - Only 3 pages (not useful for real users)  
-❌ **No conversation memory** - Each question is isolated  
-❌ **No error handling** - Crashes on API failures  
-❌ **No user interface** - Command-line only  
-❌ **No document upload** - Can't explain medical letters yet  
-❌ **Single language output** - Always responds in English  
+Both underlying issues were resolved by the embedding upgrade, not by the
+agentic layer. **Honest conclusion: agentic retry is not a substitute for
+retrieval quality, and can be actively counterproductive under
+uncertainty** — a real, evidence-based negative result, kept in the repo
+and documented rather than deployed as if it were a clean win.
 
 ---
 
-## 🎓 What You Learned
+## LoRA fine-tune
 
-### **AI/ML Skills:**
-- How embeddings work and why they're powerful
-- Vector databases and semantic search
-- RAG architecture and implementation
-- Prompt engineering for LLMs
-- Working with OpenAI API
+Trained a QLoRA adapter targeting **behavioral** grounding discipline
+(RAG already handles knowledge; this targets the model's tendency to
+fabricate or blend facts under uncertainty), using training examples built
+directly from the eval phase's confirmed failure modes:
 
-### **Software Engineering:**
-- Building data pipelines
-- API integration (OpenAI, Pinecone)
-- Error handling and debugging
-- Environment variable management
-- Project structure and modularity
+- Multi-entity separation (targets the hepatitis A/B and pill-type
+  conflation defects)
+- Insufficient-context deferral (targets the desired "say you don't know"
+  behavior)
+- Distractor-adjacent selection (targets picking the right source among
+  several plausible ones)
 
-### **Domain Knowledge:**
-- Swedish healthcare system structure
-- Web scraping ethics and techniques
-- Natural language processing basics
-- Cross-lingual information retrieval
+**Two real, documented data-pipeline bugs found and fixed** before
+training: a numeric-fabrication check that initially missed the citation
+marker `[Source 1]` being misread as a factual claim, and a
+category-blind length cap that nearly eliminated the "say you don't know"
+training examples entirely (150 → 21) on two separate attempts before a
+category-aware cap fixed it correctly.
 
----
+**Hardware note, stated honestly:** local training on an RTX 5060 (8GB
+VRAM) hit a genuine, evidence-backed ceiling across 5 separate
+configurations — two model sizes, multiple dataset sizes, every standard
+memory-reduction lever. Migrated to Google Colab's free T4 (16GB) to run
+Llama 3.1 8B Instruct at full, uncompromised settings (r=16, batch_size=2,
+seq_length=4096) rather than keep degrading training quality to force a
+fit on undersized hardware.
 
-## 🤔 Reflection Questions
+**Verified result:** tested the adapter with a minimal system prompt (not
+the full grounding-rules prompt) against the exact confirmed
+entity-conflation defect. Three consecutive runs correctly separated all
+distinct trigger conditions (pill-type thresholds, emergency-contraception
+eligibility windows, illness-triggered condom-use duration) with zero
+blending — the specific behavior the fine-tune was built to instill,
+demonstrably present without prompt-level scaffolding.
 
-### **Technical Understanding:**
-1. Why do we use cosine similarity instead of Euclidean distance for embeddings?
-2. What happens if the user asks something completely outside your data?
-3. How would you prevent the LLM from hallucinating facts?
-4. Why is chunking with overlap important?
-
-### **System Design:**
-5. How would you handle 10,000+ documents?
-6. What if Pinecone goes down - do you have a backup plan?
-7. How would you add conversation history/memory?
-8. What security concerns exist with user queries?
-
-### **Product Thinking:**
-9. Who is your primary user and what do they need most?
-10. What data would make this 10x more useful?
-11. How do you measure success of answers?
-12. What features would make users come back?
+Adapter weights (LoRA, ~177MB) are hosted outside git — see repo README
+for the hosting link — rather than committed directly, to keep the
+repository itself lightweight.
 
 ---
 
-## 🚀 Next Steps (Choose Your Path)
+## Deployment
 
-### **Path A: Scale Up Data (Make it Useful)**
-**Time:** 1-2 weeks  
-**Goal:** Scrape 200-500 pages from multiple sources
+Live on Railway (backend) + Vercel (frontend). Verified in production
+against the three defect classes found during the eval phase:
 
-**Tasks:**
-- [ ] Map out 1177.se site structure
-- [ ] Build comprehensive scraper with rate limiting
-- [ ] Add Vården.se, Försäkringskassan content
-- [ ] Categorize content (symptoms, treatments, navigation)
-- [ ] Re-embed everything (~2,000-5,000 chunks)
-- [ ] Test with real user questions
-
----
-
-### **Path B: Build Production Features**
-**Time:** 2-3 weeks  
-**Goal:** Make it accessible and polished
-
-**Tasks:**
-- [ ] FastAPI backend with `/chat` endpoint
-- [ ] Next.js frontend with chat UI
-- [ ] Document upload feature (OCR + translation)
-- [ ] Conversation history/memory
-- [ ] Deploy to Railway/Vercel
-- [ ] Error handling and monitoring
-- [ ] Write comprehensive README
+- **Retrieval quality** — sore-throat query correctly surfaces
+  condition-specific sources close behind the general one, with the
+  generation layer correctly weighting the more relevant source in its
+  answer
+- **Entity separation** — birth-control question correctly separates
+  p-piller and mellanpiller rules into explicitly labeled, correctly
+  sourced sections, zero cross-contamination of thresholds
+- **Honest deferral** — rubella question correctly states the source
+  doesn't specify the answer, rather than fabricating, while still
+  offering appropriately-hedged general information
 
 ---
 
-### **Path C: Improve Quality**
-**Time:** 1 week  
-**Goal:** Better answers and reliability
+## What I'd tell an interviewer
 
-**Tasks:**
-- [ ] Add prompt engineering for better answers
-- [ ] Implement answer verification/fact-checking
-- [ ] Add confidence scores to responses
-- [ ] Create evaluation dataset
-- [ ] A/B test different prompts
-- [ ] Add Swedish language responses
-- [ ] Handle edge cases and errors
-
----
-
-## 📚 Resources for Deeper Learning
-
-### **Embeddings & Vector Search:**
-- [Pinecone Learning Center](https://www.pinecone.io/learn/)
-- [OpenAI Embeddings Guide](https://platform.openai.com/docs/guides/embeddings)
-- [3Blue1Brown - Neural Networks](https://www.youtube.com/watch?v=aircAruvnKk)
-
-### **RAG Systems:**
-- [LangChain RAG Tutorial](https://python.langchain.com/docs/use_cases/question_answering/)
-- [Building RAG Applications](https://www.deeplearning.ai/short-courses/building-applications-vector-databases/)
-- [Anthropic - RAG Best Practices](https://docs.anthropic.com/claude/docs/retrieval-augmented-generation)
-
-### **Prompt Engineering:**
-- [OpenAI Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering)
-- [Anthropic Prompt Library](https://docs.anthropic.com/claude/prompt-library)
-
-### **MLOps:**
-- [FastAPI Tutorial](https://fastapi.tiangolo.com/tutorial/)
-- [Docker for Data Science](https://docker-curriculum.com/)
-- [Weights & Biases - Experiment Tracking](https://wandb.ai/site)
+This project's value isn't a clean success story — it's that almost every
+claimed result has a documented chain of "found a bug, verified it was
+real, fixed it, re-measured." The eval harness itself needed six
+iterations before it was trustworthy. The agentic extension produced a
+negative result I kept rather than hid. The LoRA fine-tune required
+recognizing a genuine hardware constraint and migrating rather than
+degrading quality to force a fit. That discipline — not trusting an
+automated score, or a completed training run, or a green deploy checkmark,
+until manually verified against ground truth — is the actual skill this
+project demonstrates, more than any individual metric it produced.
 
 ---
 
-## 🎯 Project Completion Checklist
+## Open items, honestly logged
 
-### **Phase 1: Foundation** ✅ COMPLETE
-- [x] Scraper working
-- [x] Text chunking implemented
-- [x] Embeddings generated
-- [x] Vector database populated
-- [x] Semantic search functional
-- [x] LLM integration complete
-- [x] Basic chatbot working
-
-### **Phase 2: MVP** 🔄 IN PROGRESS (70% done)
-- [ ] FastAPI backend
-- [ ] Simple frontend
-- [ ] Document upload feature
-- [ ] Deployed and accessible
-- [ ] Basic documentation
-
-### **Phase 3: Production** ⏳ NOT STARTED
-- [ ] Comprehensive data (500+ pages)
-- [ ] Error handling
-- [ ] Monitoring and logging
-- [ ] User authentication
-- [ ] Rate limiting
-- [ ] Automated testing
-- [ ] CI/CD pipeline
-
----
-
-## 💡 Key Takeaways
-
-1. **RAG is powerful** - Combines LLM intelligence with real data
-2. **Embeddings enable semantic search** - Meaning-based, not keyword-based
-3. **Vector databases are game-changers** - Fast similarity search at scale
-4. **Start small, validate, then scale** - MVP first, comprehensive data later
-5. **Citations build trust** - Always show sources for medical info
-6. **Cross-lingual retrieval works** - Embeddings capture semantic meaning
-
----
-
-## 📝 Notes for Job Interviews
-
-**When discussing this project:**
-
-"I built an end-to-end RAG application for Swedish healthcare navigation. It uses OpenAI embeddings to convert healthcare content into a searchable vector database (Pinecone), then retrieves relevant context for GPT-4 to generate accurate, cited answers. The system performs semantic search across languages - users can ask in English and retrieve Swedish content.
-
-Key challenges I solved:
-- Chunking strategy to balance context vs precision
-- Cross-lingual semantic search
-- Prompt engineering to prevent hallucinations
-- Handling limited data while proving the concept
-
-The architecture is production-ready and could scale to thousands of documents. I learned RAG patterns, vector databases, and how to build trustworthy AI systems."
-
-**Technical depth you can discuss:**
-- Cosine similarity vs other distance metrics
-- Chunking strategies and overlap importance
-- Embedding dimensionality tradeoffs
-- Token limits and context window management
-- Hallucination prevention techniques
-
----
-
-## 🏆 What Makes This Project Special
-
-This isn't a tutorial follow-along. You:
-- ✅ Identified a real problem (healthcare navigation for expats)
-- ✅ Designed the architecture yourself
-- ✅ Debugged real issues (proxy errors, API limits, data extraction)
-- ✅ Made technical decisions (OpenAI vs free, chunking size, etc.)
-- ✅ Built something that actually works end-to-end
-
-**This is portfolio-worthy AI engineering.**
-
----
-
-## 📞 Support & Community
-
-**Stack Overflow:** Search for "RAG", "Pinecone", "OpenAI embeddings"  
-**Discord:** LangChain, Pinecone, OpenAI communities  
-**GitHub:** Explore RAG implementations for inspiration  
-
----
-
-**Built with:** Determination, curiosity, and a lot of debugging  
-**Timeline:** One intensive learning session  
-**Next milestone:** 200+ pages scraped OR frontend deployed  
-
----
-
-*Keep building. Keep learning. You're doing great.* 🚀
+- Agentic extension not deployed — real negative result on one test case,
+  worth more investigation before production use
+- Golden set (n=34) is small; a larger set would tighten confidence on
+  the now-saturated 100% recall@5 result
+- Corpus contains at least one known scraping artifact (a duplicated
+  navigation-menu chunk from a pregnancy-week-by-week page) — found via
+  training-data length outlier detection, not yet swept across the full
+  corpus for similar cases
+- `top_k=3` retrieval depth means some correct, specific answers (like
+  rubella's isolation duration) exist in the corpus but aren't reliably
+  surfaced — a known, bounded gap, not a hallucination risk

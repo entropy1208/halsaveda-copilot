@@ -1,6 +1,6 @@
 # 🏥 HälsaVeda Copilot
 
-> AI-powered Swedish healthcare assistant with comprehensive knowledge from 1177.se
+> AI-powered Swedish healthcare assistant, built on 1,126 verified 1177.se articles, with a custom eval harness, an agentic retrieval extension, and a fine-tuned LoRA adapter.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-success)](https://halsaveda.app)
 [![Backend](https://img.shields.io/badge/backend-railway-blueviolet)](https://api.halsaveda.app)
@@ -11,120 +11,121 @@
 
 ## 🚀 Project Overview
 
-HälsaVeda Copilot is a production-ready RAG (Retrieval-Augmented Generation) system that provides accurate, sourced answers to Swedish healthcare questions. Built to demonstrate modern AI engineering capabilities.
+HälsaVeda Copilot is a RAG (Retrieval-Augmented Generation) system for
+Swedish healthcare navigation, built to demonstrate real applied-AI
+engineering — not a tutorial run-through. Every major claim below is
+backed by a measured eval result, not an estimate (see `EVAL_FINDINGS.md`
+for the full, honest account, including bugs found and fixed along the
+way).
 
-### Key Achievements
+### Key results
 
-✅ **200+ pages** of verified healthcare content from 1177.se  
-✅ **100% scraping success rate** with intelligent error handling  
-✅ **~2,000 semantic chunks** for precise information retrieval  
-✅ **Sub-2 second** response times with source citations  
-✅ **Full-stack deployment** on Railway (backend) + Vercel (frontend)  
-✅ **Production monitoring** with query analytics  
+✅ **1,126 pages** scraped from 1177.se (national content, regional
+duplicates removed at both the URL and content-hash level)
+✅ **7,561 chunks**, sentence-boundary chunking with overlap
+✅ **100% recall@5** on a 34-question hand-curated golden set
+(`text-embedding-3-large`) — measured, not estimated
+✅ **Custom eval harness** — retrieval metrics + an LLM-as-judge
+faithfulness checker that itself went through 6 debugging iterations
+before being trustworthy (documented in full in `EVAL_FINDINGS.md`)
+✅ **Agentic retrieval extension**, tested against real failure cases —
+including one honestly-reported case where the retry mechanism made
+results *worse*, not better
+✅ **Fine-tuned LoRA adapter** (Llama 3.1 8B) targeting grounding
+discipline, verified against the specific entity-conflation defect it
+was built to fix
+✅ **Full-stack deployment** on Railway (backend) + Vercel (frontend)
 
 ---
 
 ## 🎯 Features
 
-### Core Capabilities
-- 🤖 **AI-powered Q&A** with GPT-4o-mini
-- 🔍 **Semantic search** across 200+ healthcare articles
-- 📚 **Source citations** for every answer
-- 🌐 **Cross-language support** (English queries → Swedish content)
-- 💬 **Conversational UI** with chat history
-- 📊 **Usage analytics** tracking
+### Core capabilities
+- 🤖 AI-powered Q&A with GPT-4o-mini, grounded in retrieved 1177.se content
+- 🔍 Semantic search across 1,126 healthcare articles
+  (`text-embedding-3-large`, 3072-dim)
+- 📚 Source citations for every answer
+- 🌐 Cross-language support (English queries → Swedish content)
+- 🧠 Explicit grounding rules: the system will say "I don't know" and
+  point to 1177/a healthcare provider rather than guess when retrieved
+  context doesn't answer the question
 
-### Technical Features
-- **Vector search** with Pinecone (cosine similarity)
-- **Semantic chunking** preserving context boundaries
-- **OpenAI embeddings** (text-embedding-3-small)
-- **FastAPI backend** with async support
-- **Next.js frontend** with TypeScript
-- **Real-time streaming** responses
-- **Error handling** with automatic retries
-
----
-
-## 📊 Coverage & Statistics
-
-### Healthcare Topics (200+ Articles)
-
-**🦠 Infections & Common Illnesses**
-- Colds, flu, COVID-19, throat infections
-- Ear infections, pneumonia
-
-**🤰 Pregnancy & Children**
-- Week-by-week pregnancy guide
-- Prenatal care, midwife visits
-- Gestational diabetes, pregnancy complications
-- Children's health conditions
-
-**🧠 Mental Health**
-- Depression, anxiety, stress
-- Sleep disorders, PTSD
-- Burnout syndrome
-
-**💊 Chronic Conditions**
-- Diabetes (Type 1 & 2)
-- Heart disease, high blood pressure
-- Arthritis, chronic pain
-
-**🏥 Healthcare Navigation**
-- When to seek care
-- Where to find help
-- Regional clinic information
-
-**🏃 Lifestyle & Prevention**
-- Nutrition, exercise
-- Smoking cessation
-- Vaccination schedules
-
-### Data Quality
-- **1.3M+ characters** of healthcare content
-- **3,696 sections** semantically processed
-- **National + regional** information
-- **~85%+ retrieval accuracy**
+### Engineering depth
+- **Custom evaluation harness** — URL-level retrieval recall/MRR, plus a
+  from-scratch faithfulness judge (not RAGAS) so every metric is
+  explainable, not a black box
+- **Agentic extension** — native function-calling retrieval with
+  confidence-aware retry, tested and honestly reported (including where
+  it didn't help)
+- **LoRA fine-tune** — QLoRA on Llama 3.1 8B, trained on data generated
+  directly from confirmed eval-phase failure modes, with two real
+  training-data bugs found and fixed before training
+- **Data integrity fix** — found and fixed a metadata-truncation bug that
+  had silently capped every stored chunk at 1,000 characters since first
+  embedding, affecting every chatbot answer generated up to that point
 
 ---
 
-## 🛠️ Tech Stack
+## 📊 Corpus coverage
+
+1,126 articles across 1177.se's national content sections:
+
+- **Infections & common illnesses** — colds, flu, throat infections, ear
+  infections, pneumonia
+- **Pregnancy & children** — week-by-week pregnancy guide, prenatal care,
+  children's health conditions
+- **Mental health** — depression, anxiety, panic disorder, grief support
+- **Chronic conditions** — diabetes, heart disease, arthritis
+- **Reproductive health** — contraception, vaccination schedules
+- **Healthcare navigation** — when and where to seek care
+
+**Known, honestly logged limitation:** at `top_k=3`, some correct,
+specific answers exist in the corpus but sit below the retrieval cutoff
+(e.g. rubella isolation duration) — the system correctly defers rather
+than fabricates in these cases. See `EVAL_FINDINGS.md`.
+
+---
+
+## 🛠️ Tech stack
 
 ### Backend
 - **Framework:** FastAPI (Python 3.11)
-- **Vector DB:** Pinecone (serverless)
+- **Vector DB:** Pinecone (serverless, 7,561 vectors)
 - **LLM:** OpenAI GPT-4o-mini
-- **Embeddings:** text-embedding-3-small
+- **Embeddings:** `text-embedding-3-large`
+- **Fine-tuning:** QLoRA (Unsloth) on Llama 3.1 8B Instruct
 - **Deployment:** Railway
 
 ### Frontend
-- **Framework:** Next.js 14 (React 18)
+- **Framework:** Next.js (React)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS
 - **Deployment:** Vercel
 
-### Data Pipeline
-- **Web Scraping:** BeautifulSoup4, Requests
-- **Chunking:** Custom semantic chunker
-- **Processing:** Batch embedding generation
+### Data & evaluation
+- **Scraping:** BeautifulSoup4, custom multi-source scraper framework
+- **Chunking:** Sentence-boundary chunking with overlap
+- **Eval:** Custom retrieval + faithfulness harness (`backend/eval/`)
+- **Agentic extension:** Native function-calling retrieval agent
+  (`backend/agentic/`)
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Getting started
 
 ### Prerequisites
-- Python 3.11+
+- Python 3.11
 - Node.js 18+
-- OpenAI API key
-- Pinecone API key
+- OpenAI API key, Pinecone API key
 
-### Local Development
+### Local development
 
 **Backend:**
 ```bash
 cd backend
 pip install -r requirements.txt
 python api/server.py
-# Runs on http://localhost:8000
+# http://localhost:8000
 ```
 
 **Frontend:**
@@ -132,52 +133,54 @@ python api/server.py
 cd frontend
 npm install
 npm run dev
-# Runs on http://localhost:3000
+# http://localhost:3000
 ```
 
 ---
 
-## 📈 Performance
+## 📝 Project structure
 
-- **Response Time:** <2 seconds average
-- **Retrieval Accuracy:** ~85%+ relevance
-- **Uptime:** 99.9% (monitored)
-- **Concurrent Users:** Tested up to 50
-
----
-
-## 🔮 Future Enhancements
-
-- [ ] Cohere re-ranking for improved relevance
-- [ ] Hybrid search (vector + keyword)
-- [ ] Multi-language UI (Swedish/English toggle)
-- [ ] Voice input support
-- [ ] Document upload & OCR
-- [ ] User accounts & saved conversations
-- [ ] Auto-update detection for source content
-
----
-
-## 📝 Project Structure
 ```
 halsaveda-copilot/
 ├── backend/
-│   ├── api/              # FastAPI server & chatbot
-│   ├── scraper/          # Web scraping pipeline
-│   ├── vectordb/         # Embeddings & chunking
-│   └── data/             # Scraped content & chunks
-├── frontend/
-│   ├── app/              # Next.js pages
-│   └── components/       # React components
-└── README.md
+│   ├── api/              # FastAPI server & chatbot (production path)
+│   ├── agentic/           # Agentic retrieval extension (not deployed —
+│   │                       #   see EVAL_FINDINGS.md for why)
+│   ├── ingestion/         # Scraper, chunker, embedder
+│   │   └── scrapers/      #   Multi-source framework; 1177 active,
+│   │                       #   FHM/LMV evaluated and excluded (documented)
+│   ├── eval/              # Retrieval + faithfulness evaluation harness
+│   │   ├── judge_iterations/  # Superseded judge versions, kept as
+│   │   │                       #   evidence of the debugging process
+│   │   └── results/       # Timestamped eval run outputs
+│   ├── lora/              # LoRA fine-tune: data generation + training
+│   └── vectordb/          # Retrieval query engine (production path)
+├── frontend/               # Next.js app
+├── EVAL_FINDINGS.md         # Full, honest account of the eval phase
+├── LEARNING_SUMMARY.md      # Project retrospective
+└── ARCHITECTURE.md          # Technical architecture detail
 ```
+
+---
+
+## 🔮 Open items (honestly logged, not hidden)
+
+- [ ] Agentic extension — real negative result on one test case, not yet
+      production-ready (see `EVAL_FINDINGS.md`)
+- [ ] Golden eval set (n=34) — small; a larger set would tighten
+      confidence on the now-saturated 100% recall@5 result
+- [ ] `top_k=3` retrieval depth — known, bounded gap on some
+      multi-section articles
+- [ ] Corpus scraping-artifact sweep — one duplicated-navigation-menu
+      chunk found via training-data outlier detection; not yet checked
+      corpus-wide
 
 ---
 
 ## 👨‍💻 Author
 
-**Kush**  
-AI/ML Engineer | Building production LLM applications
+**Kush**
+Applied AI Engineer | RAG systems, agentic workflows, applied fine-tuning
 
 - 🌐 [halsaveda.app](https://halsaveda.app)
 - 💼 [LinkedIn](https://www.linkedin.com/in/entropy-1208/)
@@ -187,12 +190,13 @@ AI/ML Engineer | Building production LLM applications
 
 ## 📄 License
 
-This project is for portfolio demonstration purposes.  
-Healthcare content © 1177 Vårdguiden (used for educational purposes).
+Portfolio demonstration project. Healthcare content © 1177 Vårdguiden,
+used for educational purposes.
 
 ---
 
 ## 🙏 Acknowledgments
 
-- Healthcare content from [1177.se](https://1177.se) - Sweden's national health information portal
-- Built with OpenAI GPT-4o-mini and Pinecone vector database
+Healthcare content from [1177.se](https://1177.se) — Sweden's national
+health information portal. Built with OpenAI GPT-4o-mini, Pinecone, and
+Unsloth.

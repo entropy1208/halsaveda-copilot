@@ -1,57 +1,189 @@
-# HälsaVeda Copilot - Technical Architecture
+# HälsaVeda Copilot — Technical Architecture
 
-## System Overview
+**Last updated:** July 2026. This document was substantially rewritten —
+the previous version described a `scraper/` + `vectordb/chunker.py`/
+`embedder.py` structure that was deleted and replaced by `ingestion/`
+during a major rebuild. If you're reading an older copy of this file, the
+architecture it describes no longer exists.
+
+## System overview — production path
+
 ```
 User Query
     ↓
-Frontend (Next.js/Vercel)
+Frontend (Next.js / Vercel)
     ↓
-Backend API (FastAPI/Railway)
+Backend API (FastAPI / Railway)
     ↓
-Query Processing
+Query embedding (text-embedding-3-large)
     ↓
-Vector Search (Pinecone)
+Vector Search (Pinecone, 7,561 vectors)
     ↓
-Context Assembly
+Context Assembly (top_k=3, with entity-separation and
+                    grounding rules applied at generation time)
     ↓
-LLM Generation (OpenAI GPT-4o-mini)
+LLM Generation (GPT-4o-mini)
     ↓
 Response + Citations
 ```
 
-## Data Pipeline
+A second, parallel path exists but is **not deployed**:
 
-### 1. Web Scraping
-- **Source:** 1177.se (Swedish healthcare portal)
-- **Method:** BeautifulSoup4 + Requests
-- **Output:** 200 JSON documents with metadata
+```
+backend/agentic/agent_chatbot.py — native function-calling agent that
+decides whether to retry retrieval with a reformulated query. Tested,
+documented, held back from production — see "Agentic Extension" below.
+```
 
-### 2. Semantic Chunking
-- **Strategy:** Preserve heading structure
-- **Chunk Size:** 200-800 words (adaptive)
-- **Overlap:** 50 words between chunks
-- **Output:** ~2,000 semantic chunks
+---
 
-### 3. Embedding Generation
-- **Model:** text-embedding-3-small (OpenAI)
-- **Dimension:** 1536
-- **Batch Size:** 100 chunks
-- **Cost:** ~$0.60 for 2,000 chunks
+## Data pipeline
 
-### 4. Vector Storage
+### 1. Scraping (`backend/ingestion/scrapers/`)
+
+- **Framework:** abstract base scraper + per-source subclasses, not a
+  single-purpose script
+- **Active source:** 1177.se — 1,126 national-content pages after
+  regional-duplicate removal (21 regional URL prefixes stripped before
+  scraping; content-hash deduplication catches anything that slips
+  through)
+- **Evaluated and excluded, kept as documented evidence, not deleted:**
+  - **Folkhälsomyndigheten** — sampled content was predominantly
+    epidemiological surveillance reports, not patient-facing material
+  - **Läkemedelsverket** — blocks automated requests (403 on sitemap)
+- A soft-404 detector guards against 1177 serving "page not found" with
+  HTTP 200 (would otherwise silently ingest dead pages as content)
+
+### 2. Chunking (`backend/ingestion/chunker.py`)
+
+- Sentence-boundary chunking with overlap (~350 token target)
+- **7,561 chunks** from 1,126 pages, median chunk size ~1,400 characters
+- Deterministic vector IDs (`sha256(content_hash:chunk_index)`) — safe to
+  re-run ingestion without creating duplicates
+
+### 3. Embedding (`backend/ingestion/embedder.py`)
+
+- **Model:** `text-embedding-3-large` (3072-dim) — upgraded from
+  `text-embedding-3-small` after the smaller model's embedding space
+  couldn't reliably separate closely-related medical concepts (measured:
+  recall@5 94.1% → 100% after the upgrade, see `EVAL_FINDINGS.md`)
+- **Known bug, fixed:** metadata storage was silently capped at 1,000
+  characters per chunk since the first embedding run — affected every
+  chunk over that length (the majority of the corpus). Embedding
+  *vectors* were unaffected (computed pre-truncation); only the stored,
+  *retrievable* text was corrupted. Found via a hepatitis-A dosing
+  investigation, fixed, corpus re-embedded, verified.
+
+### 4. Vector storage
+
 - **Database:** Pinecone (serverless)
-- **Metric:** Cosine similarity
-- **Index:** halsaveda-comprehensive
-- **Metadata:** URL, title, heading, category
+- **Metric:** cosine similarity
+- **7,561 vectors**, metadata includes source, category, URL, title
 
-## API Architecture
+---
 
-### Endpoints
+## Retrieval & generation (`backend/vectordb/query.py`, `backend/api/chatbot.py`)
 
-**Health Check:**
+### System prompt — grounding rules
+
+The generation layer enforces, via explicit system-prompt rules (not
+relying on the model's default behavior):
+
+1. Only state facts present in the retrieved context — no filling gaps
+   from general knowledge, even when confident it's correct
+2. If context doesn't specify an answer, say so explicitly and redirect
+   to 1177/a healthcare provider — don't guess
+3. When context describes multiple distinct entities (e.g. two vaccines,
+   several pill types), keep their specific numbers/rules separate —
+   never blend a rule from one entity onto another
+
+These rules target confirmed, measured failure modes found during
+evaluation, not hypothetical ones — see `EVAL_FINDINGS.md` for the
+specific defects each rule was written against.
+
+---
+
+## Evaluation harness (`backend/eval/`)
+
+Custom-built, not RAGAS — every metric is one that can be explained and
+defended, not trusted as a black box.
+
+- **`retrieval_eval.py`** — URL-level recall@k, MRR against a 34-question
+  hand-curated golden set
+- **`faithfulness_eval_v2b.py`** — the final, working faithfulness judge,
+  after 5 earlier versions each fixed one real failure mode (truncated
+  judge context, cross-lingual entailment mismatch, vague per-question
+  reasoning, false-positive category errors on safety-fallback language)
+- **`judge_iterations/`** — the four superseded judge versions, kept
+  intentionally as evidence of the debugging process, not dead code
+- **`results/`** — timestamped raw output from every eval run, the actual
+  receipts behind every number in `EVAL_FINDINGS.md`
+
+**Core finding from this phase:** manual verification against source
+text — not the automated judge score — was the only fully reliable
+signal across the entire evaluation process. Treat any LLM-as-judge
+output as a triage signal, never as ground truth on its own.
+
+---
+
+## Agentic extension (`backend/agentic/agent_chatbot.py`) — not deployed
+
+Native OpenAI function-calling: the model can call `search_1177` more
+than once, deciding whether to reformulate its query based on two
+confidence signals — an absolute score floor, and a score-*spread* check
+(catches cases where results are individually plausible but too close
+together to trust rank order).
+
+**Tested against the two real retrieval failures found during eval:**
+
+- Sore throat/cold conflation — retry sometimes fixed ranking, sometimes
+  didn't, across otherwise-identical runs
+- Teenager/family-illness vs. psychosis-support conflation — retry
+  **made the result worse**, and the generated answer explicitly cited
+  the wrong article three times
+
+Both underlying issues were later resolved by the embedding upgrade, not
+the agentic layer — real, measured evidence that agentic retry is not a
+substitute for retrieval quality, and can be actively counterproductive.
+Held back from production on that basis.
+
+---
+
+## LoRA fine-tune (`backend/lora/`)
+
+QLoRA (Unsloth) on Llama 3.1 8B Instruct, targeting grounding *behavior*
+(RAG already handles knowledge retrieval — this targets the model's
+tendency to fabricate or blend facts under uncertainty).
+
+- **Training data** (`generate_training_data_v2.py`) built directly from
+  confirmed eval-phase failure modes: multi-entity separation,
+  insufficient-context deferral, distractor-adjacent source selection
+- **Verification layer:** automated numeric-grounding check (every number
+  in a generated answer must appear in its source) plus a binary
+  answerability check — found and fixed two real data-generation bugs
+  before training (a citation-marker false-positive, and a
+  category-blind length cap that nearly eliminated the "say you don't
+  know" training examples on two separate attempts)
+- **Hardware constraint, honestly logged:** local training (RTX 5060,
+  8GB VRAM) hit a confirmed ceiling across 5 configurations — not a
+  tuning failure, a genuine hardware limit. Migrated to Google Colab's
+  free T4 (16GB) to train at full, uncompromised settings rather than
+  keep degrading quality to force a local fit
+- **Verified result:** tested with a minimal system prompt (not the full
+  grounding-rules prompt) against the exact confirmed entity-conflation
+  defect — 3/3 consistent runs, correctly separated all distinct trigger
+  conditions with zero blending
+
+Adapter weights (~177MB) are hosted outside git to keep the repository
+lightweight — see repo root for the hosting link.
+
+---
+
+## API architecture
+
+**Health check:**
 ```
 GET /health
-Returns: Service status
 ```
 
 **Chat:**
@@ -61,93 +193,39 @@ Body: { "question": "...", "top_k": 3 }
 Returns: { "answer": "...", "sources": [...] }
 ```
 
-**Statistics:**
-```
-GET /api/stats/usage
-Returns: { "total_queries": 127, "status": "operational" }
-```
-
-### Query Processing Flow
-
-1. **Input Validation** - Check query length, sanitize
-2. **Embedding Generation** - Convert query to vector
-3. **Vector Search** - Query Pinecone (top-k=3-5)
-4. **Context Assembly** - Combine retrieved chunks
-5. **Prompt Construction** - Format for GPT-4o-mini
-6. **LLM Generation** - Generate answer with citations
-7. **Response Formatting** - Structure with sources
-8. **Analytics Logging** - Track query count
-
-## Frontend Architecture
-
-### Components
-- **ChatInterface** - Main conversation UI
-- **MessageBubble** - Individual message display
-- **SourceCitations** - Clickable source links
-- **ExampleQuestions** - Quick-start queries
-- **QueryCounter** - Live usage stats
-
-### State Management
-- React hooks (useState, useEffect)
-- Local state (no Redux needed for MVP)
-- Session storage for chat history
+---
 
 ## Deployment
 
 ### Backend (Railway)
-- **Auto-deploy:** Push to main branch
-- **Environment:** Python 3.11
-- **Region:** US East
-- **Scaling:** Vertical (CPU/Memory)
+- Auto-deploy on push to `main`
+- Python 3.11
 
 ### Frontend (Vercel)
-- **Auto-deploy:** Push to main branch
-- **Framework:** Next.js 14
-- **Region:** Global CDN
-- **Build:** Automatic optimization
+- Auto-deploy on push to `main`
+- Next.js, global CDN
 
-## Performance Considerations
+**Verified live** against the three defect classes found during
+evaluation (retrieval quality, entity separation, honest deferral) — see
+`EVAL_FINDINGS.md` for the specific production test results.
 
-### Latency Budget
-- Vector search: <100ms
-- LLM generation: <1500ms
-- Network: <400ms
-- **Total: <2000ms**
-
-### Cost Analysis (per 1000 queries)
-- Vector search: FREE (Pinecone free tier)
-- LLM generation: $2-3 (GPT-4o-mini)
-- **Total: ~$2-3 per 1000 queries**
-
-### Scaling Strategy
-- **Current:** Single instance (handles ~100 concurrent users)
-- **Phase 2:** Horizontal scaling with load balancer
-- **Phase 3:** Caching layer for common queries
+---
 
 ## Security
 
-- **API Keys:** Environment variables only
-- **CORS:** Restricted to frontend domain
-- **Rate Limiting:** 100 requests/hour per IP
-- **Input Sanitization:** XSS prevention
-- **No PII Storage:** Queries logged without user info
+- API keys via environment variables only
+- CORS restricted to frontend domain
+- No PII stored — queries logged without user identifying information
 
-## Monitoring
+---
 
-- **Health Checks:** Every 5 minutes
-- **Error Tracking:** FastAPI exception handling
-- **Query Analytics:** JSON log files
-- **Uptime:** Railway dashboard
+## Open items
 
-## Future Improvements
-
-### Phase 2 (Week 2)
-- [ ] Cohere re-ranking
-- [ ] Hybrid search (vector + BM25)
-- [ ] Response caching
-
-### Phase 3 (Month 2)
-- [ ] User authentication
-- [ ] Conversation persistence
-- [ ] A/B testing framework
-- [ ] Content auto-updates
+- [ ] Cohere/cross-encoder re-ranking — untested, would specifically
+      target the two known retrieval-ambiguity cases
+- [ ] Golden eval set expansion (currently n=34)
+- [ ] Corpus-wide sweep for scraping artifacts (one confirmed instance
+      found via training-data outlier detection, not yet checked
+      systemically)
+- [ ] `top_k` depth tuning — current default (3) misses some
+      lower-ranked-but-correct answers on multi-section source articles
