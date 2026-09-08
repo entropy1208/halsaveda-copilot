@@ -232,7 +232,15 @@ export default function Home() {
             </button>
           </div>
           <p className="text-[11px] text-[#5C6F6C]/70 mt-2.5 px-1">
-            Not a substitute for professional medical advice. For emergencies, call 112.
+            Not a substitute for professional medical advice. For emergencies, call 112.{' '}
+            <a
+              href="https://www.1177.se/hitta-vard/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-[#5C6F6C]/30 hover:decoration-[#1D4E4A] hover:text-[#1D4E4A] transition-colors"
+            >
+              Find a vårdcentral near you ↗
+            </a>
           </p>
         </form>
       </div>
