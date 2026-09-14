@@ -16,9 +16,10 @@ interface Message {
 }
 
 const EXAMPLE_QUESTIONS = [
-  'What should I do if I have a sore throat?',
-  'How long does the hepatitis A vaccine protect my child?',
-  'What should I do if I forget to take a birth control pill?',
+  'What should I do if I have a severe allergic reaction to insect bites?',
+  'How can I manage a migraine attack?',
+  'Where can I find support for managing panic disorder in Sweden?',
+  'How do I get enough iron on a vegetarian diet in Sweden?',
 ];
 
 export default function Home() {
