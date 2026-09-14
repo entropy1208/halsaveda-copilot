@@ -27,7 +27,39 @@ class HalsaVedaChatbot:
         self.query_engine = HealthQueryEngine()
         
         print("✅ HälsaVeda Chatbot initialized!")
-    
+
+    def _deduplicate_chunks_by_url(self, chunks: List[Dict]) -> List[Dict]:
+        """
+        Retrieval works at the chunk level, not the article level — a single
+        long 1177 article can be split into multiple chunks during ingestion,
+        and more than one of its chunks can independently land in the same
+        top-k result set (e.g. two chunks of "Att vara närstående till någon
+        som har en psykossjukdom" at different scores, seen live during eval
+        testing). Left undeduped, the same article shows up twice in the
+        source list with two different relevance percentages — reads as a
+        bug to users, and wastes a context slot that could hold a genuinely
+        different source.
+
+        MUST run once, here, before `chunks` is used for anything else —
+        both generate_answer()'s [Source N] citation numbering and the
+        `sources` array returned to the frontend are built from this same
+        list. Deduping only one of the two downstream uses would desync the
+        LLM's citation numbers from what the user actually sees.
+
+        Pinecone already returns matches sorted by score descending, so
+        keeping the first occurrence of each URL is equivalent to keeping
+        the highest-scoring chunk for that URL — no explicit score
+        comparison needed.
+        """
+        seen_urls = set()
+        deduped = []
+        for chunk in chunks:
+            url = chunk['url']
+            if url not in seen_urls:
+                seen_urls.add(url)
+                deduped.append(chunk)
+        return deduped
+
     def generate_answer(self, user_question: str, context_chunks: List[Dict]) -> str:
         """
         Generate answer using GPT-4o-mini with retrieved context
@@ -131,8 +163,13 @@ Answer:"""
         
         # 1. Retrieve relevant chunks
         chunks = self.query_engine.search(user_question, top_k=top_k)
-        
-        print(f"✅ Found {len(chunks)} relevant sources")
+
+        # 1b. Deduplicate by URL — must happen before chunks is used for
+        # anything downstream (citation numbering AND the returned sources
+        # array both need to see the same, already-deduped list).
+        chunks = self._deduplicate_chunks_by_url(chunks)
+
+        print(f"✅ Found {len(chunks)} relevant sources (after dedup)")
         
         # 2. Generate answer
         print(f"🤖 Generating answer...")

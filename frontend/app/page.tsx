@@ -156,7 +156,7 @@ export default function Home() {
                 <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#1A2B28]">
                   Ask anything about
                   <br />
-                  Swedish healthcare
+                  Swedish Healthcare.
                 </h1>
                 <p className="text-base sm:text-lg text-[#5C6F6C] max-w-xl mx-auto leading-relaxed">
                   Answers grounded in 1177.se, Sweden&rsquo;s official health
