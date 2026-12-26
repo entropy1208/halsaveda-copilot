@@ -41,25 +41,33 @@ documented, held back from production — see "Agentic Extension" below.
 
 ### 1. Scraping (`backend/ingestion/scrapers/`)
 
-- **Framework:** abstract base scraper + per-source subclasses, not a
-  single-purpose script
-- **Active source:** 1177.se — 1,126 national-content pages after
-  regional-duplicate removal (21 regional URL prefixes stripped before
-  scraping; content-hash deduplication catches anything that slips
-  through)
-- **Evaluated and excluded, kept as documented evidence, not deleted:**
-  - **Folkhälsomyndigheten** — sampled content was predominantly
-    epidemiological surveillance reports, not patient-facing material
-  - **Läkemedelsverket** — blocks automated requests (403 on sitemap)
-- A soft-404 detector guards against 1177 serving "page not found" with
-  HTTP 200 (would otherwise silently ingest dead pages as content)
+> The production index still holds the July 2026 corpus (1,126 pages, 7,561
+> chunks), built by the previous version of stages 1 and 2. It covers three of
+> the site's six sections. The code below has not been run at full scale yet.
+
+- **Source:** 1177.se, all six main sections. Discovery stops with an error if
+  any section returns no URLs, because a renamed section otherwise shrinks the
+  corpus silently.
+- **Structure is preserved** (`html_extract.py`): each block of text keeps its
+  heading path. There is no minimum text length.
+- **Raw HTML is cached**, so extraction and chunking can be re-run offline
+  with `--rechunk-only`.
+- **Every dropped URL is logged with a reason** in `data/dropped_urls.jsonl`.
+- **Aliases:** the same article can live at two URLs. One copy is kept and the
+  other address is stored in `url_aliases`.
+- **Evaluated and excluded:** Folkhälsomyndigheten (mostly surveillance
+  reports) and Läkemedelsverket (blocks automated requests).
 
 ### 2. Chunking (`backend/ingestion/chunker.py`)
 
-- Sentence-boundary chunking with overlap (~350 token target)
-- **7,561 chunks** from 1,126 pages, median chunk size ~1,400 characters
-- Deterministic vector IDs (`sha256(content_hash:chunk_index)`) — safe to
-  re-run ingestion without creating duplicates
+- A chunk never crosses an H2 heading, so two conditions never share a chunk.
+- Each chunk starts with a breadcrumb: `title > H2 > H3`.
+- Hard limit of 1,400 characters plus the breadcrumb. Longer sections split on
+  paragraphs, then sentences. No overlap: each piece repeats its headings.
+- Vector IDs hash the URL and chunk text, so an edit changes only the affected
+  chunks. IDs of removed text must be deleted from the index by the embedder
+  (stage 2, not implemented yet).
+- Sections repeated word for word on 5 or more pages are kept once.
 
 ### 3. Embedding (`backend/ingestion/embedder.py`)
 
@@ -114,10 +122,8 @@ defended, not trusted as a black box.
   after 5 earlier versions each fixed one real failure mode (truncated
   judge context, cross-lingual entailment mismatch, vague per-question
   reasoning, false-positive category errors on safety-fallback language)
-- **`judge_iterations/`** — the four superseded judge versions, kept
-  intentionally as evidence of the debugging process, not dead code
-- **`results/`** — timestamped raw output from every eval run, the actual
-  receipts behind every number in `EVAL_FINDINGS.md`
+- **`results/`** — raw output of the runs behind the numbers in
+  `EVAL_FINDINGS.md`; earlier, invalid runs are in git history
 
 **Core finding from this phase:** manual verification against source
 text — not the automated judge score — was the only fully reliable
@@ -169,13 +175,11 @@ tendency to fabricate or blend facts under uncertainty).
   tuning failure, a genuine hardware limit. Migrated to Google Colab's
   free T4 (16GB) to train at full, uncompromised settings rather than
   keep degrading quality to force a local fit
-- **Verified result:** tested with a minimal system prompt (not the full
-  grounding-rules prompt) against the exact confirmed entity-conflation
-  defect — 3/3 consistent runs, correctly separated all distinct trigger
-  conditions with zero blending
+- **Not validly evaluated:** the birth-control question used to check the
+  adapter is in the training data word for word, and there was no base-model
+  comparison. The 3/3 result may be memorisation.
 
-Adapter weights (~177MB) are hosted outside git to keep the repository
-lightweight — see repo root for the hosting link.
+Adapter weights (~177MB) are not in this repository.
 
 ---
 

@@ -1,175 +1,110 @@
 #!/usr/bin/env python3
 """
-HälsaVeda multi-source scraper orchestrator.
+Scrape and chunk. Run from backend/.
 
-Usage:
-    python run_scraper.py                    # scrape all sources, no limit
-    python run_scraper.py --sources 1177     # single source
-    python run_scraper.py --limit 100        # cap per source (for testing)
-    python run_scraper.py --dry-run          # URL discovery only, no page fetch
+    python -m ingestion.run_scraper --dry-run        # list URLs per section
+    python -m ingestion.run_scraper --limit 20       # small trial
+    python -m ingestion.run_scraper                  # full run, resumable
+    python -m ingestion.run_scraper --rechunk-only   # cached HTML, no network
+    python -m ingestion.run_scraper --refresh        # ignore cache, fetch again
 
-Output:
-    data/scraped_pages.jsonl     — one ScrapedPage per line
-    data/chunks.jsonl            — one Chunk per line (feed this to embedder)
-    data/run_stats.json          — summary stats
+Writes to backend/data/ (gitignored): raw/ (HTML cache), scraped_pages.jsonl,
+chunks.jsonl, dropped_urls.jsonl, run_stats.json. Outputs are replaced only
+after a run succeeds. Trials (--limit, --urls) write to data/trial/ so they never
+overwrite the full corpus.
 """
 
 import argparse
 import json
 import logging
-import sys
 import time
+from collections import Counter
 from pathlib import Path
 
+from .chunker import MAX_CHARS, chunk_pages
 from .scrapers.scraper_1177 import Scraper1177
-# Evaluated and excluded — see ARCHITECTURE.md:
-# from .scrapers.scraper_fhm import ScraperFolkhalsomyndigheten
-# from .scrapers.scraper_lmv import ScraperLakemedelverket
-from .chunker import chunk_pages
 
-LOG_DIR = Path(__file__).parent / "logs"
-LOG_DIR.mkdir(exist_ok=True)
+DATA = Path(__file__).resolve().parent.parent / "data"
+SOURCES = {"1177": Scraper1177}    # FHM and LMV: evaluated, excluded (ARCHITECTURE.md)
 
-# ── Logging ────────────────────────────────────────────────────────────── #
+logger = logging.getLogger("ingestion")
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s  %(levelname)-8s  %(name)s — %(message)s",
-    handlers=[
-        logging.StreamHandler(sys.stdout),
-        logging.FileHandler(LOG_DIR / "scraper.log", encoding="utf-8"),
-    ],
-)
-logger = logging.getLogger("orchestrator")
 
-# ── Source registry ─────────────────────────────────────────────────────── #
-
-SOURCES = {
-    "1177": Scraper1177,
-}
-
-# ── Helpers ─────────────────────────────────────────────────────────────── #
-
-def write_jsonl(path: Path, records: list) -> None:
+def write_atomic(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        for rec in records:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    logger.info("Wrote %d records → %s", len(records), path)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
 
 
-def append_jsonl(path: Path, records: list) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "a", encoding="utf-8") as f:
-        for rec in records:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+def to_jsonl(records: list[dict]) -> str:
+    return "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records)
 
 
-# ── Main ─────────────────────────────────────────────────────────────────── #
+def percentile(values: list[int], q: float) -> int:
+    return sorted(values)[min(len(values) - 1, int(q * len(values)))] if values else 0
 
-def main():
-    parser = argparse.ArgumentParser(description="HälsaVeda multi-source scraper")
-    parser.add_argument(
-        "--sources", nargs="+",
-        choices=list(SOURCES.keys()) + ["all"],
-        default=["all"],
-        help="Which sources to scrape (default: all)",
-    )
-    parser.add_argument(
-        "--limit", type=int, default=None,
-        help="Max pages per source (useful for testing)",
-    )
-    parser.add_argument(
-        "--dry-run", action="store_true",
-        help="Discover URLs only; don't fetch content",
-    )
-    args = parser.parse_args()
 
-    sources_to_run = list(SOURCES.keys()) if "all" in args.sources else args.sources
-
-    pages_path  = Path("data/scraped_pages.jsonl")
-    chunks_path = Path("data/chunks.jsonl")
-
-    # Clear previous run output
-    pages_path.unlink(missing_ok=True)
-    chunks_path.unlink(missing_ok=True)
-
-    total_pages  = 0
-    total_chunks = 0
-    stats_by_source: dict = {}
-    t_start = time.time()
-
-    for source_name in sources_to_run:
-        scraper_cls = SOURCES[source_name]
-        scraper = scraper_cls()
-
-        logger.info("=" * 60)
-        logger.info("SOURCE: %s", source_name.upper())
-        logger.info("=" * 60)
-
-        if args.dry_run:
-            urls = scraper.discover_urls()
-            logger.info("[DRY RUN] Would scrape %d URLs from %s", len(urls), source_name)
-            stats_by_source[source_name] = {"urls_discovered": len(urls)}
-            continue
-
-        pages = scraper.scrape_all(limit=args.limit)
-        chunks = chunk_pages(pages)
-
-        append_jsonl(pages_path,  [p.to_dict() for p in pages])
-        append_jsonl(chunks_path, [
-            {
-                "vector_id":    c.vector_id,
-                "text":         c.text,
-                "source":       c.source,
-                "category":     c.category,
-                "url":          c.url,
-                "title":        c.title,
-                "chunk_index":  c.chunk_index,
-                "total_chunks": c.total_chunks,
-                "content_hash": c.content_hash,
-                "language":     c.language,
-            }
-            for c in chunks
-        ])
-
-        stats_by_source[source_name] = {
-            "pages_scraped": len(pages),
-            "chunks_produced": len(chunks),
-            "avg_chunks_per_page": round(len(chunks) / max(len(pages), 1), 1),
-        }
-        total_pages  += len(pages)
-        total_chunks += len(chunks)
-
-        logger.info(
-            "[%s] %d pages → %d chunks",
-            source_name, len(pages), len(chunks)
-        )
-
-    elapsed = round(time.time() - t_start, 1)
-
-    stats = {
+def build_stats(pages, chunks, outcomes) -> dict:
+    sizes = [len(c.text) for c in chunks]
+    sections = [s for p in pages for s in p.sections]
+    return {
         "run_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "elapsed_seconds": elapsed,
-        "total_pages": total_pages,
-        "total_chunks": total_chunks,
-        "by_source": stats_by_source,
-        "output_files": {
-            "pages": str(pages_path),
-            "chunks": str(chunks_path),
-        }
+        "pages": len(pages),
+        "chunks": len(chunks),
+        "outcomes": dict(outcomes),
+        "pages_by_section": dict(Counter(p.category for p in pages)),
+        "pages_without_date": sum(not p.last_updated for p in pages),
+        "chunk_chars": {"p5": percentile(sizes, .05), "p50": percentile(sizes, .5),
+                        "p95": percentile(sizes, .95), "max": max(sizes, default=0)},
+        "sections": len(sections),
+        # Only these are cut by size. Decides whether semantic splitting is worth testing.
+        "sections_over_limit": sum(len(s.text) > MAX_CHARS for s in sections),
+        "duplicate_chunk_texts": len(sizes) - len({c.text.split("\n", 1)[1] for c in chunks}),
     }
 
-    stats_path = Path("data/run_stats.json")
-    stats_path.parent.mkdir(exist_ok=True)
-    stats_path.write_text(json.dumps(stats, indent=2, ensure_ascii=False))
 
-    logger.info("=" * 60)
-    logger.info("DONE in %ss", elapsed)
-    logger.info("Total pages : %d", total_pages)
-    logger.info("Total chunks: %d", total_chunks)
-    logger.info("Stats       : %s", stats_path)
-    logger.info("=" * 60)
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--source", choices=SOURCES, default="1177")
+    parser.add_argument("--limit", type=int)
+    parser.add_argument("--urls", nargs="+", help="scrape only these URLs")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--refresh", action="store_true")
+    parser.add_argument("--rechunk-only", action="store_true")
+    args = parser.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(message)s")
+
+    scraper = SOURCES[args.source](cache_dir=DATA / "raw", refresh=args.refresh)
+    url_list = DATA / f"urls_{args.source}.json"
+
+    if args.rechunk_only:
+        if args.refresh:
+            parser.error("--rechunk-only and --refresh contradict each other")
+        urls = [u for u in args.urls or json.loads(url_list.read_text())
+                if scraper._cache_path(scraper.normalise_url(u)).exists()]
+    elif args.urls:
+        urls = args.urls
+    else:
+        urls = scraper.discover_urls()
+        if args.dry_run:
+            logger.info("Dry run: %d URLs. Nothing written.", len(urls))
+            return
+        write_atomic(url_list, json.dumps(urls))
+
+    pages = scraper.scrape_all(limit=args.limit, urls=urls)
+    if not pages:
+        raise SystemExit("No pages kept. Existing output left untouched.")
+    chunks = chunk_pages(pages)
+    stats = build_stats(pages, chunks, scraper.outcomes)
+    out = DATA / "trial" if args.limit or args.urls else DATA
+
+    write_atomic(out / "scraped_pages.jsonl", to_jsonl([p.to_dict() for p in pages]))
+    write_atomic(out / "chunks.jsonl", to_jsonl([c.to_dict() for c in chunks]))
+    write_atomic(out / "dropped_urls.jsonl", to_jsonl(scraper.dropped))
+    write_atomic(out / "run_stats.json", json.dumps(stats, indent=2, ensure_ascii=False))
+    print(json.dumps(stats, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ and a bad answer must be traced to the stage that caused it.
 **Last updated:** July 2026 — corrects references to superseded faithfulness
 judge versions; the original version of this README pointed at
 `faithfulness_eval.py`, which no longer exists at that path (archived in
-`judge_iterations/` — see below).
+git history before December 2026 — see below).
 
 ## Design decisions
 
@@ -36,7 +36,6 @@ text by hand.
 | `retrieval_eval.py` | recall@{1,3,5}, MRR — URL-level | 1 |
 | `faithfulness_eval_v2b.py` | Hallucination check, LLM-as-judge, strict — **current, working version** | 2 |
 | `crosslingual_eval.py` | EN vs SV query gap; tests query-translation fix | 3 |
-| `judge_iterations/` | Four superseded faithfulness judge versions, kept as documented evidence of the debugging process — not dead code, not currently run | — |
 
 ## Judge iteration history
 
@@ -44,17 +43,17 @@ The faithfulness judge went through 6 versions before being trustworthy.
 Each fixed one real failure mode, and — with one exception — introduced or
 left another:
 
-1. **v1** (`judge_iterations/faithfulness_eval.py`) — judge context was a
+1. **v1** — judge context was a
    203-char UI preview field, ~14% of the real retrieved chunk. Score
    0.538, invalid.
-2. **v1.1** (also in `judge_iterations/`) — fixed context length, but capped
+2. **v1.1** — fixed context length, but capped
    at 4,000 chars; still failed on cross-lingual entailment (English answer
    checked against Swedish context directly). Score 0.641, invalid.
-3. **v2** (`judge_iterations/faithfulness_eval_v2.py`) — translate-first,
+3. **v2** — translate-first,
    monolingual judging fixed the cross-lingual problem, but one `reasoning`
    sentence covered *every* flagged claim per question — vague, unreliable
    verdicts under multi-claim load.
-4. **v3** (`judge_iterations/faithfulness_eval_v3.py`) — forced full-answer
+4. **v3** — forced full-answer
    atomization (every sentence gets a verdict). This caused the judge to
    flag the chatbot's own required safety-fallback sentence ("contact 1177
    for this detail") as an *ungrounded medical claim* — a category error.
@@ -90,7 +89,6 @@ python retrieval_eval.py
 
 # 4. Faithfulness eval (priority 2 — runs full chatbot + judge)
 python faithfulness_eval_v2b.py
-#    ^ NOT faithfulness_eval.py — that's the archived v1, invalid.
 
 # 5. Cross-lingual eval (priority 3)
 python crosslingual_eval.py
@@ -100,7 +98,7 @@ python crosslingual_eval.py
 `search_note`, verify it against the actual source chunk. Do not report a
 faithfulness score without doing this. See `results/` for examples of runs
 where this manual step changed the reported number significantly (e.g.
-`faithfulness_v2b_20260707_175629.json` — automated score 0.978, manually
+`faithfulness_v2b_20260713_163832.json` — automated score 0.978, manually
 verified corrected score 33/34 after two false positives were caught).
 
 ## Metrics explained

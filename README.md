@@ -49,11 +49,11 @@ Detail in [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## Engineering notes
 
-**Evaluation harness** (`backend/eval/`) — URL-level retrieval recall and MRR, plus a from-scratch faithfulness judge rather than RAGAS, so every metric is inspectable. The judge went through six iterations before its verdicts were trustworthy; superseded versions are kept in `judge_iterations/` as a record of what was wrong with each.
+**Evaluation harness** (`backend/eval/`) — URL-level retrieval recall and MRR, plus a from-scratch faithfulness judge rather than RAGAS, so every metric is inspectable. The judge went through six iterations; what was wrong with each is recorded in `backend/eval/README.md`. It is still a triage signal, not ground truth.
 
 **Agentic retrieval** (`backend/agentic/`) — native function-calling retrieval with confidence-aware retry. On one real failure case the retry made results worse. It is not deployed for that reason; the test case and analysis are in `EVAL_FINDINGS.md`.
 
-**QLoRA fine-tune** (`backend/lora/`) — Llama 3.1 8B Instruct via Unsloth, trained on examples generated from confirmed eval-phase failure modes (entity conflation between similar conditions). Two training-data bugs were found and fixed before training. The adapter is evaluated against that specific defect; it is not served because production runs GPT-4o-mini.
+**QLoRA fine-tune** (`backend/lora/`) — Llama 3.1 8B Instruct via Unsloth, trained on examples generated from confirmed eval-phase failure modes (entity conflation between similar conditions). Two training-data bugs were found and fixed before training. **No valid evaluation yet:** the question used to check it is also in the training data, and there is no base-model comparison. It is not served; production runs GPT-4o-mini.
 
 **Data-integrity fix** — a metadata-truncation bug had silently capped every stored chunk at 1,000 characters since the first embedding run, affecting every answer generated up to that point. Found during eval, fixed, corpus re-embedded.
 
@@ -61,7 +61,7 @@ Detail in [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## Corpus coverage
 
-1,126 articles across 1177.se's national sections: infections and common illnesses; pregnancy and children's health; mental health; chronic conditions; reproductive health and vaccination; care navigation.
+1,126 articles from three of 1177.se's six main sections (`liv--halsa`, `barn--gravid`, `sjukdomar--besvar`): infections and common illnesses; pregnancy and children's health; mental health; chronic conditions; reproductive health and travel vaccination. Not covered yet: how the care system works, examinations and treatments, accidents and injuries. The scraper now includes them; the index has not been rebuilt.
 
 Known limitation: at `top_k=3`, some correct, specific answers exist in the corpus but fall below the cutoff (e.g. rubella isolation duration). The system defers rather than fabricates in these cases.
 
@@ -77,7 +77,7 @@ Known limitation: at `top_k=3`, some correct, specific answers exist in the corp
 | Fine-tuning | QLoRA via Unsloth, Llama 3.1 8B Instruct, PEFT/PyTorch |
 | Frontend | Next.js, TypeScript, Tailwind, Vercel |
 | Ingestion | BeautifulSoup4, custom multi-source scraper framework |
-| Testing | Pytest — `backend/tests/` |
+| Testing | Pytest — ingestion (`backend/tests/`) |
 
 ---
 
@@ -96,7 +96,7 @@ cd frontend
 npm install && npm run dev    # http://localhost:3000
 
 # tests
-cd backend && pytest
+cd backend && pip install -r requirements-dev.txt && pytest
 ```
 
 ---
@@ -109,17 +109,15 @@ halsaveda-copilot/
 │   ├── api/               # FastAPI server & chatbot (serving path)
 │   ├── vectordb/          # Retrieval query engine (serving path)
 │   ├── ingestion/         # Scraper, chunker, embedder
-│   │   └── scrapers/      #   1177 active; FHM/LMV evaluated and excluded
+│   │   └── scrapers/      #   1177.se
 │   ├── eval/              # Retrieval + faithfulness harness
-│   │   ├── judge_iterations/
 │   │   └── results/       #   Timestamped eval outputs
 │   ├── agentic/           # Function-calling retrieval agent (not deployed)
 │   ├── lora/              # Data generation + QLoRA training (not served)
 │   └── tests/             # Pytest suite
 ├── frontend/              # Next.js app
 ├── EVAL_FINDINGS.md       # Methodology, bugs, negative results
-├── ARCHITECTURE.md
-└── LEARNING_SUMMARY.md
+└── ARCHITECTURE.md
 ```
 
 ---

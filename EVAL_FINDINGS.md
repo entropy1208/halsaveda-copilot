@@ -10,6 +10,24 @@ on 2026-07-13 — see §4)
 
 ---
 
+## Corrections (2026-12-26)
+
+These override the text below, which is kept as written at the time.
+
+1. **Coverage was never measured.** The corpus holds three of 1177.se's six
+   sections. The golden set was sampled from that corpus, so recall could not
+   show the gap.
+2. **Recall is article-level.** The rubella question counts as a hit although
+   the chunk with the answer ranked 4th, below `top_k=3`.
+3. **The embedding upgrade is not statistically significant** on n=34 (exact
+   McNemar: p=0.63 at k=1, 0.25 at k=3, 0.50 at k=5).
+4. **Faithfulness is at most 32/34, not 33/34.** Two defects are documented
+   below (rubella and birth control).
+5. **The LoRA check is contaminated.** The test question is in the training
+   data, and there is no base-model comparison.
+
+---
+
 ## Summary verdict
 
 Retrieval is strong: 100% recall@5 on the golden set after an embedding model

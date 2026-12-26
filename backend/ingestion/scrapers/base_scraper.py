@@ -1,42 +1,62 @@
 """
-Base scraper with production-grade retry, rate limiting, and content extraction.
-All source-specific scrapers inherit from this.
+Base scraper: polite fetching with retries, an on-disk HTML cache, and an
+account of every URL that was not kept.
+
+Raw HTML is cached so extraction and chunking can be changed and re-run without
+fetching the site again.
 """
 
+import gzip
 import hashlib
 import logging
 import time
-from dataclasses import dataclass, field, asdict
+from collections import Counter
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
 from typing import Optional
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urlparse
 
 import requests
 from bs4 import BeautifulSoup
 from tenacity import (
+    before_sleep_log,
     retry,
+    retry_if_exception,
     stop_after_attempt,
     wait_exponential,
-    retry_if_exception_type,
-    before_sleep_log,
 )
 
+from .html_extract import Section, extract_sections, parse_html
+
 logger = logging.getLogger(__name__)
+
+RETRY_STATUS = {429, 500, 502, 503, 504}
+MAX_RETRY_AFTER = 120   # seconds
 
 
 @dataclass
 class ScrapedPage:
     url: str
     title: str
-    content: str                  # clean flat text for embedding
-    source: str                   # "1177" | "folkhalsomyndigheten" | "lakemedelverket"
-    category: str                 # top-level path segment
+    source: str
+    category: str
+    sections: list[Section] = field(default_factory=list)
     language: str = "sv"
-    content_hash: str = ""        # sha256 of content — used for dedup & idempotent upsert
+    last_updated: str = ""              # date stated by the publisher
+    url_aliases: list[str] = field(default_factory=list)
     scraped_at: str = ""
+    content: str = ""
+    content_hash: str = ""
     word_count: int = 0
 
     def __post_init__(self):
-        self.content_hash = hashlib.sha256(self.content.encode()).hexdigest()
+        if self.sections:
+            parts = []
+            for s in self.sections:
+                parts.append("\n".join([" > ".join(s.heading_path), s.text]).strip())
+            self.content = "\n\n".join(parts)
+        self.content_hash = hashlib.sha256(
+            f"{self.title}\n{self.content}".encode()).hexdigest()
         self.word_count = len(self.content.split())
         if not self.scraped_at:
             self.scraped_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -46,81 +66,88 @@ class ScrapedPage:
 
     @property
     def is_useful(self) -> bool:
-        """Reject stub pages and nav-only pages."""
         return self.word_count >= 80
 
 
-RETRY_EXCEPTIONS = (
-    requests.exceptions.ConnectionError,
-    requests.exceptions.Timeout,
-    requests.exceptions.ChunkedEncodingError,
-)
+def _is_retryable(exc: BaseException) -> bool:
+    if isinstance(exc, requests.exceptions.HTTPError):
+        return exc.response is not None and exc.response.status_code in RETRY_STATUS
+    return isinstance(exc, (
+        requests.exceptions.ConnectionError,
+        requests.exceptions.Timeout,
+        requests.exceptions.ChunkedEncodingError,
+    ))
+
+
+_backoff = wait_exponential(multiplier=1, min=2, max=30)
+
+
+def _wait(state) -> float:
+    exc = state.outcome.exception()
+    resp = getattr(exc, "response", None)
+    header = resp.headers.get("Retry-After", "") if resp is not None else ""
+    if header.isdigit():
+        return min(int(header), MAX_RETRY_AFTER)
+    return _backoff(state)
 
 
 class BaseScraper:
     SOURCE = "unknown"
     BASE_URL = ""
-
-    # Tune per-source. 1177 is sensitive to fast crawling.
-    REQUEST_DELAY = 1.5      # seconds between requests
-    REQUEST_TIMEOUT = 15     # seconds per request
+    REQUEST_DELAY = 1.5
+    REQUEST_TIMEOUT = 15
 
     HEADERS = {
         "User-Agent": (
-            "HälsaVeda-Research-Bot/1.0 "
+            "HalsaVeda-Research-Bot/2.0 "
             "(portfolio RAG project; contact: halsaveda@gmail.com)"
         ),
         "Accept-Language": "sv-SE,sv;q=0.9",
     }
 
-    # Subclasses override these
     INCLUDE_PATH_PREFIXES: list[str] = []
-    EXCLUDE_PATH_FRAGMENTS: list[str] = [
-        "/search", "/sok", "/logga-in", "/login",
-        "/globalassets/", "/siteassets/",
-        ".pdf", ".jpg", ".png", ".gif", ".svg", ".zip",
-        "/om-1177/", "/om-webbplatsen/",
-        "/kontakt", "/press", "/nyheter/",
-    ]
+    # Whole path segments. Substring matching would also reject real articles:
+    # "/sok" is inside "/soka-vard/", "/press" inside "/pressar/".
+    EXCLUDE_SEGMENTS: set[str] = {
+        "search", "sok", "logga-in", "login", "globalassets", "siteassets",
+        "om-1177", "om-webbplatsen", "kontakt", "press", "nyheter",
+    }
+    EXCLUDE_SUFFIXES = (".pdf", ".jpg", ".png", ".gif", ".svg", ".zip")
 
-    def __init__(self):
+    def __init__(self, cache_dir: Optional[Path] = None, refresh: bool = False):
         self.session = requests.Session()
         self.session.headers.update(self.HEADERS)
-        self._seen_urls: set[str] = set()
-        self._seen_hashes: set[str] = set()
+        self.cache_dir = Path(cache_dir) / self.SOURCE if cache_dir else None
+        self.refresh = refresh
+        self.outcomes: Counter = Counter()
+        self.dropped: list[dict] = []
 
-    # ------------------------------------------------------------------ #
-    #  URL helpers                                                         #
-    # ------------------------------------------------------------------ #
+    # -- URLs ------------------------------------------------------------- #
 
     def normalise_url(self, url: str) -> str:
-        """Strip query strings and fragments; ensure trailing slash for paths."""
-        parsed = urlparse(url)
-        # Drop query + fragment
-        clean = parsed._replace(query="", fragment="").geturl()
-        # Ensure trailing slash on path-only URLs (avoids 301 redirect overhead)
-        if not parsed.path.endswith("/") and "." not in parsed.path.split("/")[-1]:
-            clean = clean.rstrip("/") + "/"
-        return clean
+        parsed = urlparse(url.strip())
+        path = parsed.path or "/"
+        if not path.endswith("/") and "." not in path.rsplit("/", 1)[-1]:
+            path += "/"
+        return parsed._replace(path=path, query="", fragment="").geturl()
 
     def is_allowed(self, url: str) -> bool:
-        if not url.startswith(self.BASE_URL):
+        parsed = urlparse(url)
+        if parsed.netloc != urlparse(self.BASE_URL).netloc:
             return False
-        path = urlparse(url).path.lower()
+        path = parsed.path.lower()
         if not any(path.startswith(p) for p in self.INCLUDE_PATH_PREFIXES):
             return False
-        if any(frag in path for frag in self.EXCLUDE_PATH_FRAGMENTS):
+        if path.endswith(self.EXCLUDE_SUFFIXES):
             return False
-        return True
+        return not self.EXCLUDE_SEGMENTS.intersection(path.strip("/").split("/"))
 
-    # ------------------------------------------------------------------ #
-    #  HTTP                                                                #
-    # ------------------------------------------------------------------ #
+    # -- HTTP ------------------------------------------------------------- #
 
     @retry(
-        retry=retry_if_exception_type(RETRY_EXCEPTIONS),
-        stop=stop_after_attempt(4),
-        wait=wait_exponential(multiplier=1, min=2, max=30),
+        retry=retry_if_exception(_is_retryable),
+        stop=stop_after_attempt(5),
+        wait=_wait,
         before_sleep=before_sleep_log(logger, logging.WARNING),
         reraise=True,
     )
@@ -129,128 +156,111 @@ class BaseScraper:
         resp.raise_for_status()
         return resp
 
-    def fetch(self, url: str) -> Optional[BeautifulSoup]:
-        try:
-            resp = self._get(url)
-            return BeautifulSoup(resp.content, "html.parser")
-        except requests.exceptions.HTTPError as e:
-            if e.response.status_code in (404, 410):
-                logger.debug("Skip %s — %s", url, e)
-            else:
-                logger.warning("HTTP error %s — %s", url, e)
-        except Exception as e:
-            logger.error("Failed fetching %s — %s", url, e)
+    def _cache_path(self, url: str) -> Optional[Path]:
+        if not self.cache_dir:
+            return None
+        return self.cache_dir / (hashlib.sha256(url.encode()).hexdigest()[:32] + ".html.gz")
+
+    def fetch_html(self, url: str) -> tuple[bytes, str]:
+        """Return (html, final URL after redirects). Raises on failure."""
+        path = self._cache_path(url)
+        if path and path.exists() and not self.refresh:
+            final, _, html = gzip.decompress(path.read_bytes()).partition(b"\n")
+            return html, final.decode()
+        resp = self._get(url)
+        final_url = self.normalise_url(resp.url)
+        if path:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(".tmp")
+            tmp.write_bytes(gzip.compress(final_url.encode() + b"\n" + resp.content))
+            tmp.replace(path)
+        time.sleep(self.REQUEST_DELAY)
+        return resp.content, final_url
+
+    # -- Extraction ------------------------------------------------------- #
+
+    def reject_reason(self, soup: BeautifulSoup) -> Optional[str]:
         return None
 
-    # ------------------------------------------------------------------ #
-    #  Content extraction — override in subclass if site differs          #
-    # ------------------------------------------------------------------ #
-
     def extract_content(self, soup: BeautifulSoup, url: str) -> Optional[ScrapedPage]:
-        """
-        Default extractor: grabs <main> or <article>, strips nav/footer,
-        collects headings + paragraphs + lists in reading order.
-        """
-        title_tag = soup.find("h1")
-        title = title_tag.get_text(" ", strip=True) if title_tag else ""
-
-        container = (
-            soup.find("main")
-            or soup.find("article")
-            or soup.find("div", {"id": "content"})
-            or soup.find("div", {"class": lambda c: c and "content" in c})
-        )
+        container = soup.find("main") or soup.find("article")
         if not container:
             return None
-
-        # Nuke known noise blocks
-        for noise in container.find_all(
-            ["nav", "footer", "aside", "script", "style",
-             "form", "button", "noscript"]
-        ):
-            noise.decompose()
-        for noise in container.find_all(
-            True,
-            {"class": lambda c: c and any(
-                x in " ".join(c) for x in
-                ["breadcrumb", "cookie", "banner", "footer",
-                 "sidebar", "share", "related", "feedback", "print"]
-            )}
-        ):
-            noise.decompose()
-
-        parts = []
-        for el in container.find_all(
-            ["h1", "h2", "h3", "h4", "p", "li"]
-        ):
-            text = el.get_text(" ", strip=True)
-            if text and len(text) > 20:
-                parts.append(text)
-
-        content = " ".join(parts)
-        if not content.strip():
+        title, sections = extract_sections(container)
+        if not sections:
             return None
-
-        path = urlparse(url).path.strip("/").split("/")
-        category = path[0] if path else "general"
-
         return ScrapedPage(
-            url=url,
-            title=title,
-            content=content,
-            source=self.SOURCE,
-            category=category,
+            url=url, title=title, sections=sections, source=self.SOURCE,
+            category=urlparse(url).path.strip("/").split("/")[0] or "general",
         )
-
-    # ------------------------------------------------------------------ #
-    #  URL discovery — override with sitemap logic in subclass            #
-    # ------------------------------------------------------------------ #
 
     def discover_urls(self) -> list[str]:
         raise NotImplementedError
 
-    # ------------------------------------------------------------------ #
-    #  Main scrape loop                                                    #
-    # ------------------------------------------------------------------ #
+    # -- Main loop -------------------------------------------------------- #
 
-    def scrape_all(self, limit: Optional[int] = None) -> list[ScrapedPage]:
-        logger.info("[%s] Discovering URLs…", self.SOURCE)
-        urls = self.discover_urls()
-        logger.info("[%s] %d URLs to scrape", self.SOURCE, len(urls))
+    def _drop(self, url: str, reason: str) -> None:
+        self.outcomes[reason] += 1
+        self.dropped.append({"url": url, "reason": reason})
 
+    def scrape_all(self, limit: Optional[int] = None,
+                   urls: Optional[list[str]] = None) -> list[ScrapedPage]:
+        if urls is None:
+            urls = self.discover_urls()
+        urls = list(dict.fromkeys(self.normalise_url(u) for u in urls))
         if limit:
             urls = urls[:limit]
+        logger.info("[%s] %d URLs to scrape", self.SOURCE, len(urls))
 
-        results: list[ScrapedPage] = []
+        pages: list[ScrapedPage] = []
+        by_url: dict[str, ScrapedPage] = {}
+        by_hash: dict[str, ScrapedPage] = {}
 
         for i, url in enumerate(urls, 1):
-            url = self.normalise_url(url)
-            if url in self._seen_urls:
+            if i % 50 == 0 or i == len(urls):
+                logger.info("[%s] %d/%d  kept=%d  dropped=%s",
+                            self.SOURCE, i, len(urls), len(pages), dict(self.outcomes))
+            try:
+                html, final_url = self.fetch_html(url)
+            except requests.exceptions.HTTPError as e:
+                self._drop(url, f"http_{e.response.status_code}")
                 continue
-            self._seen_urls.add(url)
-
-            logger.info("[%s] [%d/%d] %s", self.SOURCE, i, len(urls), url)
-
-            soup = self.fetch(url)
-            if not soup:
-                time.sleep(self.REQUEST_DELAY)
-                continue
-
-            page = self.extract_content(soup, url)
-            if not page or not page.is_useful:
-                logger.debug("Skip %s — too short or empty", url)
-                time.sleep(self.REQUEST_DELAY)
+            except requests.exceptions.RequestException as e:
+                logger.error("Failed %s: %s", url, e)
+                self._drop(url, "network_error")
                 continue
 
-            # Content-level dedup (same article on multiple URLs)
-            if page.content_hash in self._seen_hashes:
-                logger.debug("Skip %s — duplicate content", url)
-                time.sleep(self.REQUEST_DELAY)
+            if final_url in by_url:
+                if url != final_url:
+                    by_url[final_url].url_aliases.append(url)
+                self._drop(url, "alias_redirect")
                 continue
-            self._seen_hashes.add(page.content_hash)
 
-            results.append(page)
-            time.sleep(self.REQUEST_DELAY)
+            soup = parse_html(html)
+            reason = self.reject_reason(soup)
+            if reason:
+                self._drop(url, reason)
+                continue
+            page = self.extract_content(soup, final_url)
+            if page is None:
+                self._drop(url, "no_content")
+                continue
+            if not page.is_useful:
+                self._drop(url, "too_short")
+                continue
 
-        logger.info("[%s] Done. %d pages scraped.", self.SOURCE, len(results))
-        return results
+            aliases = [url] if url != final_url else []
+            original = by_hash.get(page.content_hash)
+            if original:
+                # Same article published under two sections. Keep one copy but
+                # remember the other address: evals must accept either.
+                original.url_aliases.extend([final_url, *aliases])
+                self._drop(url, "alias_duplicate")
+                continue
+
+            page.url_aliases = aliases
+            by_url[final_url] = by_hash[page.content_hash] = page
+            pages.append(page)
+            self.outcomes["kept"] += 1
+
+        return pages
