@@ -11,7 +11,7 @@ import re
 from collections import Counter, defaultdict
 
 from .run_scraper import DATA
-from .scrapers.html_extract import clean_text, parse_html
+from .scrapers.html_extract import clean_text, parse_html, skipped_text
 
 GOLDEN = DATA.parent / "eval" / "golden_set.jsonl"
 
@@ -51,30 +51,37 @@ def check_chunks(pages: list[dict], chunks: list[dict]) -> None:
 def check_parser(pages: list[dict]) -> None:
     """Text inside <main> of the cached HTML that the parser did not keep."""
     kept = {p["url"]: squash(p["title"] + p["content"]) for p in pages}
-    strings, examples, worst = Counter(), {}, []
+    by_rule, unexplained = defaultdict(Counter), Counter()
+    examples, pages_hit = {}, defaultdict(set)
     for file in (DATA / "raw" / "1177").glob("*.html.gz"):
         url, _, html = gzip.decompress(file.read_bytes()).partition(b"\n")
         url = url.decode()
         main = parse_html(html).find("main")
         if url not in kept or not main:
             continue
-        for tag in main.find_all(["nav", "script", "style", "svg"]):
+        lost = [(r, t) for r, t in skipped_text(main) if r != "<nav>" and squash(t) not in kept[url]]
+        for rule, text in lost:
+            by_rule[rule][text] += 1
+            pages_hit[rule].add(url)
+            examples.setdefault(text, url)
+        known = kept[url] + squash("".join(t for _, t in skipped_text(main)))
+        for tag in main.find_all(["script", "style", "noscript", "template", "svg"]):
             tag.decompose()
-        lost = [t for t in map(clean_text, main.stripped_strings)
-                if len(t) > 3 and squash(t) not in kept[url]]
-        for t in set(lost):
-            strings[t] += 1
-            examples.setdefault(t, url)
-        worst.append((sum(map(len, lost)), url))
-    print("text the parser skipped, by number of pages:")
-    for t, n in strings.most_common(25):
-        print(f"  {n:>5}  {t[:80]!r}")
-    print("longest skipped texts:")
-    for t in sorted(strings, key=len, reverse=True)[:15]:
-        print(f"  {strings[t]:>5}  {t[:110]!r}\n         {short(examples[t])}")
-    print("pages with most skipped text:")
-    for n, url in sorted(worst, reverse=True)[:8]:
-        print(f"  {n:>6} chars  {short(url)}")
+        for text in {clean_text(t) for t in main.stripped_strings}:
+            if squash(text) not in known:
+                unexplained[text] += 1
+                examples.setdefault(text, url)
+    print(f"text missing with no rule to explain it: {len(unexplained)}")
+    for t, n in unexplained.most_common(15):
+        print(f"  {n:>5}  {t[:90]!r}  {short(examples[t])}")
+    print("text left out on purpose, by rule:")
+    for rule in sorted(by_rule, key=lambda r: -len(pages_hit[r])):
+        texts = by_rule[rule]
+        print(f"  {rule!r}: {len(pages_hit[rule])} pages, {len(texts)} different texts")
+        for t, n in texts.most_common(4):
+            print(f"      {n:>5}  {t[:90]!r}")
+        for t in sorted(texts, key=len, reverse=True)[:4]:
+            print(f"      longest  {len(t)} chars {t[:110]!r}\n               {short(examples[t])}")
 
 
 def main() -> None:

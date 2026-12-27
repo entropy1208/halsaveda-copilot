@@ -29,7 +29,7 @@ INLINE_TAGS = {
 # section to discard, up to the next heading of the same or higher level.
 FURNITURE_HEADINGS = {
     "tipsa & dela artikeln", "mer på 1177.se", "aktuella artiklar",
-    "hitta på sidan", "mer på andra webbplatser", "skriv ut", "vad vill du skriva ut?",
+    "hitta på sidan", "skriv ut", "vad vill du skriva ut?",
 }
 
 
@@ -54,12 +54,18 @@ class _Walker:
         self.sections: list[Section] = [Section([])]
         self._stack: list[tuple[int, str]] = []
         self._skip_level: int | None = None
+        self._skip_reason = ""
         self._inline: list[str] = []
+        self.skipped: list[tuple[str, str]] = []      # (reason, text), for the audit
 
     def _emit(self, text: str, prefix: str = "") -> None:
         text = clean_text(text)
-        if text and self._skip_level is None:
+        if not text:
+            return
+        if self._skip_level is None:
             self.sections[-1].blocks.append(prefix + text)
+        else:
+            self.skipped.append((self._skip_reason, text))
 
     def _flush(self, prefix: str = "") -> None:
         if self._inline:
@@ -71,10 +77,13 @@ class _Walker:
             return
         if self._skip_level is not None:
             if level > self._skip_level:
+                self.skipped.append((self._skip_reason, text))
                 return
             self._skip_level = None
         if text.lower() in FURNITURE_HEADINGS:
             self._skip_level = level
+            self._skip_reason = text
+            self.skipped.append((text, text))
             return
         if level == 1 and not self.title:
             self.title = text
@@ -92,6 +101,10 @@ class _Walker:
                 continue
             name = child.name
             if name in SKIP_TAGS:
+                if name not in {"script", "style", "noscript", "template", "svg"}:
+                    text = clean_text(child.get_text(" "))
+                    if text:
+                        self.skipped.append((f"<{name}>", text))
                 continue
             if name == "br":
                 self._inline.append(" ")
@@ -129,6 +142,14 @@ def extract_sections(container: Tag) -> tuple[str, list[Section]]:
     walker.walk(container)
     walker._flush()
     return walker.title, [s for s in walker.sections if s.blocks]
+
+
+def skipped_text(container: Tag) -> list[tuple[str, str]]:
+    """What extract_sections leaves out, with the rule responsible."""
+    walker = _Walker()
+    walker.walk(container)
+    walker._flush()
+    return walker.skipped
 
 
 def parse_html(html: bytes | str) -> BeautifulSoup:

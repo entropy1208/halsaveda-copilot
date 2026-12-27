@@ -9,7 +9,7 @@ import requests
 from ingestion import run_scraper
 from ingestion.chunker import MAX_CHARS, chunk_page, chunk_pages, split_sentences
 from ingestion.scrapers.base_scraper import ScrapedPage
-from ingestion.scrapers.html_extract import Section, parse_html
+from ingestion.scrapers.html_extract import Section, parse_html, skipped_text
 from ingestion.scrapers.scraper_1177 import SECTIONS, Scraper1177
 
 URL = "https://www.1177.se/barn--gravid/guide/"
@@ -58,6 +58,18 @@ def test_furniture_is_removed_and_date_captured():
         assert text not in page.content
     assert page.title == "Smittguide"
     assert page.last_updated == "2026-12-16"
+
+
+def test_links_to_support_organisations_are_kept():
+    page = extract(article("<h2>Mer på andra webbplatser</h2><p>Föreningen ger stöd.</p>"))
+    assert "Föreningen ger stöd." in page.content
+
+
+def test_everything_left_out_is_reported_with_its_rule():
+    html = article("<h2>A</h2><p>x</p><aside><p>Faktaruta</p></aside>")
+    skipped = skipped_text(parse_html(html).find("main"))
+    assert ("<aside>", "Faktaruta") in skipped
+    assert ("Mer på 1177.se", "Reklamtext.") in skipped
 
 
 def test_nested_lists_are_not_duplicated():

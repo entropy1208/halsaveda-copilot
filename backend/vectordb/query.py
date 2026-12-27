@@ -10,6 +10,9 @@ load_dotenv()
 # The index the app serves from. Set PINECONE_INDEX to switch.
 DEFAULT_INDEX = os.getenv('PINECONE_INDEX', 'halsaveda-index')
 
+# One standard section can repeat on 80 pages, so look well past top_k.
+SEARCH_DEPTH = 100
+
 
 class HealthQueryEngine:
     def __init__(self, index_name: str = DEFAULT_INDEX):
@@ -54,7 +57,7 @@ class HealthQueryEngine:
         # Search Pinecone
         results = self.index.query(
             vector=query_embedding,
-            top_k=min(top_k * 4, 100),
+            top_k=max(top_k, SEARCH_DEPTH),
             include_metadata=True
         )
         

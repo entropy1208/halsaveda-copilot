@@ -100,8 +100,8 @@ def test_mcnemar():
 
 def test_search_collapses_repeats_and_still_fills_top_k():
     from vectordb.query import HealthQueryEngine
-    texts = [f"Prov {i} > Svar\nsamma text" for i in range(5)] + ["A\nett", "B\ntvå"]
-    matches = [{"score": 1 - i / 10, "metadata": {"text": t, "title": "", "url": ""}}
+    texts = [f"Prov {i} > Svar\nsamma text" for i in range(82)] + ["A\nett", "B\ntvå"]
+    matches = [{"score": 1 - i / 100, "metadata": {"text": t, "title": "", "url": ""}}
                for i, t in enumerate(texts)]
     engine = HealthQueryEngine.__new__(HealthQueryEngine)
     engine.generate_query_embedding = lambda q: [0.0]
