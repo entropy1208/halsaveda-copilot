@@ -218,8 +218,9 @@ class BaseScraper:
 
         for i, url in enumerate(urls, 1):
             if i % 50 == 0 or i == len(urls):
-                logger.info("[%s] %d/%d  kept=%d  dropped=%s",
-                            self.SOURCE, i, len(urls), len(pages), dict(self.outcomes))
+                dropped = {k: n for k, n in self.outcomes.items() if k != "kept"}
+                logger.info("[%s] page %d of %d, so far kept=%d dropped=%s",
+                            self.SOURCE, i, len(urls), len(pages), dropped)
             try:
                 html, final_url = self.fetch_html(url)
             except requests.exceptions.HTTPError as e:
