@@ -2,6 +2,7 @@
 
 import logging
 import re
+import time
 import xml.etree.ElementTree as ET
 from collections import Counter
 from typing import Optional
@@ -27,7 +28,7 @@ SECTIONS = [
 ]
 
 SOFT_404_MARKERS = ("sidan hittades inte", "sidan kan ha tagits bort")
-UPDATED_RE = re.compile(r"Senast uppdaterad:\s*(\d{4}-\d{2}-\d{2})")
+MODIFIED_RE = re.compile(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})')
 
 
 class Scraper1177(BaseScraper):
@@ -47,6 +48,7 @@ class Scraper1177(BaseScraper):
             for child in children:
                 if "healthunit" in child:      # clinic directory, not articles
                     continue
+                time.sleep(self.REQUEST_DELAY / 4)
                 found = self._parse_sitemap(child)
                 logger.info("  %s: %d URLs", child, len(found))
                 urls.extend(found)
@@ -86,6 +88,8 @@ class Scraper1177(BaseScraper):
     def extract_content(self, soup: BeautifulSoup, url: str) -> Optional[ScrapedPage]:
         page = super().extract_content(soup, url)
         if page:
-            match = UPDATED_RE.search(soup.find("main").get_text(" ", strip=True))
+            # From the JSON-LD metadata, the same date the page footer shows.
+            scripts = " ".join(s.string or "" for s in soup.find_all("script"))
+            match = MODIFIED_RE.search(scripts)
             page.last_updated = match.group(1) if match else ""
         return page

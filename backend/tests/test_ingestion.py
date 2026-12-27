@@ -17,11 +17,15 @@ FILLER = "Detta är en vanlig mening som fyller ut texten. " * 6
 
 
 def article(body, title="Smittguide"):
-    return f"""<html><body><h1>Välj region:</h1><main>
+    # The metadata and footer markup are copied from real 1177.se pages.
+    return f"""<html><head><script type="application/ld+json">{{"inLanguage":"sv",
+      "dateModified":"2026-12-16T00:00:00+01:00"}}</script></head>
+      <body><h1>Välj region:</h1><main>
       <nav><h2>Hitta på sidan</h2><ul><li>Röda hund</li></ul></nav>
       <h1>{title}</h1><p>{FILLER}</p>{body}
       <h2>Tipsa &amp; dela artikeln</h2><ul><li>Kopiera länk</li></ul>
-      <div>Senast uppdaterad: 2026-12-16</div>
+      <div><span class="c-articlefooter__key">Senast uppdaterad<!-- -->:</span></div>
+      <div><span class="c-articlefooter__value">2026-12-16</span></div>
       <h2>Mer på 1177.se</h2><h3>Annan artikel</h3><p>Reklamtext.</p>
     </main></body></html>""".encode()
 
@@ -84,8 +88,8 @@ def test_size_limit_is_hard_and_every_word_survives_once(words_per_sentence):
     chunks = chunk_page(make_page([Section(["Rubrik", "Under"], [" ".join(words)])]))
     bodies = [c.text.split("\n", 1)[1] for c in chunks]
     assert all(len(b) <= MAX_CHARS for b in bodies)
-    assert all(b.startswith("Under:\n") for b in bodies)
-    assert " ".join(b.removeprefix("Under:\n") for b in bodies).split() == words
+    assert all(c.text.startswith("T > Rubrik > Under\n") for c in chunks)
+    assert " ".join(bodies).split() == words
 
 
 def test_short_sections_are_kept():
@@ -104,6 +108,31 @@ def test_editing_one_section_only_changes_that_id():
 def test_text_repeated_on_one_page_is_kept_once():
     s = [Section(["A"], ["x"]), Section(["B"], ["y"]), Section(["A"], ["x"])]
     assert [c.text for c in chunk_page(make_page(s))] == ["T > A\nx", "T > B\ny"]
+
+
+def test_subsections_are_labelled_only_when_they_share_a_chunk():
+    small = [Section(["A", "Ett"], ["x"]), Section(["A", "Två"], ["y"])]
+    assert [c.text for c in chunk_page(make_page(small))] == ["T > A\nEtt:\nx\nTvå:\ny"]
+    alone = [Section(["A", "Ett"], ["x"])]
+    assert [c.text for c in chunk_page(make_page(alone))] == ["T > A > Ett\nx"]
+
+
+def test_versions_of_one_article_are_merged_with_aliases():
+    shared = [Section([h], [h * 9]) for h in "ABCD"]
+    one = make_page([*shared, Section(["E"], ["bara här"])], title="Guide", url=URL + "1/")
+    two = make_page([*shared, Section(["E"], ["annat"])], title="Guide, bebis", url=URL + "2/")
+    chunks = chunk_pages([one, two])
+    assert len(chunks) == 6
+    assert sum(c.url_aliases == [URL + "2/"] for c in chunks) == 4
+    assert {"Guide > E\nbara här", "Guide, bebis > E\nannat"} <= {c.text for c in chunks}
+
+
+def test_same_sentence_about_different_things_is_kept():
+    def exam(name):
+        return make_page([Section(["Om"], [f"Om {name}."]), Section(["Efter"], ["Du mår bra."])],
+                         title=name, url=f"{URL}{name}/")
+    chunks = chunk_pages([exam("Röntgen"), exam("Ultraljud")])
+    assert len(chunks) == 4 and not any(c.url_aliases for c in chunks)
 
 
 def test_boilerplate_is_kept_once():

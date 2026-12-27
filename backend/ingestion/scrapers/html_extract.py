@@ -29,7 +29,7 @@ INLINE_TAGS = {
 # section to discard, up to the next heading of the same or higher level.
 FURNITURE_HEADINGS = {
     "tipsa & dela artikeln", "mer på 1177.se", "aktuella artiklar",
-    "hitta på sidan", "skriv ut", "vad vill du skriva ut?",
+    "hitta på sidan", "mer på andra webbplatser", "skriv ut", "vad vill du skriva ut?",
 }
 
 

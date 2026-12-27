@@ -66,7 +66,7 @@ class ScrapedPage:
 
     @property
     def is_useful(self) -> bool:
-        return self.word_count >= 80
+        return self.word_count >= 20     # short FAQ answers are real content
 
 
 def _is_retryable(exc: BaseException) -> bool:
@@ -94,7 +94,7 @@ def _wait(state) -> float:
 class BaseScraper:
     SOURCE = "unknown"
     BASE_URL = ""
-    REQUEST_DELAY = 1.5
+    REQUEST_DELAY = 2.0     # 1177.se answers 429 to about one request in five at 1.5
     REQUEST_TIMEOUT = 15
 
     HEADERS = {

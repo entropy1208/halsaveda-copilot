@@ -9,6 +9,9 @@ Section-aware chunker.
      one is split on blocks, then sentences, then words. There is no overlap:
      each piece repeats its headings instead.
   4. Nothing is dropped for being short.
+  5. Text published at several URLs is kept once. The other URLs are recorded in
+     url_aliases, so citations and evals can accept any of them. Identical text
+     under different titles is kept, because the title is what tells it apart.
 """
 
 import hashlib
@@ -21,6 +24,7 @@ from .scrapers.html_extract import Section
 
 MAX_CHARS = 1400            # body size, excluding the breadcrumb
 BOILERPLATE_MIN_PAGES = 5
+MIN_SHARED_CHUNKS = 3
 
 _ABBREV = r"(?<!\bt\.ex\.)(?<!\bbl\.a\.)(?<!\bm\.m\.)(?<!\bca\.)(?<!\bdvs\.)(?<!\bkl\.)"
 _SENTENCE_RE = re.compile(rf"(?<=[.!?]){_ABBREV}\s+(?=[A-ZÅÄÖ0-9\"”–-])")
@@ -75,17 +79,21 @@ def _split(blocks: list[str], limit: int) -> list[str]:
 
 def _pack(sections: list[Section]) -> list[tuple[list[str], str]]:
     """Pack sections into (heading path, body) pairs."""
-    out: list[tuple[list[str], str]] = []
+    packed: list[tuple[list[str], list[tuple[str, str]]]] = []
     for section in sections:
-        top, sub = section.heading_path[:1], section.heading_path[1:]
-        label = " > ".join(sub) + ":\n" if sub else ""
+        path = section.heading_path
+        label = " > ".join(path[1:]) + ":\n" if path[1:] else ""
         for piece in _split(section.blocks, MAX_CHARS - len(label)):
-            piece = label + piece
-            if out and out[-1][0][:1] == top and len(out[-1][1]) + 1 + len(piece) <= MAX_CHARS:
-                out[-1] = (top, out[-1][1] + "\n" + piece)
-            else:
-                out.append((section.heading_path, piece))
-    return out
+            if packed and packed[-1][0][:1] == path[:1]:
+                parts = packed[-1][1]
+                used = sum(len(lb) + len(p) + 1 for lb, p in parts)
+                if used + len(label) + len(piece) <= MAX_CHARS:
+                    packed[-1] = (path[:1], [*parts, (label, piece)])
+                    continue
+            packed.append((path, [(label, piece)]))
+    # A chunk with a single part already names its subsection in the breadcrumb.
+    return [(path, parts[0][1] if len(parts) == 1 else "\n".join(lb + p for lb, p in parts))
+            for path, parts in packed]
 
 
 def chunk_page(page: ScrapedPage, skip: set[str] | None = None) -> list[Chunk]:
@@ -111,7 +119,7 @@ def chunk_page(page: ScrapedPage, skip: set[str] | None = None) -> list[Chunk]:
             content_hash=page.content_hash,
             language=page.language,
             last_updated=page.last_updated,
-            url_aliases=page.url_aliases,
+            url_aliases=list(page.url_aliases),
         ))
     return chunks
 
@@ -120,12 +128,43 @@ def section_key(section: Section) -> str:
     return " > ".join(section.heading_path) + "\n" + section.text
 
 
+def _untitled(chunk: Chunk) -> str:
+    return chunk.section + "\n" + chunk.text.split("\n", 1)[1]
+
+
+def merge_copies(per_page: list[list[Chunk]]) -> list[Chunk]:
+    """
+    Merge a chunk into an earlier one when the full text is identical, or when
+    both pages are versions of one article (half the smaller page is shared).
+    """
+    by_text: dict[str, Chunk] = {}
+    by_body: dict[str, dict[int, Chunk]] = {}
+    kept: list[Chunk] = []
+    for i, chunks in enumerate(per_page):
+        shared = Counter(j for c in chunks for j in by_body.get(_untitled(c), {}))
+        versions = {j for j, n in shared.items()
+                    if n >= MIN_SHARED_CHUNKS and n * 2 >= min(len(chunks), len(per_page[j]))}
+        for chunk in chunks:
+            owners = by_body.setdefault(_untitled(chunk), {})
+            original = by_text.get(chunk.text) or next(
+                (c for j, c in owners.items() if j in versions), None)
+            if original is None:
+                original = by_text[chunk.text] = chunk
+                kept.append(chunk)
+            else:
+                for url in [chunk.url, *chunk.url_aliases]:
+                    if url != original.url and url not in original.url_aliases:
+                        original.url_aliases.append(url)
+            owners[i] = original
+    return kept
+
+
 def chunk_pages(pages: list[ScrapedPage]) -> list[Chunk]:
     page_counts = Counter(k for p in pages for k in {section_key(s) for s in p.sections})
     boilerplate = {k for k, n in page_counts.items() if n >= BOILERPLATE_MIN_PAGES}
     emitted: set[str] = set()
-    chunks: list[Chunk] = []
+    per_page: list[list[Chunk]] = []
     for page in pages:
-        chunks.extend(chunk_page(page, skip=boilerplate & emitted))
+        per_page.append(chunk_page(page, skip=boilerplate & emitted))
         emitted |= boilerplate & {section_key(s) for s in page.sections}
-    return chunks
+    return merge_copies(per_page)

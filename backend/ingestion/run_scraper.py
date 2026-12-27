@@ -60,6 +60,7 @@ def build_stats(pages, chunks, outcomes) -> dict:
         "sections": len(sections),
         # Only these are cut by size. Decides whether semantic splitting is worth testing.
         "sections_over_limit": sum(len(s.text) > MAX_CHARS for s in sections),
+        "chunks_with_aliases": sum(bool(c.url_aliases) for c in chunks),
         "duplicate_chunk_texts": len(sizes) - len({c.text.split("\n", 1)[1] for c in chunks}),
     }
 
