@@ -7,8 +7,12 @@ import httpx
 
 load_dotenv()
 
+# The index the app serves from. Set PINECONE_INDEX to switch.
+DEFAULT_INDEX = os.getenv('PINECONE_INDEX', 'halsaveda-index')
+
+
 class HealthQueryEngine:
-    def __init__(self):
+    def __init__(self, index_name: str = DEFAULT_INDEX):
         # Clean OpenAI initialization
         openai_key = os.getenv('OPENAI_API_KEY')
         if not openai_key:
@@ -26,7 +30,8 @@ class HealthQueryEngine:
         # Pinecone
         pinecone_key = os.getenv('PINECONE_API_KEY')
         self.pc = Pinecone(api_key=pinecone_key)
-        self.index = self.pc.Index('halsaveda-index')
+        self.index_name = index_name
+        self.index = self.pc.Index(index_name)
         
         print("✅ Query engine ready!")
     

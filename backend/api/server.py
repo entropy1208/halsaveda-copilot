@@ -219,7 +219,7 @@ async def get_stats():
             "vector_database": {
                 "total_vectors": stats.total_vector_count,
                 "dimension": stats.dimension,
-                "index_name": "halsaveda-index"
+                "index_name": chatbot.query_engine.index_name
             },
             "models": {
                 "embedding": "text-embedding-3-large",

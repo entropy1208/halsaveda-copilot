@@ -43,7 +43,7 @@ documented, held back from production — see "Agentic Extension" below.
 
 > The production index still holds the July 2026 corpus (1,126 pages, 7,561
 > chunks), built by the previous version of stages 1 and 2. It covers three of
-> the site's six sections. The code below has not been run at full scale yet.
+> the site's six sections. The new corpus (2026-12-27): 1,553 pages, 14,949 chunks.
 
 - **Source:** 1177.se, all six main sections. Discovery stops with an error if
   any section returns no URLs, because a renamed section otherwise shrinks the
@@ -65,12 +65,16 @@ documented, held back from production — see "Agentic Extension" below.
 - Hard limit of 1,400 characters plus the breadcrumb. Longer sections split on
   paragraphs, then sentences. No overlap: each piece repeats its headings.
 - Vector IDs hash the URL and chunk text, so an edit changes only the affected
-  chunks. IDs of removed text must be deleted from the index by the embedder
-  (stage 2, not implemented yet).
+  chunks. IDs of removed text deleted by the embedder.
 - Sections repeated word for word on 5 or more pages are kept once.
 
 ### 3. Embedding (`backend/ingestion/embedder.py`)
 
+- **Sync, not append:** adds chunks missing from the index and deletes those no
+  longer in the corpus. Refuses to delete more than a fifth without `--force`.
+- **Two indexes:** the app serves `halsaveda-index` (July corpus) until
+  `PINECONE_INDEX` says otherwise. The rebuilt corpus goes to `halsaveda-v2`,
+  and `eval/compare_indexes.py` compares the two.
 - **Model:** `text-embedding-3-large` (3072-dim) — upgraded from
   `text-embedding-3-small` after the smaller model's embedding space
   couldn't reliably separate closely-related medical concepts (measured:
