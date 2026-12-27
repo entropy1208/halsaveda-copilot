@@ -135,12 +135,13 @@ def test_same_sentence_about_different_things_is_kept():
     assert len(chunks) == 4 and not any(c.url_aliases for c in chunks)
 
 
-def test_boilerplate_is_kept_once():
-    pages = [make_page([Section(["Eget"], [f"unik {i}"]), Section(["Påverka"], ["samma"])],
-                       url=f"{URL}{i}/") for i in range(6)]
+def test_standard_sections_stay_on_every_page():
+    # Regression: "När får jag svar?" was removed from the HDL cholesterol page
+    # because other blood tests use the same words.
+    pages = [make_page([Section(["Om"], [f"unik {i}"]), Section(["När får jag svar?"], ["samma"])],
+                       title=f"Prov {i}", url=f"{URL}{i}/") for i in range(8)]
     texts = [c.text for c in chunk_pages(pages)]
-    assert sum("samma" in t for t in texts) == 1
-    assert sum("unik" in t for t in texts) == 6
+    assert all(f"Prov {i} > När får jag svar?\nsamma" in texts for i in range(8))
 
 
 def test_sentence_split_respects_abbreviations():

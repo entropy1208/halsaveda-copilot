@@ -44,20 +44,28 @@ class HealthQueryEngine:
         return response.data[0].embedding
     
     def search(self, query: str, top_k: int = 3) -> List[Dict]:
-        """Search for relevant chunks based on query"""
+        """
+        Best-matching chunks. When several differ only in their title line, only
+        the best is returned: 1177 repeats standard sections on many pages.
+        """
         # Generate query embedding
         query_embedding = self.generate_query_embedding(query)
         
         # Search Pinecone
         results = self.index.query(
             vector=query_embedding,
-            top_k=top_k,
+            top_k=min(top_k * 4, 100),
             include_metadata=True
         )
         
         # Format results
         chunks = []
+        seen = set()
         for match in results['matches']:
+            body = match['metadata']['text'].split('\n', 1)[-1]
+            if body in seen:
+                continue
+            seen.add(body)
             chunk = {
                 'text': match['metadata']['text'],
                 'title': match['metadata']['title'],
@@ -66,4 +74,4 @@ class HealthQueryEngine:
             }
             chunks.append(chunk)
         
-        return chunks
+        return chunks[:top_k]

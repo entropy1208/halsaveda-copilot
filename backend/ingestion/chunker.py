@@ -12,6 +12,7 @@ Section-aware chunker.
   5. Text published at several URLs is kept once. The other URLs are recorded in
      url_aliases, so citations and evals can accept any of them. Identical text
      under different titles is kept, because the title is what tells it apart.
+     Search collapses such repeats instead (vectordb/query.py).
 """
 
 import hashlib
@@ -23,7 +24,6 @@ from .scrapers.base_scraper import ScrapedPage
 from .scrapers.html_extract import Section
 
 MAX_CHARS = 1400            # body size, excluding the breadcrumb
-BOILERPLATE_MIN_PAGES = 5
 MIN_SHARED_CHUNKS = 3
 
 _ABBREV = r"(?<!\bt\.ex\.)(?<!\bbl\.a\.)(?<!\bm\.m\.)(?<!\bca\.)(?<!\bdvs\.)(?<!\bkl\.)"
@@ -96,9 +96,8 @@ def _pack(sections: list[Section]) -> list[tuple[list[str], str]]:
             for path, parts in packed]
 
 
-def chunk_page(page: ScrapedPage, skip: set[str] | None = None) -> list[Chunk]:
-    skip = skip or set()
-    packed = _pack([s for s in page.sections if section_key(s) not in skip])
+def chunk_page(page: ScrapedPage) -> list[Chunk]:
+    packed = _pack(page.sections)
     bodies = {" > ".join([page.title, *path]) + "\n" + body: path for path, body in packed}
 
     chunks = []
@@ -122,10 +121,6 @@ def chunk_page(page: ScrapedPage, skip: set[str] | None = None) -> list[Chunk]:
             url_aliases=list(page.url_aliases),
         ))
     return chunks
-
-
-def section_key(section: Section) -> str:
-    return " > ".join(section.heading_path) + "\n" + section.text
 
 
 def _untitled(chunk: Chunk) -> str:
@@ -160,11 +155,4 @@ def merge_copies(per_page: list[list[Chunk]]) -> list[Chunk]:
 
 
 def chunk_pages(pages: list[ScrapedPage]) -> list[Chunk]:
-    page_counts = Counter(k for p in pages for k in {section_key(s) for s in p.sections})
-    boilerplate = {k for k, n in page_counts.items() if n >= BOILERPLATE_MIN_PAGES}
-    emitted: set[str] = set()
-    per_page: list[list[Chunk]] = []
-    for page in pages:
-        per_page.append(chunk_page(page, skip=boilerplate & emitted))
-        emitted |= boilerplate & {section_key(s) for s in page.sections}
-    return merge_copies(per_page)
+    return merge_copies([chunk_page(page) for page in pages])

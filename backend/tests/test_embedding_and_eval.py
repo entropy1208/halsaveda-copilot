@@ -96,3 +96,14 @@ def test_mcnemar():
     assert mcnemar(0, 0) == 1.0
     assert mcnemar(0, 3) == 0.25
     assert mcnemar(1, 9) == pytest.approx(0.0215, abs=1e-3)
+
+
+def test_search_collapses_repeats_and_still_fills_top_k():
+    from vectordb.query import HealthQueryEngine
+    texts = [f"Prov {i} > Svar\nsamma text" for i in range(5)] + ["A\nett", "B\ntvå"]
+    matches = [{"score": 1 - i / 10, "metadata": {"text": t, "title": "", "url": ""}}
+               for i, t in enumerate(texts)]
+    engine = HealthQueryEngine.__new__(HealthQueryEngine)
+    engine.generate_query_embedding = lambda q: [0.0]
+    engine.index = NS(query=lambda top_k, **k: {"matches": matches[:top_k]})
+    assert [c["text"] for c in engine.search("q", top_k=3)] == [texts[0], "A\nett", "B\ntvå"]

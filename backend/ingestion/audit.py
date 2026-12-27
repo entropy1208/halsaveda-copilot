@@ -5,11 +5,13 @@ If data/baseline-v1/ exists, pages missing from the new corpus are matched by
 content, which separates articles that moved from articles that are gone.
 """
 
+import gzip
 import json
 import re
 from collections import Counter, defaultdict
 
 from .run_scraper import DATA
+from .scrapers.html_extract import clean_text, parse_html
 
 GOLDEN = DATA.parent / "eval" / "golden_set.jsonl"
 
@@ -28,6 +30,53 @@ def short(url: str) -> str:
     return url.replace("https://www.1177.se", "")
 
 
+def squash(text: str) -> str:
+    return "".join(re.findall(r"\w+", text.lower()))
+
+
+def check_chunks(pages: list[dict], chunks: list[dict]) -> None:
+    """Every sentence the parser found must be in some chunk of that page."""
+    text = defaultdict(str)
+    for c in chunks:
+        body = squash(c["text"])
+        for url in [c["url"], *c["url_aliases"]]:
+            text[url] += body
+    lost = [(p["url"], b) for p in pages for s in p["sections"] for b in s["blocks"]
+            if squash(b)[:200] not in text[p["url"]]]
+    print(f"text lost between parser and chunks: {len(lost)} blocks")
+    for url, block in lost[:5]:
+        print("  ", short(url), "|", block[:80])
+
+
+def check_parser(pages: list[dict]) -> None:
+    """Text inside <main> of the cached HTML that the parser did not keep."""
+    kept = {p["url"]: squash(p["title"] + p["content"]) for p in pages}
+    strings, examples, worst = Counter(), {}, []
+    for file in (DATA / "raw" / "1177").glob("*.html.gz"):
+        url, _, html = gzip.decompress(file.read_bytes()).partition(b"\n")
+        url = url.decode()
+        main = parse_html(html).find("main")
+        if url not in kept or not main:
+            continue
+        for tag in main.find_all(["nav", "script", "style", "svg"]):
+            tag.decompose()
+        lost = [t for t in map(clean_text, main.stripped_strings)
+                if len(t) > 3 and squash(t) not in kept[url]]
+        for t in set(lost):
+            strings[t] += 1
+            examples.setdefault(t, url)
+        worst.append((sum(map(len, lost)), url))
+    print("text the parser skipped, by number of pages:")
+    for t, n in strings.most_common(25):
+        print(f"  {n:>5}  {t[:80]!r}")
+    print("longest skipped texts:")
+    for t in sorted(strings, key=len, reverse=True)[:15]:
+        print(f"  {strings[t]:>5}  {t[:110]!r}\n         {short(examples[t])}")
+    print("pages with most skipped text:")
+    for n, url in sorted(worst, reverse=True)[:8]:
+        print(f"  {n:>6} chars  {short(url)}")
+
+
 def main() -> None:
     pages, chunks = load(DATA / "scraped_pages.jsonl"), load(DATA / "chunks.jsonl")
     reasons = {d["url"]: d["reason"] for d in load(DATA / "dropped_urls.jsonl")}
@@ -38,6 +87,9 @@ def main() -> None:
     print(f"dated {len(dates)}/{len(pages)}", f"oldest {dates[0]}, newest {dates[-1]}" if dates else "")
     for p in [p for p in pages if not p["last_updated"]][:5]:
         print("  no date:", short(p["url"]))
+
+    check_chunks(pages, chunks)
+    check_parser(pages)
 
     print("chunks with aliases:", sum(bool(c["url_aliases"]) for c in chunks))
     copies = defaultdict(list)

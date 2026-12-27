@@ -43,7 +43,7 @@ documented, held back from production — see "Agentic Extension" below.
 
 > The production index still holds the July 2026 corpus (1,126 pages, 7,561
 > chunks), built by the previous version of stages 1 and 2. It covers three of
-> the site's six sections. The new corpus (2026-12-27): 1,553 pages, 14,949 chunks.
+> the site's six sections. The new corpus (2026-12-27) has 1,553 pages.
 
 - **Source:** 1177.se, all six main sections. Discovery stops with an error if
   any section returns no URLs, because a renamed section otherwise shrinks the
@@ -65,8 +65,9 @@ documented, held back from production — see "Agentic Extension" below.
 - Hard limit of 1,400 characters plus the breadcrumb. Longer sections split on
   paragraphs, then sentences. No overlap: each piece repeats its headings.
 - Vector IDs hash the URL and chunk text, so an edit changes only the affected
-  chunks. IDs of removed text deleted by the embedder.
-- Sections repeated word for word on 5 or more pages are kept once.
+  chunks. IDs of removed text are deleted by the embedder.
+- An article published at several URLs is stored once, with the others in
+  `url_aliases`. Standard sections stay on every page; search collapses repeats.
 
 ### 3. Embedding (`backend/ingestion/embedder.py`)
 
