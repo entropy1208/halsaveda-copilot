@@ -17,7 +17,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 HEADINGS = {"h1": 1, "h2": 2, "h3": 3, "h4": 4, "h5": 5, "h6": 6}
 SKIP_TAGS = {
-    "nav", "footer", "aside", "script", "style", "noscript", "form",
+    "nav", "footer", "script", "style", "noscript", "form",
     "button", "svg", "dialog", "template", "iframe", "input", "select",
 }
 INLINE_TAGS = {
@@ -106,7 +106,9 @@ class _Walker:
                     if text:
                         self.skipped.append((f"<{name}>", text))
                 continue
-            if name == "br":
+            if name == "aside":
+                self._aside(child, prefix)
+            elif name == "br":
                 self._inline.append(" ")
             elif name in INLINE_TAGS:
                 self.walk_inline(child, prefix)
@@ -126,6 +128,24 @@ class _Walker:
                 self.walk(child, prefix)
                 self._flush(prefix)
 
+    def _aside(self, node: Tag, prefix: str) -> None:
+        """
+        Fact boxes hold real content: on 1177 one tells you how to stop a severe
+        bleeding. Their headings apply only inside the box, so the text after it
+        goes back to the heading it had before.
+        """
+        self._flush(prefix)
+        if self._skip_level is not None:
+            self.skipped.append((self._skip_reason, clean_text(node.get_text(" "))))
+            return
+        before = list(self._stack)
+        self.walk(node, prefix)
+        self._flush(prefix)
+        self._skip_level = None
+        if self._stack != before:
+            self._stack = before
+            self.sections.append(Section([t for _, t in before]))
+
     def walk_inline(self, node: Tag, prefix: str) -> None:
         # Some CMS markup nests block elements inside <a> or <span>.
         if node.find(list(HEADINGS) + ["p", "li", "div", "tr"]):
@@ -141,7 +161,15 @@ def extract_sections(container: Tag) -> tuple[str, list[Section]]:
     walker = _Walker()
     walker.walk(container)
     walker._flush()
-    return walker.title, [s for s in walker.sections if s.blocks]
+    sections = []
+    for section, following in zip(walker.sections, [*walker.sections[1:], Section([])]):
+        path = section.heading_path
+        if section.blocks:
+            sections.append(section)
+        elif path and following.heading_path[:len(path)] != path:
+            # A heading with nothing below it, such as the caption of a picture step.
+            sections.append(Section(path[:-1], [path[-1]]))
+    return walker.title, sections
 
 
 def skipped_text(container: Tag) -> list[tuple[str, str]]:

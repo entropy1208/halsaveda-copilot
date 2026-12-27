@@ -78,9 +78,13 @@ def check_parser(pages: list[dict]) -> None:
     for rule in sorted(by_rule, key=lambda r: -len(pages_hit[r])):
         texts = by_rule[rule]
         print(f"  {rule!r}: {len(pages_hit[rule])} pages, {len(texts)} different texts")
+        if rule.startswith("<") and rule != "<footer>":
+            for t, n in texts.most_common(40):      # tags are where real content can hide
+                print(f"      {n:>5}  {t[:90]!r}  {short(examples[t]).split('/')[-2]}")
+            continue
         for t, n in texts.most_common(4):
             print(f"      {n:>5}  {t[:90]!r}")
-        for t in sorted(texts, key=len, reverse=True)[:4]:
+        for t in sorted(texts, key=len, reverse=True)[:2]:
             print(f"      longest  {len(t)} chars {t[:110]!r}\n               {short(examples[t])}")
 
 

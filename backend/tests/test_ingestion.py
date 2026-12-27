@@ -65,10 +65,27 @@ def test_links_to_support_organisations_are_kept():
     assert "Föreningen ger stöd." in page.content
 
 
+def test_fact_boxes_are_kept_and_do_not_capture_the_text_after_them():
+    # Regression: the box on stopping a severe bleeding was dropped.
+    page = extract(article("<h2>Blödning</h2><p>Före.</p>"
+                           "<aside><h2>Stor blödning</h2><p>Ring 112.</p></aside><p>Efter.</p>"))
+    got = [(s.heading_path, s.blocks) for s in page.sections if s.heading_path]
+    assert got == [(["Blödning"], ["Före."]), (["Stor blödning"], ["Ring 112."]),
+                   (["Blödning"], ["Efter."])]
+
+
+def test_headings_without_text_are_kept():
+    page = extract(article("<h2>Kamma</h2><h3>Steg ett</h3><p>Börja.</p><h3>Steg två</h3>"
+                           "<h2>Sen</h2><p>Klart.</p>"))
+    got = [(s.heading_path, s.blocks) for s in page.sections if s.heading_path]
+    assert got == [(["Kamma", "Steg ett"], ["Börja."]), (["Kamma"], ["Steg två"]),
+                   (["Sen"], ["Klart."])]
+
+
 def test_everything_left_out_is_reported_with_its_rule():
-    html = article("<h2>A</h2><p>x</p><aside><p>Faktaruta</p></aside>")
+    html = article("<h2>A</h2><p>x</p><button>Visa mer</button>")
     skipped = skipped_text(parse_html(html).find("main"))
-    assert ("<aside>", "Faktaruta") in skipped
+    assert ("<button>", "Visa mer") in skipped
     assert ("Mer på 1177.se", "Reklamtext.") in skipped
 
 
