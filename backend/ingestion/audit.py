@@ -65,7 +65,7 @@ def check_parser(pages: list[dict]) -> None:
             pages_hit[rule].add(url)
             examples.setdefault(text, url)
         known = kept[url] + squash("".join(t for _, t in skipped_text(main)))
-        for tag in main.find_all(["script", "style", "noscript", "template", "svg"]):
+        for tag in main.find_all(["script", "style", "svg"]):
             tag.decompose()
         for text in {clean_text(t) for t in main.stripped_strings}:
             if squash(text) not in known:

@@ -17,7 +17,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 HEADINGS = {"h1": 1, "h2": 2, "h3": 3, "h4": 4, "h5": 5, "h6": 6}
 SKIP_TAGS = {
-    "nav", "footer", "script", "style", "noscript", "form",
+    "nav", "footer", "script", "style", "noscript",
     "button", "svg", "dialog", "template", "iframe", "input", "select",
 }
 INLINE_TAGS = {
@@ -101,7 +101,7 @@ class _Walker:
                 continue
             name = child.name
             if name in SKIP_TAGS:
-                if name not in {"script", "style", "noscript", "template", "svg"}:
+                if name not in {"script", "style", "svg"}:
                     text = clean_text(child.get_text(" "))
                     if text:
                         self.skipped.append((f"<{name}>", text))

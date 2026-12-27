@@ -74,6 +74,14 @@ def test_fact_boxes_are_kept_and_do_not_capture_the_text_after_them():
                    (["Blödning"], ["Efter."])]
 
 
+def test_text_inside_a_form_is_kept_but_its_controls_are_not():
+    # Regression: 1177 wraps a jellyfish warning ("Sök vård genast") in a <form>.
+    page = extract(article("<h2>A</h2><form><p>Sök vård genast.</p><button>Skicka</button>"
+                           "<select><option>Skåne</option></select></form>"))
+    assert "Sök vård genast." in page.content
+    assert "Skicka" not in page.content and "Skåne" not in page.content
+
+
 def test_headings_without_text_are_kept():
     page = extract(article("<h2>Kamma</h2><h3>Steg ett</h3><p>Börja.</p><h3>Steg två</h3>"
                            "<h2>Sen</h2><p>Klart.</p>"))
