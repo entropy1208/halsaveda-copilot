@@ -9,7 +9,7 @@ from datetime import datetime
 
 # Add parent directory to path
 sys.path.append(str(Path(__file__).parent.parent))
-from api.chatbot import HalsaVedaChatbot
+from api.chatbot import CHAT_MODEL, HalsaVedaChatbot
 
 # Initialize FastAPI
 app = FastAPI(
@@ -222,7 +222,7 @@ async def get_stats():
             },
             "models": {
                 "embedding": "text-embedding-3-large",
-                "llm": "gpt-4o-mini"
+                "llm": CHAT_MODEL
             },
             "usage": {
                 "total_queries": query_stats.get('total_queries', 0),

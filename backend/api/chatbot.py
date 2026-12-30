@@ -12,6 +12,19 @@ from vectordb.query import HealthQueryEngine
 
 load_dotenv()
 
+# Set CHAT_MODEL to try another model.
+CHAT_MODEL = os.getenv("CHAT_MODEL", "gpt-4o-mini")
+
+
+def model_options(model: str) -> Dict:
+    """Newer OpenAI models reason before answering and take other parameters."""
+    if model.startswith("gpt-4"):
+        return {"temperature": 0.2, "max_tokens": 900}
+    # The limit includes hidden reasoning, so it must be well above the answer.
+    # extra_body, because the pinned client predates reasoning_effort.
+    return {"extra_body": {"reasoning_effort": "low", "max_completion_tokens": 4000}}
+
+
 class HalsaVedaChatbot:
     def __init__(self):
         # Initialize OpenAI
@@ -34,13 +47,15 @@ class HalsaVedaChatbot:
         One source per article, holding the text of all its retrieved chunks.
 
         The user sees each article once, and [Source N] matches that list, but
-        no retrieved text is thrown away. Articles are ordered by best chunk.
+        no retrieved text is thrown away. Articles are ordered by best chunk,
+        and the text inside each follows the page.
         """
-        articles: Dict[str, Dict] = {}
+        articles: Dict[str, List[Dict]] = {}
         for chunk in chunks:
-            article = articles.setdefault(chunk['url'], {**chunk, 'text': ''})
-            article['text'] = f"{article['text']}\n\n{chunk['text']}".strip()
-        return list(articles.values())
+            articles.setdefault(chunk['url'], []).append(chunk)
+        return [{**parts[0],
+                 'text': '\n\n'.join(p['text'] for p in sorted(parts, key=lambda c: c['position']))}
+                for parts in articles.values()]
 
     def generate_answer(self, user_question: str, context_chunks: List[Dict]) -> str:
         """
@@ -93,6 +108,9 @@ SWEDISH TERMS THAT ARE EASILY CONFUSED:
 - p-piller = combined pills (estrogen + progestin)
 - mellanpiller = progestin-only pills. They are NOT combined pills.
 - minipiller = progestin-only pills with a lower dose and stricter timing
+Each of the three has its own time limit for a missed pill. Copy each limit from
+the sentence about that pill, and never write that the rules are the same. If the
+context gives no instruction for one of them, say so for that one.
 
 An incomplete but accurate answer is always better than a complete but
 ungrounded one. This applies even when it means giving a shorter or less
@@ -128,13 +146,12 @@ Answer:"""
         # this fix). Low temperature favors high-probability, context-grounded
         # tokens over inventive filler.
         response = self.openai_client.chat.completions.create(
-            model="gpt-4o-mini",
+            model=CHAT_MODEL,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
             ],
-            temperature=0.2,
-            max_tokens=900
+            **model_options(CHAT_MODEL)
         )
         
         return response.choices[0].message.content
@@ -154,7 +171,7 @@ Answer:"""
         print(f"\n🔍 Searching for: {user_question}")
         
         # 1. Retrieve relevant chunks
-        chunks = self.query_engine.search(user_question, top_k=top_k, care_articles=3)
+        chunks = self.query_engine.search_with_context(user_question, top_k=top_k)
 
         # Before anything else uses the list, so citation numbers match it.
         chunks = self._group_by_article(chunks)
@@ -181,7 +198,7 @@ Answer:"""
                 for chunk in chunks
             ],
             'metadata': {
-                'model': 'gpt-4o-mini',
+                'model': CHAT_MODEL,
                 'num_sources': len(chunks)
             }
         }
