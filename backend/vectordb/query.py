@@ -9,7 +9,7 @@ import httpx
 load_dotenv()
 
 # The index the app serves from. Set PINECONE_INDEX to switch.
-DEFAULT_INDEX = os.getenv('PINECONE_INDEX', 'halsaveda-index')
+DEFAULT_INDEX = os.getenv('PINECONE_INDEX', 'halsaveda-v2')
 
 # One standard section can repeat on 80 pages, so look well past top_k.
 SEARCH_DEPTH = 100

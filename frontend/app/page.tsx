@@ -249,6 +249,13 @@ export default function Home() {
   );
 }
 
+// Answers use **bold** and "- " lists. Lists read fine as text; bold does not.
+function withBold(text: string) {
+  return text
+    .split(/\*\*(.+?)\*\*/g)
+    .map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+}
+
 function MessageBubble({ message }: { message: Message }) {
   const isUser = message.role === 'user';
 
@@ -262,7 +269,7 @@ function MessageBubble({ message }: { message: Message }) {
               : 'bg-white border border-[#1D4E4A]/10 text-[#1A2B28]'
           }`}
         >
-          <div className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</div>
+          <div className="text-sm leading-relaxed whitespace-pre-wrap">{withBold(message.content)}</div>
         </div>
 
         <div className={`text-[11px] text-[#5C6F6C]/70 mt-1.5 px-1 ${isUser ? 'text-right' : ''}`}>

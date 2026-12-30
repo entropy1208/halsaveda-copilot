@@ -1,6 +1,6 @@
 # HälsaVeda Copilot
 
-> Retrieval-augmented healthcare assistant over 1,126 articles from Sweden's national health portal (1177.se), with a custom evaluation harness, a function-calling retrieval agent, and a QLoRA adapter trained against a measured grounding defect.
+> Retrieval-augmented healthcare assistant over 1,553 articles from Sweden's national health portal (1177.se), with a custom evaluation harness, a function-calling retrieval agent, and a QLoRA adapter trained against a measured grounding defect.
 
 [![Live Demo](https://img.shields.io/badge/demo-live-success)](https://halsaveda.app)
 [![Backend](https://img.shields.io/badge/backend-railway-blueviolet)](https://api.halsaveda.app)
@@ -15,13 +15,13 @@
 
 ```mermaid
 flowchart LR
-  A[1177.se] -->|BeautifulSoup scraper<br/>dedupe: URL + content hash| B[Sentence-boundary chunker<br/>7,561 chunks]
+  A[1177.se] -->|BeautifulSoup scraper<br/>dedupe: URL + content hash| B[Structure-aware chunker<br/>about 15,700 chunks]
   B -->|text-embedding-3-large<br/>3072-dim| C[(Pinecone<br/>serverless)]
   U[User] --> F[Next.js / Vercel]
   F --> API[FastAPI / Railway]
   API -->|query embedding| C
-  C -->|top_k=3| API
-  API -->|grounded prompt| G[GPT-4o-mini]
+  C -->|10 chunks + care advice| API
+  API -->|grounded prompt| G[gpt-6-luna]
   G -->|answer + citations| F
 
   subgraph Off-path
@@ -61,9 +61,9 @@ Detail in [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## Corpus coverage
 
-1,126 articles from three of 1177.se's six main sections (`liv--halsa`, `barn--gravid`, `sjukdomar--besvar`): infections and common illnesses; pregnancy and children's health; mental health; chronic conditions; reproductive health and travel vaccination. Not covered yet: how the care system works, examinations and treatments, accidents and injuries. The scraper now includes them; the index has not been rebuilt.
+1,553 articles from all six main sections of 1177.se: diseases, examinations and treatments, children and pregnancy, everyday health, accidents and injuries, and how the care system works. Region-specific pages and other languages are not included.
 
-Known limitation: at `top_k=3`, some correct, specific answers exist in the corpus but fall below the cutoff (e.g. rubella isolation duration). The system defers rather than fabricates in these cases.
+Answers to questions where a mistake could hurt someone are tested with `python -m eval.safety_check`.
 
 ---
 
@@ -73,7 +73,7 @@ Known limitation: at `top_k=3`, some correct, specific answers exist in the corp
 |---|---|
 | Backend | Python 3.11, FastAPI, Railway |
 | Retrieval | Pinecone serverless, `text-embedding-3-large` |
-| LLM | OpenAI GPT-4o-mini |
+| LLM | OpenAI `gpt-6-luna` |
 | Fine-tuning | QLoRA via Unsloth, Llama 3.1 8B Instruct, PEFT/PyTorch |
 | Frontend | Next.js, TypeScript, Tailwind, Vercel |
 | Ingestion | BeautifulSoup4, custom multi-source scraper framework |

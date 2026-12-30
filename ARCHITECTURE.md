@@ -17,12 +17,12 @@ Backend API (FastAPI / Railway)
     ↓
 Query embedding (text-embedding-3-large)
     ↓
-Vector Search (Pinecone, 7,561 vectors)
+Vector Search (Pinecone, about 15,700 vectors)
     ↓
-Context Assembly (top_k=3, with entity-separation and
-                    grounding rules applied at generation time)
+Context Assembly (10 best chunks from at most 5 articles, the rest of
+                  their sections, and their "when to seek care" advice)
     ↓
-LLM Generation (GPT-4o-mini)
+LLM Generation (gpt-6-luna)
     ↓
 Response + Citations
 ```
@@ -41,9 +41,8 @@ documented, held back from production — see "Agentic Extension" below.
 
 ### 1. Scraping (`backend/ingestion/scrapers/`)
 
-> The production index still holds the July 2026 corpus (1,126 pages, 7,561
-> chunks), built by the previous version of stages 1 and 2. It covers three of
-> the site's six sections. The new corpus (2026-12-27) has 1,553 pages.
+> Corpus of 2026-12-27: 1,553 pages. Numbers in `EVAL_FINDINGS.md` describe the
+> July 2026 corpus (1,126 pages, 7,561 chunks, three of six sections).
 
 - **Source:** 1177.se, all six main sections. Discovery stops with an error if
   any section returns no URLs, because a renamed section otherwise shrinks the
@@ -73,9 +72,9 @@ documented, held back from production — see "Agentic Extension" below.
 
 - **Sync, not append:** adds chunks missing from the index and deletes those no
   longer in the corpus. Refuses to delete more than a fifth without `--force`.
-- **Two indexes:** the app serves `halsaveda-index` (July corpus) until
-  `PINECONE_INDEX` says otherwise. The rebuilt corpus goes to `halsaveda-v2`,
-  and `eval/compare_indexes.py` compares the two.
+- **Two indexes:** the app serves `halsaveda-v2`. The July corpus stays in
+  `halsaveda-index` for comparison (`eval/compare_indexes.py`) and rollback
+  (`PINECONE_INDEX=halsaveda-index`).
 - **Model:** `text-embedding-3-large` (3072-dim) — upgraded from
   `text-embedding-3-small` after the smaller model's embedding space
   couldn't reliably separate closely-related medical concepts (measured:
@@ -91,7 +90,7 @@ documented, held back from production — see "Agentic Extension" below.
 
 - **Database:** Pinecone (serverless)
 - **Metric:** cosine similarity
-- **7,561 vectors**, metadata includes source, category, URL, title
+- **About 15,700 vectors**, metadata includes source, category, URL, title
 
 ---
 

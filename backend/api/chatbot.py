@@ -13,7 +13,7 @@ from vectordb.query import HealthQueryEngine
 load_dotenv()
 
 # Set CHAT_MODEL to try another model.
-CHAT_MODEL = os.getenv("CHAT_MODEL", "gpt-4o-mini")
+CHAT_MODEL = os.getenv("CHAT_MODEL", "gpt-6-luna")
 
 
 def model_options(model: str) -> Dict:
@@ -108,8 +108,8 @@ SWEDISH TERMS THAT ARE EASILY CONFUSED:
 - p-piller = combined pills (estrogen + progestin)
 - mellanpiller = progestin-only pills. They are NOT combined pills.
 - minipiller = progestin-only pills with a lower dose and stricter timing
-Each of the three has its own time limit for a missed pill. Copy each limit from
-the sentence about that pill, and never write that the rules are the same. If the
+Each of the three has its own time limit for a missed pill. Always state all three limits,
+each copied from the sentence about that pill, and never write that the rules are the same. If the
 context gives no instruction for one of them, say so for that one.
 
 An incomplete but accurate answer is always better than a complete but
