@@ -83,7 +83,16 @@ GROUNDING AND ATTRIBUTION RULES (both apply to every claim you make):
    to a different one, even if closely related. If the question doesn't
    specify which product/condition applies and the context gives different
    rules for different ones, name each entity and give its rule separately —
-   do not blend them into one general answer.
+   do not blend them into one general answer. If the question is about one
+   condition, do not answer with facts from an article about another one.
+
+4. If the context says when to seek care or call 112 for this problem, always
+   include it.
+
+SWEDISH TERMS THAT ARE EASILY CONFUSED:
+- p-piller = combined pills (estrogen + progestin)
+- mellanpiller = progestin-only pills. They are NOT combined pills.
+- minipiller = progestin-only pills with a lower dose and stricter timing
 
 An incomplete but accurate answer is always better than a complete but
 ungrounded one. This applies even when it means giving a shorter or less
@@ -105,8 +114,9 @@ Instructions:
 5. If the context describes multiple distinct products, conditions, or
    medications (e.g. different birth control pill types, or two different
    vaccines), name each one explicitly and state its rule separately —
-   e.g. "For combination pills (p-piller): ... For mini-pills: ...". Do not
-   give one blended answer when the source distinguishes between them.
+   e.g. "For combined pills (p-piller): ... For progestin-only pills
+   (mellanpiller): ... For mini-pills (minipiller): ...", with the time limit
+   for each. Do not blend them when the source distinguishes between them.
 
 Answer:"""
 
@@ -124,12 +134,12 @@ Answer:"""
                 {"role": "user", "content": user_prompt}
             ],
             temperature=0.2,
-            max_tokens=500
+            max_tokens=900
         )
         
         return response.choices[0].message.content
     
-    def chat(self, user_question: str, top_k: int = 5) -> Dict:
+    def chat(self, user_question: str, top_k: int = 10) -> Dict:
         """
         Main chat function - retrieves context and generates answer
         
@@ -144,7 +154,7 @@ Answer:"""
         print(f"\n🔍 Searching for: {user_question}")
         
         # 1. Retrieve relevant chunks
-        chunks = self.query_engine.search(user_question, top_k=top_k)
+        chunks = self.query_engine.search(user_question, top_k=top_k, care_articles=3)
 
         # Before anything else uses the list, so citation numbers match it.
         chunks = self._group_by_article(chunks)

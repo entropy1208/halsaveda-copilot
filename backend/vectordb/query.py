@@ -1,4 +1,5 @@
 import os
+import re
 from typing import List, Dict
 from openai import OpenAI
 from pinecone import Pinecone
@@ -12,6 +13,14 @@ DEFAULT_INDEX = os.getenv('PINECONE_INDEX', 'halsaveda-index')
 
 # One standard section can repeat on 80 pages, so look well past top_k.
 SEARCH_DEPTH = 100
+
+CARE_HEADING = re.compile(r"\bsöka? (\w+ )?vård|bråttom", re.IGNORECASE)
+
+
+def is_care_advice(chunk: Dict) -> bool:
+    """True if a heading in the chunk is about seeking care or an emergency."""
+    labels = [line for line in chunk['text'].split('\n')[1:] if line.endswith(':') and len(line) < 100]
+    return any(CARE_HEADING.search(h) for h in [chunk['section'], *labels])
 
 
 class HealthQueryEngine:
@@ -46,35 +55,32 @@ class HealthQueryEngine:
         )
         return response.data[0].embedding
     
-    def search(self, query: str, top_k: int = 3) -> List[Dict]:
-        """
-        Best-matching chunks. When several differ only in their title line, only
-        the best is returned: 1177 repeats standard sections on many pages.
-        """
-        # Generate query embedding
-        query_embedding = self.generate_query_embedding(query)
-        
-        # Search Pinecone
-        results = self.index.query(
-            vector=query_embedding,
-            top_k=max(top_k, SEARCH_DEPTH),
-            include_metadata=True
-        )
-        
-        # Format results
-        chunks = []
-        seen = set()
+    def _query(self, vector: List[float], where: Dict = None) -> List[Dict]:
+        """Matches in score order, without repeats that differ only in title."""
+        results = self.index.query(vector=vector, top_k=SEARCH_DEPTH,
+                                   include_metadata=True, filter=where)
+        chunks, seen = [], set()
         for match in results['matches']:
-            body = match['metadata']['text'].split('\n', 1)[-1]
+            meta = match['metadata']
+            body = meta['text'].split('\n', 1)[-1]
             if body in seen:
                 continue
             seen.add(body)
-            chunk = {
-                'text': match['metadata']['text'],
-                'title': match['metadata']['title'],
-                'url': match['metadata']['url'],
-                'score': match['score']
-            }
-            chunks.append(chunk)
-        
-        return chunks[:top_k]
+            chunks.append({'text': meta['text'], 'title': meta['title'], 'url': meta['url'],
+                           'section': meta.get('section', ''), 'score': match['score']})
+        return chunks
+
+    def search(self, query: str, top_k: int = 3, care_articles: int = 0) -> List[Dict]:
+        """
+        Best-matching chunks. With care_articles=N, also adds the "when to seek
+        care" sections of the N best articles: they rarely match the question's
+        wording, and leaving them out can be dangerous.
+        """
+        vector = self.generate_query_embedding(query)
+        chunks = self._query(vector)[:top_k]
+        urls = list(dict.fromkeys(c['url'] for c in chunks))[:care_articles]
+        if urls:
+            have = {c['text'] for c in chunks}
+            chunks += [c for c in self._query(vector, {'url': {'$in': urls}})
+                       if is_care_advice(c) and c['text'] not in have]
+        return chunks

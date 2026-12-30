@@ -97,7 +97,7 @@ async def startup_event():
 # Request/Response models
 class ChatRequest(BaseModel):
     question: str
-    top_k: int = Field(default=5, ge=1, le=10)
+    top_k: int = Field(default=10, ge=1, le=20)
 
 
 class Source(BaseModel):
@@ -155,7 +155,7 @@ def chat(request: ChatRequest):      # not async: it blocks, so FastAPI runs it 
     POST /api/chat
     {
         "question": "What should I do for a cold?",
-        "top_k": 5
+        "top_k": 10
     }
     """
     if not chatbot:
