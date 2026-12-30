@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import List, Dict, Optional
 import sys
 import json
@@ -23,7 +23,6 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:3000",
-        "https://*.vercel.app",
         "https://halsaveda.app",
         "https://www.halsaveda.app",
     ],
@@ -98,7 +97,7 @@ async def startup_event():
 # Request/Response models
 class ChatRequest(BaseModel):
     question: str
-    top_k: Optional[int] = 3
+    top_k: int = Field(default=5, ge=1, le=10)
 
 
 class Source(BaseModel):
@@ -148,7 +147,7 @@ async def health_check():
 
 
 @app.post("/api/chat", response_model=ChatResponse)
-async def chat(request: ChatRequest):
+def chat(request: ChatRequest):      # not async: it blocks, so FastAPI runs it in a thread
     """
     Main chat endpoint
     
@@ -156,7 +155,7 @@ async def chat(request: ChatRequest):
     POST /api/chat
     {
         "question": "What should I do for a cold?",
-        "top_k": 3
+        "top_k": 5
     }
     """
     if not chatbot:

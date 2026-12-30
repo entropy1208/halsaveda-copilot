@@ -101,6 +101,8 @@ def summarise(rows: list[dict], old: str, new: str) -> list[dict]:
             old: sum(full(r, old) for r in subset), new: sum(full(r, new) for r in subset),
             "only_old": only_old, "only_new": only_new,
             "p": round(mcnemar(only_old, only_new), 3),
+            "chars_old": round(sum(len(c["text"]) for r in subset for c in r[old]["chunks"]) / len(subset)),
+            "chars_new": round(sum(len(c["text"]) for r in subset for c in r[new]["chunks"]) / len(subset)),
             "chunks_old": round(sum(len(r[old]["chunks"]) for r in subset) / len(subset), 1),
             "chunks_new": round(sum(len(r[new]["chunks"]) for r in subset) / len(subset), 1)})
     return out

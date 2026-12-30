@@ -77,7 +77,7 @@ export default function Home() {
       const response = await fetch(`${apiUrl}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: userMessage, top_k: 3 }),
+        body: JSON.stringify({ question: userMessage }),
         signal: controller.signal,
       });
 
