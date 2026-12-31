@@ -23,13 +23,15 @@ flowchart LR
 
 This is retrieval-augmented generation (RAG): the model answers from retrieved text instead of from memory.
 
-## What I learned
+## What it does
 
-- **A perfect score hid a big gap.** Retrieval scored 100%, but a third of the site was missing. The test questions came from the same incomplete data.
-- **The parser was dropping first-aid instructions.** An audit of every skipped text found them.
-- **An LLM judge approved the measles rule for a rubella question.** Reading the evidence caught it. The score did not.
+- Answers health questions in English from Swedish pages
+- Shows the source pages for every answer
+- Includes advice on when to seek care
+- Says when it can't find the answer, instead of guessing
+- Covers illnesses, treatments, children and pregnancy, first aid, and how Swedish healthcare works
 
-The full story, including what didn't work, is in [EVAL_FINDINGS.md](EVAL_FINDINGS.md). The design is in [ARCHITECTURE.md](ARCHITECTURE.md).
+More: [how it is built](ARCHITECTURE.md) · [how it is tested](EVAL_FINDINGS.md)
 
 ## Tech
 
