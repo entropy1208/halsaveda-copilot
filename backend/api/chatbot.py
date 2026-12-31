@@ -59,7 +59,7 @@ class HalsaVedaChatbot:
 
     def generate_answer(self, user_question: str, context_chunks: List[Dict]) -> str:
         """
-        Generate answer using GPT-4o-mini with retrieved context
+        Generate an answer from the retrieved context
         """
         # Format context from chunks
         context = ""
@@ -138,13 +138,6 @@ Instructions:
 
 Answer:"""
 
-        # Call GPT-4o-mini
-        # temperature lowered 0.7 -> 0.2: this system states medical facts,
-        # not creative content. Higher temperature was measurably contributing
-        # to ungrounded elaboration (see eval/results/faithfulness_v2_*.json —
-        # birth-control question scored 0.0/1.0 with 8 fabricated claims before
-        # this fix). Low temperature favors high-probability, context-grounded
-        # tokens over inventive filler.
         response = self.openai_client.chat.completions.create(
             model=CHAT_MODEL,
             messages=[

@@ -30,6 +30,8 @@ No doctor has reviewed it. More in [EVAL_FINDINGS.md](EVAL_FINDINGS.md).
 
 Python, FastAPI, Pinecone, OpenAI and Next.js. It runs on Railway and Vercel. The design and setup steps are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
+I also tried a search agent and a fine-tuned Llama 3.1 8B. They aren't in the live app, but the code is under the [`experiments`](https://github.com/entropy1208/halsaveda-copilot/tree/experiments/backend) tag.
+
 ## Please note
 
 This is a personal project. It isn't connected to 1177 and it doesn't replace medical advice. In Sweden, call 1177 for health advice and 112 in an emergency.

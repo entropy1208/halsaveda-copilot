@@ -107,21 +107,3 @@ def test_search_collapses_repeats_and_still_fills_top_k():
     engine.generate_query_embedding = lambda q: [0.0]
     engine.index = NS(query=lambda top_k, **k: {"matches": matches[:top_k]})
     assert [c["text"] for c in engine.search("q", top_k=3)] == [texts[0], "A\nett", "B\ntvå"]
-
-
-def test_local_comparison_hides_the_order_and_keeps_a_key():
-    np = pytest.importorskip("numpy")
-    from eval.compare_local import search, sheet
-
-    chunks = [{"title": "T", "text": t} for t in ("A > Svar\nsamma", "B > Svar\nsamma", "C\nannat")]
-    vectors = np.array([[1, 0], [0.9, 0.1], [0, 1]], dtype=np.float32)
-    assert [c["text"] for c in search(np.array([1, 0]), vectors, chunks)] == [
-        "A > Svar\nsamma", "C\nannat"]
-
-    found = {"old": [[{"title": "T", "text": "gammal"}]] * 20,
-             "new": [[{"title": "T", "text": "ny"}]] * 20}
-    text, key = sheet([f"Q{i}" for i in range(20)], found, 100, seed=7)
-    assert {k["A"] for k in key} == {"old", "new"}
-    for i, k in enumerate(key, 1):
-        side_a = text.split(f"## {i}A\n")[1].split("## ")[0]
-        assert ("gammal" in side_a) == (k["A"] == "old")

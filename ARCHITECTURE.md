@@ -23,9 +23,9 @@ backend/vectordb/      search
 backend/ingestion/     scraping, splitting, embedding
 backend/eval/          quality and safety checks
 backend/tests/         tests
-backend/agentic/       experiment: a search agent, not live
-backend/lora/          experiment: a fine-tuned Llama 3.1 8B, not live
 ```
+
+Two earlier experiments, a search agent and a fine-tuned Llama 3.1 8B, are kept under the [`experiments`](https://github.com/entropy1208/halsaveda-copilot/tree/experiments/backend) tag. Neither is part of the live app.
 
 ## Running it locally
 
