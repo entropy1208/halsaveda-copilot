@@ -1,49 +1,56 @@
 # Architecture
 
-HälsaVeda has two parts: one prepares the data, the other answers questions.
+HälsaVeda consists of an offline pipeline that prepares the data and an online service that answers questions.
 
-## Preparing the data (`backend/ingestion/`)
+## Data pipeline
 
-1. **Scrape** the articles on 1177.se.
-2. **Split** each article by its headings into chunks. Every chunk keeps its page title and headings.
-3. **Embed** each chunk as a vector and store it in Pinecone.
-
-## Answering a question (`backend/api/`, `backend/vectordb/`)
-
-1. **Search** for the chunks that best match the question.
-2. **Add** the rest of those sections and any advice on when to seek care.
-3. **Write** an answer with an LLM, using only that text.
-4. **Return** the answer with links to its sources.
-
-## Folders
-
-| Folder | Contents |
+| Stage | Description |
 |---|---|
-| `frontend/` | Website (Next.js, on Vercel) |
-| `backend/api/` | API and answer writing (FastAPI, on Railway) |
-| `backend/vectordb/` | Search |
-| `backend/ingestion/` | Scraper, chunker and embedder |
-| `backend/eval/` | Quality and safety checks |
-| `backend/tests/` | Automated tests |
-| `backend/agentic/` | Experiment: an agent that can search again |
-| `backend/lora/` | Experiment: a fine-tuned Llama 3.1 8B |
+| **1. Scrape** | Collects articles from the six main sections of 1177.se |
+| **2. Chunk** | Splits each article by its headings. Every chunk keeps its article title and headings, so it can be understood on its own |
+| **3. Embed** | Converts each chunk into a vector and synchronises it with Pinecone |
 
-The two experiments are not used by the live app.
+## Answering a question
 
-## Rebuild the data
+| Stage | Description |
+|---|---|
+| **1. Retrieve** | Finds the chunks that best match the question |
+| **2. Expand** | Adds the rest of the matching sections and any advice on when to seek care |
+| **3. Generate** | Writes an answer in English, instructed to use only the retrieved text |
+| **4. Cite** | Returns the answer with links to its source articles |
 
-From `backend/`, with the API keys in `backend/.env`:
+## Project structure
 
-```bash
-python -m ingestion.run_scraper    # download and split (over an hour)
-python -m ingestion.audit          # check that nothing is missing
-python -m ingestion.embedder       # upload to Pinecone
+```
+halsaveda-copilot/
+├── frontend/          Web application
+└── backend/
+    ├── api/           API and answer generation
+    ├── vectordb/      Retrieval
+    ├── ingestion/     Scraping, chunking and embedding
+    ├── eval/          Quality and safety evaluation
+    ├── tests/         Automated tests
+    ├── agentic/       Experiment: multi-step retrieval agent
+    └── lora/          Experiment: fine-tuned Llama 3.1 8B
 ```
 
-## Settings
+The two experiments are not part of the live application.
 
-| Variable | Default |
-|---|---|
-| `OPENAI_API_KEY`, `PINECONE_API_KEY` | required |
-| `PINECONE_INDEX` | `halsaveda-v2` |
-| `CHAT_MODEL` | `gpt-6-luna` |
+## Building the index
+
+Run from `backend/`, with dependencies installed and API keys configured:
+
+```bash
+python -m ingestion.run_scraper    # Scrape and chunk (takes over an hour)
+python -m ingestion.audit          # Check completeness
+python -m ingestion.embedder       # Upload to Pinecone
+```
+
+## Configuration
+
+| Variable | Description | Default |
+|---|---|---|
+| `OPENAI_API_KEY` | OpenAI API key | Required |
+| `PINECONE_API_KEY` | Pinecone API key | Required |
+| `PINECONE_INDEX` | Search index to use | `halsaveda-v2` |
+| `CHAT_MODEL` | Model that writes the answers | `gpt-6-luna` |

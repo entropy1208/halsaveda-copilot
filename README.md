@@ -1,64 +1,90 @@
 # HälsaVeda Copilot
 
-Ask a health question in English and get an answer based on [1177.se](https://www.1177.se), Sweden's national health portal, with links to the pages it came from.
+**An AI assistant that makes Swedish healthcare information accessible in English.**
 
-**[Try it →](https://halsaveda.app)**
+[![Live demo](https://img.shields.io/badge/demo-halsaveda.app-1D4E4A)](https://halsaveda.app)
+![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB)
+![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
+![Next.js](https://img.shields.io/badge/frontend-Next.js-black)
 
-1177.se is written mostly in Swedish. HälsaVeda finds the relevant pages, answers in English, and says so when the pages don't contain the answer.
+HälsaVeda answers health questions in English using content from [1177.se](https://www.1177.se), Sweden's national health portal. Every answer is generated from retrieved 1177 articles and links back to them.
 
-> A portfolio project, not medical advice, and not affiliated with 1177. In an emergency in Sweden, call 112. For health advice, call 1177.
+> [!IMPORTANT]
+> HälsaVeda is an independent portfolio project. It is not affiliated with 1177 and does not replace medical advice. In an emergency in Sweden, call **112**. For health advice, call **1177**.
+
+## Features
+
+- **Cross-language search:** English questions, answered from Swedish sources
+- **Source links:** every answer lists the articles it is based on
+- **Care guidance:** answers draw on 1177's advice about when to seek care
+- **Grounded answers:** designed to say when the sources do not contain an answer
+- **Broad coverage:** 1,553 articles on conditions, treatments, pregnancy and children, first aid, and the Swedish healthcare system
 
 ## How it works
 
+HälsaVeda uses retrieval-augmented generation (RAG): relevant text is retrieved first, and the language model answers from that text.
+
 ```mermaid
 flowchart LR
-  subgraph Prepare["Prepare (run by hand)"]
-    A[1177.se<br/>1,553 articles] --> B[Split by heading<br/>15,965 chunks] --> C[(Pinecone)]
+  subgraph Prepare["Data preparation"]
+    A[1177.se<br/>1,553 articles] --> B[Split by heading<br/>15,965 chunks] --> C[(Vector index)]
   end
-  subgraph Answer["Answer (every question)"]
-    Q[Question] --> S[Find the best chunks] --> L[LLM writes an answer<br/>from those chunks only] --> R[Answer + sources]
+  subgraph Answer["Question answering"]
+    Q[Question] --> S[Retrieve relevant text] --> L[Generate answer] --> R[Answer and sources]
   end
   C --> S
 ```
 
-This is retrieval-augmented generation (RAG): the model answers from retrieved text instead of from memory.
+## Technology
 
-## What it does
-
-- Answers health questions in English from Swedish pages
-- Shows the source pages for every answer
-- Includes advice on when to seek care
-- Says when it can't find the answer, instead of guessing
-- Covers illnesses, treatments, children and pregnancy, first aid, and how Swedish healthcare works
-
-More: [how it is built](ARCHITECTURE.md) · [how it is tested](EVAL_FINDINGS.md)
-
-## Tech
-
-| Part | Built with |
+| Component | Stack |
 |---|---|
-| Frontend | Next.js, TypeScript, Tailwind (Vercel) |
-| Backend | Python 3.11, FastAPI (Railway) |
-| Search | Pinecone, OpenAI `text-embedding-3-large` |
-| Answers | OpenAI `gpt-6-luna` |
+| Frontend | Next.js, TypeScript, Tailwind CSS |
+| Backend | Python, FastAPI |
+| Retrieval | Pinecone, OpenAI `text-embedding-3-large` |
+| Generation | OpenAI `gpt-6-luna` |
+| Hosting | Vercel (frontend), Railway (backend) |
 
-## Run it locally
+## Getting started
 
-You need Python 3.11, Node 20.9+, and a `backend/.env` file with `OPENAI_API_KEY` and `PINECONE_API_KEY`. The index must be built first: see [ARCHITECTURE.md](ARCHITECTURE.md#rebuild-the-data).
+**Prerequisites:** Python 3.11, Node.js 20.9 or later, and API keys for OpenAI and Pinecone.
 
-```bash
-# Backend: http://localhost:8000
-cd backend
-pip install -r requirements-dev.txt
-pytest
-uvicorn api.server:app --port 8000
+1. Install the backend:
 
-# Frontend: http://localhost:3000 (second terminal)
-cd frontend
-npm install
-npm run dev
-```
+   ```bash
+   cd backend
+   pip install -r requirements.txt
+   ```
+
+2. Add your keys to `backend/.env`:
+
+   ```
+   OPENAI_API_KEY=...
+   PINECONE_API_KEY=...
+   ```
+
+3. [Build the search index](ARCHITECTURE.md#building-the-index).
+
+4. From `backend/`, start the API at `http://localhost:8000`:
+
+   ```bash
+   uvicorn api.server:app --port 8000
+   ```
+
+5. In a second terminal, start the frontend at `http://localhost:3000`:
+
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+## Documentation
+
+- [Architecture](ARCHITECTURE.md): system design, project structure and configuration
+- [Evaluation](EVAL_FINDINGS.md): test methods, results and limitations
 
 ## Author
 
-**Kushang Patel**, Applied AI Engineer · [LinkedIn](https://www.linkedin.com/in/entropy-1208/) · entropy1208@protonmail.com
+**Kushang Patel**, Applied AI Engineer<br>
+[LinkedIn](https://www.linkedin.com/in/entropy-1208/) · [entropy1208@protonmail.com](mailto:entropy1208@protonmail.com)
