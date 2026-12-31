@@ -1,58 +1,76 @@
 # Architecture
 
-There are two parts: a set of scripts that prepare the 1177 articles, and the app that answers questions.
+HälsaVeda has two parts: an offline pipeline that turns 1177.se into a searchable index, and an online service that answers questions from it.
 
-## Preparing the articles
+## Data pipeline
 
-1. The scraper downloads articles from the six main sections of 1177.se.
-2. Each article is split at its headings. Every piece keeps the article title and its headings, so it still makes sense on its own.
-3. Each piece is turned into a vector with OpenAI's `text-embedding-3-large` and stored in Pinecone.
+| Stage | What happens |
+|---|---|
+| **Collect** | Articles are downloaded from the six main sections of 1177.se |
+| **Split** | Each article is divided at its headings into passages of up to about 1,400 characters |
+| **Verify** | An audit compares the stored text with the original pages |
+| **Index** | Each passage is converted into a vector and stored in Pinecone. Only new or changed passages are processed again |
 
 ## Answering a question
 
-1. The question is turned into a vector too, and Pinecone returns the closest pieces. This works across languages, so an English question can find Swedish text.
-2. The app adds the rest of the sections it found, plus any advice on when to seek care.
-3. `gpt-6-luna` writes the answer from that text, and the app returns it with links to the articles.
+| Stage | What happens |
+|---|---|
+| **Search** | The question is compared with every passage by meaning, which lets an English question match Swedish text |
+| **Expand** | The rest of each matching section is added, along with advice on when to seek care |
+| **Generate** | The language model writes an answer in English and is instructed to use only the retrieved text |
+| **Cite** | The answer is returned with links to its source articles |
 
-## Where things are
+## Design decisions
+
+**Split by headings, not by meaning or fixed length.** 1177 articles are already well organised, and only 0.2% of their sections were too long to keep whole. Following the headings keeps related rules together. Each passage also carries its article title and headings, so it makes sense on its own.
+
+**Retrieve whole sections.** A rule and its exceptions can end up in different passages. Adding the rest of a matching section helps the model see both.
+
+**Retrieve care advice separately.** Advice such as "call 112 if..." rarely resembles the question, so ordinary search can miss it. In a health application, it is the part that matters most.
+
+**Keep the index and model replaceable.** Both are set by configuration. A new version can be tested next to the live one, and rolled back without changing code.
+
+## Project structure
 
 ```
-frontend/              the website (Next.js)
-backend/api/           the API and the prompt
-backend/vectordb/      search
-backend/ingestion/     scraping, splitting, embedding
-backend/eval/          quality and safety checks
-backend/tests/         tests
+halsaveda-copilot/
+├── frontend/          Web application
+└── backend/
+    ├── api/           API and answer generation
+    ├── vectordb/      Search
+    ├── ingestion/     Collecting, splitting, verifying and indexing
+    ├── eval/          Search and safety evaluation
+    └── tests/         Automated tests
 ```
 
-Two earlier experiments, a search agent and a fine-tuned Llama 3.1 8B, are kept under the [`experiments`](https://github.com/entropy1208/halsaveda-copilot/tree/experiments/backend) tag. Neither is part of the live app.
+## Running locally
 
-## Running it locally
+Requires Python 3.11, Node.js 20.9 or later, and API keys for OpenAI and Pinecone.
 
-You need Python 3.11, Node.js 20.9 or later, and keys for OpenAI and Pinecone. Put the keys in `backend/.env`:
+**1. Configure.** Create `backend/.env`:
 
 ```
 OPENAI_API_KEY=...
 PINECONE_API_KEY=...
 ```
 
-Build the index once. Scraping takes over an hour.
+**2. Build the index.** This is needed once. Collecting the articles takes over an hour.
 
 ```bash
 cd backend
 pip install -r requirements.txt
-python -m ingestion.run_scraper    # download and split
-python -m ingestion.audit          # check nothing is missing
-python -m ingestion.embedder       # upload to Pinecone
+python -m ingestion.run_scraper
+python -m ingestion.audit
+python -m ingestion.embedder
 ```
 
-Start the API from `backend/`:
+**3. Start the API** from `backend/`:
 
 ```bash
 uvicorn api.server:app --port 8000
 ```
 
-Then start the website in a second terminal and open http://localhost:3000:
+**4. Start the web application** in a second terminal, then open http://localhost:3000:
 
 ```bash
 cd frontend
@@ -60,4 +78,4 @@ npm install
 npm run dev
 ```
 
-To use a different index or model, set `PINECONE_INDEX` or `CHAT_MODEL`.
+Two optional settings, `PINECONE_INDEX` and `CHAT_MODEL`, select a different index or language model.

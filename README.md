@@ -1,40 +1,69 @@
 # HälsaVeda Copilot
 
-Ask a health question in English and get an answer based on [1177.se](https://www.1177.se), Sweden's national health portal.
+**Sweden's national health information, answered in English, with sources.**
 
-**Try it: [halsaveda.app](https://halsaveda.app)**
+[Live application](https://halsaveda.app) · [Architecture](ARCHITECTURE.md) · [Evaluation](EVAL_FINDINGS.md)
 
-Most of 1177 is written in Swedish, which is hard going if you're still learning the language. HälsaVeda finds the right Swedish articles, answers in English and links to the originals so you can check them yourself.
+<img src="docs/screenshot.png" alt="HälsaVeda home page" width="640">
 
-You can ask things like:
+## Overview
 
-- How do I get enough iron on a vegetarian diet in Sweden?
-- Where can I find support for managing panic disorder in Sweden?
+[1177.se](https://www.1177.se) is Sweden's national source of health information, but most of it is written in Swedish. That is a real barrier for people who have recently moved there.
+
+HälsaVeda lets them ask in plain English. It searches 1,553 Swedish articles, writes an answer from what it finds, and links to the original pages so that every answer can be checked.
+
+The project covers the full path from raw web pages to a live product: data collection, search, answer generation, evaluation, API and web application.
+
+## Results
+
+| Measure | Result |
+|---|---|
+| **Coverage** | 1,553 articles, split into 15,965 searchable passages |
+| **Data completeness** | No unexplained missing text, checked against every original page |
+| **Search quality** | The needed information was found for 28 of 34 test questions |
+| **Answer safety** | No incorrect medical facts in the reviewed answers to nine high-risk questions. One answer left out important time limits |
+
+The methods and limitations are described in [Evaluation](EVAL_FINDINGS.md).
 
 ## How it works
 
-I collected 1,553 articles from 1177 and split them by their own headings into about 16,000 short pieces. When you ask something, the app looks up the pieces that match and gives them to a language model, which writes the answer from that text. If the articles don't cover your question, it's told to say so instead of guessing.
-
 ```mermaid
 flowchart LR
-  Q[Your question] --> S[Find matching<br/>1177 articles] --> L[Write the answer<br/>in English] --> R[Answer + links]
+  subgraph Offline["Prepared in advance"]
+    A[1177.se articles] --> B[Split by heading] --> C[(Vector index)]
+  end
+  subgraph Online["For each question"]
+    Q[English question] --> S[Search] --> X[Add surrounding text<br/>and care advice] --> L[Generate answer] --> R[Answer with sources]
+  end
+  C --> S
 ```
 
-## Does it work?
+This approach is known as retrieval-augmented generation (RAG). The language model is instructed to answer only from the retrieved articles, and to say so when they don't contain the answer.
 
-Mostly. On 34 test questions, it found the information needed for 28. I also asked nine risky questions three times each, about things like severe bleeding and missed contraceptive pills. The answers that were reviewed had no wrong medical facts, but one left out important time limits.
+## Engineering highlights
 
-No doctor has reviewed it. More in [EVAL_FINDINGS.md](EVAL_FINDINGS.md).
+- **Built for a domain where mistakes matter.** Passages never mix separate sections of an article, which helps keep the rules for one condition or medicine from being applied to another.
+- **Safety advice is retrieved deliberately.** Guidance on when to seek care rarely matches the wording of a question, so the system looks for it separately.
+- **Data quality is verified.** An automated audit compares the stored text with the original pages and reports anything missing.
+- **Safe to update.** New data is built in a separate index and compared with the current one before going live. Large accidental deletions are blocked.
 
-## Built with
+## Technology
 
-Python, FastAPI, Pinecone, OpenAI and Next.js. It runs on Railway and Vercel. The design and setup steps are in [ARCHITECTURE.md](ARCHITECTURE.md).
+| Area | Tools |
+|---|---|
+| Web application | Next.js, TypeScript, Tailwind CSS, hosted on Vercel |
+| API | Python, FastAPI, hosted on Railway |
+| Search | Pinecone, OpenAI `text-embedding-3-large` |
+| Answer generation | OpenAI `gpt-6-luna` |
+| Quality | pytest, with custom retrieval and safety evaluations |
 
-I also tried a search agent and a fine-tuned Llama 3.1 8B. They aren't in the live app, but the code is under the [`experiments`](https://github.com/entropy1208/halsaveda-copilot/tree/experiments/backend) tag.
+I also explored an agent that plans its own searches and a fine-tuned Llama 3.1 8B model. Neither is part of the live application, but the code is available under the [`experiments`](https://github.com/entropy1208/halsaveda-copilot/tree/experiments/backend) tag.
 
-## Please note
+## Disclaimer
 
-This is a personal project. It isn't connected to 1177 and it doesn't replace medical advice. In Sweden, call 1177 for health advice and 112 in an emergency.
+HälsaVeda is an independent portfolio project. It is not affiliated with 1177 and does not replace medical advice. In Sweden, call 1177 for health advice and 112 in an emergency.
 
-Kushang Patel, Applied AI Engineer<br>
+## Author
+
+**Kushang Patel**, Applied AI Engineer<br>
 [LinkedIn](https://www.linkedin.com/in/entropy1208/) · [entropy1208@protonmail.com](mailto:entropy1208@protonmail.com)

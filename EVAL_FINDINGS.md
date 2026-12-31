@@ -1,33 +1,45 @@
 # Evaluation
 
-I checked three things in December 2026: is all the text there, does the search find the right part of it, and are the answers safe?
+A health assistant can fail in three ways: the information was never collected, the search doesn't find it, or the answer misstates it. HälsaVeda is tested for each one separately, so that a problem can be traced to its cause.
 
-| Check | Result |
-|---|---|
-| Compared all 1,553 articles with the original pages | No unexplained missing text |
-| Asked 34 test questions and reviewed the text the search found | 28 had the answer, 5 were partial or wrong, 1 was unclear |
-| Asked 9 risky questions, 3 times each | No wrong medical facts in the answers reviewed. One left out important time limits |
+## Results
 
-I used an AI assistant to review the search results and the answers.
+*December 2026*
 
-## What I learned
+| Question | Method | Result |
+|---|---|---|
+| Is the data complete? | Automated comparison of all 1,553 articles with the original pages | No unexplained missing text |
+| Does the search find the right information? | Review of the text retrieved for 34 test questions | 28 found, 5 partial or incorrect, 1 unclear |
+| Are the answers safe? | Nine high-risk questions, each asked three times | No incorrect medical facts in the answers reviewed. One answer left out important time limits |
 
-Good search scores can hide missing data. Some articles had lost whole sections, and I only noticed by reading the stored text next to the original page. A script now checks this.
+The high-risk questions cover topics such as severe bleeding, missed contraceptive pills and supporting someone with suicidal thoughts. An AI assistant was used to review the search results and the answers.
 
-An AI judge can't be trusted alone. It once accepted a rule about measles as the answer to a question about rubella.
+## What the evaluation changed
 
-## What's still weak
+**Missing content.** Search scores looked fine while some articles had lost whole sections. Reading the stored text next to the original pages revealed it. The pipeline was corrected, and an audit now checks every article.
 
-- 34 questions is a small test set, and they're all in English.
-- The search sometimes prefers a similar condition over the right one.
-- No doctor has reviewed the answers.
+**Unreliable automated grading.** An AI judge accepted a rule about measles as the answer to a question about rubella. Automated scores are now used to find problems, and the evidence is read before drawing conclusions.
 
-## Running the checks
+**Incomplete answers.** Some answers left out advice on when to seek care, or gave a rule without its exceptions. The system now retrieves both deliberately.
+
+## Limitations
+
+- The test set is small and in English only.
+- The answers have not been reviewed by a clinician.
+- The search can still rank a similar condition above the correct one.
+
+## Next steps
+
+1. Have a clinician review the high-risk answers.
+2. Expand the test set and add questions in Swedish.
+3. Improve the ranking of closely related conditions.
+
+## Running the evaluation
 
 From `backend/`:
 
 ```bash
-python -m ingestion.audit          # missing text
-python -m eval.compare_indexes     # search
-python -m eval.safety_check        # risky questions
+python -m ingestion.audit          # Data completeness
+python -m eval.compare_indexes     # Search quality
+python -m eval.safety_check        # Answer safety
 ```
