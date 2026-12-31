@@ -11,7 +11,7 @@ the model, not a hardcoded pipeline — verified by inspecting the tool-call
 trace this module returns alongside every answer.
 
 WHY THIS SPECIFIC DESIGN — targets a measured, not hypothetical, problem:
-eval/EVAL_FINDINGS.md documented two real retrieval misses:
+An early evaluation (July 2026) found two real retrieval misses:
   - "sore throat" -> retrieves "common cold" article (symptom/condition conflation)
   - "teenager upset about family illness" -> retrieves psychosis-support
     article (score 0.478, the lowest-confidence wrong answer of the eval)

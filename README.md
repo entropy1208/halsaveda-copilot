@@ -1,141 +1,62 @@
 # HälsaVeda Copilot
 
-> Retrieval-augmented healthcare assistant over 1,553 articles from Sweden's national health portal (1177.se), with a custom evaluation harness, a function-calling retrieval agent, and a QLoRA adapter trained against a measured grounding defect.
+Ask a health question in English and get an answer based on [1177.se](https://www.1177.se), Sweden's national health portal, with links to the pages it came from.
 
-[![Live Demo](https://img.shields.io/badge/demo-live-success)](https://halsaveda.app)
-[![Backend](https://img.shields.io/badge/backend-railway-blueviolet)](https://api.halsaveda.app)
-<!-- Add once .github/workflows/ci.yml exists:
-[![CI](https://github.com/entropy1208/halsaveda-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/entropy1208/halsaveda-copilot/actions) -->
+**[Try it →](https://halsaveda.app)**
 
-**[Try it live →](https://halsaveda.app)**
+1177.se is written mostly in Swedish. HälsaVeda finds the relevant pages, answers in English, and says so when the pages don't contain the answer.
 
----
+> A portfolio project, not medical advice, and not affiliated with 1177. In an emergency in Sweden, call 112. For health advice, call 1177.
 
-## Architecture
+## How it works
 
 ```mermaid
 flowchart LR
-  A[1177.se] -->|BeautifulSoup scraper<br/>dedupe: URL + content hash| B[Structure-aware chunker<br/>about 15,700 chunks]
-  B -->|text-embedding-3-large<br/>3072-dim| C[(Pinecone<br/>serverless)]
-  U[User] --> F[Next.js / Vercel]
-  F --> API[FastAPI / Railway]
-  API -->|query embedding| C
-  C -->|10 chunks + care advice| API
-  API -->|grounded prompt| G[gpt-6-luna]
-  G -->|answer + citations| F
-
-  subgraph Off-path
-    E[Eval harness<br/>recall / MRR / faithfulness judge]
-    AG[Agentic retrieval<br/>function-calling + confidence retry]
-    L[QLoRA adapter<br/>Llama 3.1 8B]
+  subgraph Prepare["Prepare (run by hand)"]
+    A[1177.se<br/>1,553 articles] --> B[Split by heading<br/>15,965 chunks] --> C[(Pinecone)]
   end
-  C -.-> E
-  C -.-> AG
-  E -.->|failure modes → training data| L
+  subgraph Answer["Answer (every question)"]
+    Q[Question] --> S[Find the best chunks] --> L[LLM writes an answer<br/>from those chunks only] --> R[Answer + sources]
+  end
+  C --> S
 ```
 
-Detail in [`ARCHITECTURE.md`](ARCHITECTURE.md).
+This is retrieval-augmented generation (RAG): the model answers from retrieved text instead of from memory.
 
----
+## What I learned
 
-## What it does
+- **A perfect score hid a big gap.** Retrieval scored 100%, but a third of the site was missing. The test questions came from the same incomplete data.
+- **The parser was dropping first-aid instructions.** An audit of every skipped text found them.
+- **An LLM judge approved the measles rule for a rubella question.** Reading the evidence caught it. The score did not.
 
-- Grounded Q&A over 1177.se content with a source citation on every answer
-- Semantic search across the full corpus (`text-embedding-3-large`, 3072-dim)
-- Cross-lingual retrieval: the golden set is 34 English questions against a Swedish-only corpus — every recall figure above is a cross-language result. Swedish-language queries are not yet in the eval set (see open items).
-- Explicit grounding rules: when retrieved context does not answer the question, the system says so and points to 1177 or a care provider instead of guessing
+The full story, including what didn't work, is in [EVAL_FINDINGS.md](EVAL_FINDINGS.md). The design is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
----
+## Tech
 
-## Engineering notes
-
-**Evaluation harness** (`backend/eval/`) — URL-level retrieval recall and MRR, plus a from-scratch faithfulness judge rather than RAGAS, so every metric is inspectable. The judge went through six iterations; what was wrong with each is recorded in `backend/eval/README.md`. It is still a triage signal, not ground truth.
-
-**Agentic retrieval** (`backend/agentic/`) — native function-calling retrieval with confidence-aware retry. On one real failure case the retry made results worse. It is not deployed for that reason; the test case and analysis are in `EVAL_FINDINGS.md`.
-
-**QLoRA fine-tune** (`backend/lora/`) — Llama 3.1 8B Instruct via Unsloth, trained on examples generated from confirmed eval-phase failure modes (entity conflation between similar conditions). Two training-data bugs were found and fixed before training. **No valid evaluation yet:** the question used to check it is also in the training data, and there is no base-model comparison. It is not served; production runs GPT-4o-mini.
-
-**Data-integrity fix** — a metadata-truncation bug had silently capped every stored chunk at 1,000 characters since the first embedding run, affecting every answer generated up to that point. Found during eval, fixed, corpus re-embedded.
-
----
-
-## Corpus coverage
-
-1,553 articles from all six main sections of 1177.se: diseases, examinations and treatments, children and pregnancy, everyday health, accidents and injuries, and how the care system works. Region-specific pages and other languages are not included.
-
-Answers to questions where a mistake could hurt someone are tested with `python -m eval.safety_check`.
-
----
-
-## Tech stack
-
-| Layer | |
+| Part | Built with |
 |---|---|
-| Backend | Python 3.11, FastAPI, Railway |
-| Retrieval | Pinecone serverless, `text-embedding-3-large` |
-| LLM | OpenAI `gpt-6-luna` |
-| Fine-tuning | QLoRA via Unsloth, Llama 3.1 8B Instruct, PEFT/PyTorch |
-| Frontend | Next.js, TypeScript, Tailwind, Vercel |
-| Ingestion | BeautifulSoup4, custom multi-source scraper framework |
-| Testing | Pytest — ingestion (`backend/tests/`) |
+| Frontend | Next.js, TypeScript, Tailwind (Vercel) |
+| Backend | Python 3.11, FastAPI (Railway) |
+| Search | Pinecone, OpenAI `text-embedding-3-large` |
+| Answers | OpenAI `gpt-6-luna` |
 
----
+## Run it locally
 
-## Getting started
-
-Requires Python 3.11, Node 18+, and OpenAI + Pinecone API keys.
+You need Python 3.11, Node 20.9+, and a `backend/.env` file with `OPENAI_API_KEY` and `PINECONE_API_KEY`. The index must be built first: see [ARCHITECTURE.md](ARCHITECTURE.md#rebuild-the-data).
 
 ```bash
-# backend
+# Backend: http://localhost:8000
 cd backend
-pip install -r requirements.txt
-python api/server.py          # http://localhost:8000
+pip install -r requirements-dev.txt
+pytest
+uvicorn api.server:app --port 8000
 
-# frontend
+# Frontend: http://localhost:3000 (second terminal)
 cd frontend
-npm install && npm run dev    # http://localhost:3000
-
-# tests
-cd backend && pip install -r requirements-dev.txt && pytest
+npm install
+npm run dev
 ```
-
----
-
-## Project structure
-
-```
-halsaveda-copilot/
-├── backend/
-│   ├── api/               # FastAPI server & chatbot (serving path)
-│   ├── vectordb/          # Retrieval query engine (serving path)
-│   ├── ingestion/         # Scraper, chunker, embedder
-│   │   └── scrapers/      #   1177.se
-│   ├── eval/              # Retrieval + faithfulness harness
-│   │   └── results/       #   Timestamped eval outputs
-│   ├── agentic/           # Function-calling retrieval agent (not deployed)
-│   ├── lora/              # Data generation + QLoRA training (not served)
-│   └── tests/             # Pytest suite
-├── frontend/              # Next.js app
-├── EVAL_FINDINGS.md       # Methodology, bugs, negative results
-└── ARCHITECTURE.md
-```
-
----
-
-## Open items
-
-- Golden set is n=34 and English-only; recall@5 is saturated. Needs a larger set and Swedish-language queries — the production user base's native-language path is currently unmeasured
-- Agentic retry has one negative result and is not production-ready
-- `top_k=3` misses some multi-section articles (bounded, documented)
-- One duplicated-navigation-menu chunk found via outlier detection; corpus-wide sweep not yet done
-
----
 
 ## Author
 
-**Kushang Patel** — Applied AI Engineer (RAG, agentic workflows, applied fine-tuning)
-[halsaveda.app](https://halsaveda.app) · [LinkedIn](https://www.linkedin.com/in/entropy1208/) · entropy1208@protonmail.com
-
-## Content
-
-Health information is retrieved from [1177.se](https://1177.se) at answer time and shown as excerpts with source links. HälsaVeda is a portfolio project and not a substitute for medical advice.
+**Kushang Patel**, Applied AI Engineer · [LinkedIn](https://www.linkedin.com/in/entropy-1208/) · entropy1208@protonmail.com

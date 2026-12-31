@@ -25,7 +25,7 @@ from .chunker import MAX_CHARS, chunk_pages
 from .scrapers.scraper_1177 import Scraper1177
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-SOURCES = {"1177": Scraper1177}    # FHM and LMV: evaluated, excluded (ARCHITECTURE.md)
+SOURCES = {"1177": Scraper1177}    # other sites were tried and excluded
 
 logger = logging.getLogger("ingestion")
 
