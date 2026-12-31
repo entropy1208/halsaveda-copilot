@@ -26,26 +26,11 @@ export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [totalQueries, setTotalQueries] = useState<number | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
-
-  useEffect(() => {
-    const fetchStats = async () => {
-      try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-        const response = await fetch(`${apiUrl}/api/stats/usage`);
-        const data = await response.json();
-        setTotalQueries(data.total_queries);
-      } catch (e) {
-        // Stats unavailable — header simply omits the counter
-      }
-    };
-    fetchStats();
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,7 +81,6 @@ export default function Home() {
         },
       ]);
 
-      if (totalQueries !== null) setTotalQueries(totalQueries + 1);
     } catch (error) {
       const errorMsg =
         error instanceof Error && error.name === 'AbortError'
@@ -138,11 +122,6 @@ export default function Home() {
               grounded in 1177.se
             </span>
           </button>
-          {totalQueries !== null && (
-            <span className="text-xs text-[#5C6F6C] tabular-nums">
-              {totalQueries.toLocaleString('en-US')} questions answered
-            </span>
-          )}
         </div>
       </header>
 
