@@ -1,56 +1,63 @@
 # Architecture
 
-HälsaVeda consists of an offline pipeline that prepares the data and an online service that answers questions.
+There are two parts: a set of scripts that prepare the 1177 articles, and the app that answers questions.
 
-## Data pipeline
+## Preparing the articles
 
-| Stage | Description |
-|---|---|
-| **1. Scrape** | Collects articles from the six main sections of 1177.se |
-| **2. Chunk** | Splits each article by its headings. Every chunk keeps its article title and headings, so it can be understood on its own |
-| **3. Embed** | Converts each chunk into a vector and synchronises it with Pinecone |
+1. The scraper downloads articles from the six main sections of 1177.se.
+2. Each article is split at its headings. Every piece keeps the article title and its headings, so it still makes sense on its own.
+3. Each piece is turned into a vector with OpenAI's `text-embedding-3-large` and stored in Pinecone.
 
 ## Answering a question
 
-| Stage | Description |
-|---|---|
-| **1. Retrieve** | Finds the chunks that best match the question |
-| **2. Expand** | Adds the rest of the matching sections and any advice on when to seek care |
-| **3. Generate** | Writes an answer in English, instructed to use only the retrieved text |
-| **4. Cite** | Returns the answer with links to its source articles |
+1. The question is turned into a vector too, and Pinecone returns the closest pieces. This works across languages, so an English question can find Swedish text.
+2. The app adds the rest of the sections it found, plus any advice on when to seek care.
+3. `gpt-6-luna` writes the answer from that text, and the app returns it with links to the articles.
 
-## Project structure
+## Where things are
 
 ```
-halsaveda-copilot/
-├── frontend/          Web application
-└── backend/
-    ├── api/           API and answer generation
-    ├── vectordb/      Retrieval
-    ├── ingestion/     Scraping, chunking and embedding
-    ├── eval/          Quality and safety evaluation
-    ├── tests/         Automated tests
-    ├── agentic/       Experiment: multi-step retrieval agent
-    └── lora/          Experiment: fine-tuned Llama 3.1 8B
+frontend/              the website (Next.js)
+backend/api/           the API and the prompt
+backend/vectordb/      search
+backend/ingestion/     scraping, splitting, embedding
+backend/eval/          quality and safety checks
+backend/tests/         tests
+backend/agentic/       experiment: a search agent, not live
+backend/lora/          experiment: a fine-tuned Llama 3.1 8B, not live
 ```
 
-The two experiments are not part of the live application.
+## Running it locally
 
-## Building the index
+You need Python 3.11, Node.js 20.9 or later, and keys for OpenAI and Pinecone. Put the keys in `backend/.env`:
 
-Run from `backend/`, with dependencies installed and API keys configured:
+```
+OPENAI_API_KEY=...
+PINECONE_API_KEY=...
+```
+
+Build the index once. Scraping takes over an hour.
 
 ```bash
-python -m ingestion.run_scraper    # Scrape and chunk (takes over an hour)
-python -m ingestion.audit          # Check completeness
-python -m ingestion.embedder       # Upload to Pinecone
+cd backend
+pip install -r requirements.txt
+python -m ingestion.run_scraper    # download and split
+python -m ingestion.audit          # check nothing is missing
+python -m ingestion.embedder       # upload to Pinecone
 ```
 
-## Configuration
+Start the API from `backend/`:
 
-| Variable | Description | Default |
-|---|---|---|
-| `OPENAI_API_KEY` | OpenAI API key | Required |
-| `PINECONE_API_KEY` | Pinecone API key | Required |
-| `PINECONE_INDEX` | Search index to use | `halsaveda-v2` |
-| `CHAT_MODEL` | Model that writes the answers | `gpt-6-luna` |
+```bash
+uvicorn api.server:app --port 8000
+```
+
+Then start the website in a second terminal and open http://localhost:3000:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+To use a different index or model, set `PINECONE_INDEX` or `CHAT_MODEL`.

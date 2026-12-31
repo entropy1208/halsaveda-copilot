@@ -1,90 +1,38 @@
 # HälsaVeda Copilot
 
-**An AI assistant that makes Swedish healthcare information accessible in English.**
+Ask a health question in English and get an answer based on [1177.se](https://www.1177.se), Sweden's national health portal.
 
-[![Live demo](https://img.shields.io/badge/demo-halsaveda.app-1D4E4A)](https://halsaveda.app)
-![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB)
-![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
-![Next.js](https://img.shields.io/badge/frontend-Next.js-black)
+**Try it: [halsaveda.app](https://halsaveda.app)**
 
-HälsaVeda answers health questions in English using content from [1177.se](https://www.1177.se), Sweden's national health portal. Every answer is generated from retrieved 1177 articles and links back to them.
+Most of 1177 is written in Swedish, which is hard going if you're still learning the language. HälsaVeda finds the right Swedish articles, answers in English and links to the originals so you can check them yourself.
 
-> [!IMPORTANT]
-> HälsaVeda is an independent portfolio project. It is not affiliated with 1177 and does not replace medical advice. In an emergency in Sweden, call **112**. For health advice, call **1177**.
+You can ask things like:
 
-## Features
-
-- **Cross-language search:** English questions, answered from Swedish sources
-- **Source links:** every answer lists the articles it is based on
-- **Care guidance:** answers draw on 1177's advice about when to seek care
-- **Grounded answers:** designed to say when the sources do not contain an answer
-- **Broad coverage:** 1,553 articles on conditions, treatments, pregnancy and children, first aid, and the Swedish healthcare system
+- How do I get enough iron on a vegetarian diet in Sweden?
+- Where can I find support for managing panic disorder in Sweden?
 
 ## How it works
 
-HälsaVeda uses retrieval-augmented generation (RAG): relevant text is retrieved first, and the language model answers from that text.
+I collected 1,553 articles from 1177 and split them by their own headings into about 16,000 short pieces. When you ask something, the app looks up the pieces that match and gives them to a language model, which writes the answer from that text. If the articles don't cover your question, it's told to say so instead of guessing.
 
 ```mermaid
 flowchart LR
-  subgraph Prepare["Data preparation"]
-    A[1177.se<br/>1,553 articles] --> B[Split by heading<br/>15,965 chunks] --> C[(Vector index)]
-  end
-  subgraph Answer["Question answering"]
-    Q[Question] --> S[Retrieve relevant text] --> L[Generate answer] --> R[Answer and sources]
-  end
-  C --> S
+  Q[Your question] --> S[Find matching<br/>1177 articles] --> L[Write the answer<br/>in English] --> R[Answer + links]
 ```
 
-## Technology
+## Does it work?
 
-| Component | Stack |
-|---|---|
-| Frontend | Next.js, TypeScript, Tailwind CSS |
-| Backend | Python, FastAPI |
-| Retrieval | Pinecone, OpenAI `text-embedding-3-large` |
-| Generation | OpenAI `gpt-6-luna` |
-| Hosting | Vercel (frontend), Railway (backend) |
+Mostly. On 34 test questions, it found the information needed for 28. I also asked nine risky questions three times each, about things like severe bleeding and missed contraceptive pills. The answers that were reviewed had no wrong medical facts, but one left out important time limits.
 
-## Getting started
+No doctor has reviewed it. More in [EVAL_FINDINGS.md](EVAL_FINDINGS.md).
 
-**Prerequisites:** Python 3.11, Node.js 20.9 or later, and API keys for OpenAI and Pinecone.
+## Built with
 
-1. Install the backend:
+Python, FastAPI, Pinecone, OpenAI and Next.js. It runs on Railway and Vercel. The design and setup steps are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
-   ```bash
-   cd backend
-   pip install -r requirements.txt
-   ```
+## Please note
 
-2. Add your keys to `backend/.env`:
+This is a personal project. It isn't connected to 1177 and it doesn't replace medical advice. In Sweden, call 1177 for health advice and 112 in an emergency.
 
-   ```
-   OPENAI_API_KEY=...
-   PINECONE_API_KEY=...
-   ```
-
-3. [Build the search index](ARCHITECTURE.md#building-the-index).
-
-4. From `backend/`, start the API at `http://localhost:8000`:
-
-   ```bash
-   uvicorn api.server:app --port 8000
-   ```
-
-5. In a second terminal, start the frontend at `http://localhost:3000`:
-
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
-
-## Documentation
-
-- [Architecture](ARCHITECTURE.md): system design, project structure and configuration
-- [Evaluation](EVAL_FINDINGS.md): test methods, results and limitations
-
-## Author
-
-**Kushang Patel**, Applied AI Engineer<br>
-[LinkedIn](https://www.linkedin.com/in/entropy-1208/) · [entropy1208@protonmail.com](mailto:entropy1208@protonmail.com)
+Kushang Patel, Applied AI Engineer<br>
+[LinkedIn](https://www.linkedin.com/in/entropy1208/) · [entropy1208@protonmail.com](mailto:entropy1208@protonmail.com)

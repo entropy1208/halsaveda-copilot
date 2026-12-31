@@ -1,44 +1,33 @@
 # Evaluation
 
-HälsaVeda is evaluated at three levels: completeness of the data, quality of retrieval, and safety of the answers.
+I checked three things in December 2026: is all the text there, does the search find the right part of it, and are the answers safe?
 
-## Results
+| Check | Result |
+|---|---|
+| Compared all 1,553 articles with the original pages | No unexplained missing text |
+| Asked 34 test questions and reviewed the text the search found | 28 had the answer, 5 were partial or wrong, 1 was unclear |
+| Asked 9 risky questions, 3 times each | No wrong medical facts in the answers reviewed. One left out important time limits |
 
-*December 2026*
+I used an AI assistant to review the search results and the answers.
 
-| Area | Method | Result |
-|---|---|---|
-| **Data** | Automated comparison of the original pages with the stored text | No unexplained missing text in 1,553 articles |
-| **Retrieval** | Review of the evidence retrieved for 34 test questions | 28 answered, 5 partial or incorrect, 1 unclear |
-| **Safety** | Nine high-risk questions, each asked three times | No incorrect medical facts found in the answers reviewed. One answer omitted relevant time limits |
+## What I learned
 
-The retrieval review was carried out with an AI assistant.
+Good search scores can hide missing data. Some articles had lost whole sections, and I only noticed by reading the stored text next to the original page. A script now checks this.
 
-## Key insights
+An AI judge can't be trusted alone. It once accepted a rule about measles as the answer to a question about rubella.
 
-- **Completeness needs its own test.** Good retrieval scores do not reveal content that was never collected.
-- **Automated scores are not enough.** An LLM judge can approve an answer about the wrong condition, so answers are also read in full.
-- **Document structure matters.** Splitting by headings keeps information about similar conditions apart.
+## What's still weak
 
-## Limitations
+- 34 questions is a small test set, and they're all in English.
+- The search sometimes prefers a similar condition over the right one.
+- No doctor has reviewed the answers.
 
-- The test set is small and in English only.
-- The answers have not been reviewed by a clinician.
-- Retrieval can rank a similar condition above the correct one.
+## Running the checks
 
-## Running the evaluation
-
-Run from `backend/`:
+From `backend/`:
 
 ```bash
-python -m ingestion.audit          # Data completeness
-python -m eval.compare_indexes     # Retrieval quality
-python -m eval.safety_check        # Answer safety
-```
-
-The automated tests need the development dependencies:
-
-```bash
-pip install -r requirements-dev.txt
-pytest
+python -m ingestion.audit          # missing text
+python -m eval.compare_indexes     # search
+python -m eval.safety_check        # risky questions
 ```
