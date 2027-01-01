@@ -66,4 +66,4 @@ HälsaVeda is an independent portfolio project. It is not affiliated with 1177 a
 ## Author
 
 **Kushang Patel**, Applied AI Engineer<br>
-[LinkedIn](https://www.linkedin.com/in/entropy1208/) · [entropy1208@protonmail.com](mailto:entropy1208@protonmail.com)
+[LinkedIn](https://www.linkedin.com/in/entropy-1208/) · [entropy1208@protonmail.com](mailto:entropy1208@protonmail.com)
