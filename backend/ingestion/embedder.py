@@ -3,7 +3,7 @@
 Sync data/chunks.jsonl to a Pinecone index. Run from backend/.
 
     python -m ingestion.embedder --dry-run     # what would change, no writes
-    python -m ingestion.embedder               # sync to halsaveda-v2
+    python -m ingestion.embedder               # sync to the index the app uses
 
 Embeds only chunks that are not in the index yet, then deletes vectors whose
 text is no longer in the corpus. Any failure stops the run, and a re-run
@@ -17,16 +17,15 @@ import logging
 import os
 import time
 
-from dotenv import load_dotenv
 from openai import OpenAI
 from pinecone import Pinecone, ServerlessSpec
 from tenacity import before_sleep_log, retry, stop_after_attempt, wait_exponential
 
+from vectordb.query import DEFAULT_INDEX, EMBEDDING_MODEL
+
 from .run_scraper import DATA
 
-EMBEDDING_MODEL = "text-embedding-3-large"
 EMBEDDING_DIM = 3072
-DEFAULT_INDEX = "halsaveda-v2"
 BATCH = 50              # stays under Pinecone's 2 MB request limit at 3,072 dims
 DELETE_BATCH = 1000
 MAX_DELETE_SHARE = 0.2
@@ -105,7 +104,6 @@ def main() -> None:
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
-    load_dotenv()
 
     with open(DATA / "chunks.jsonl", encoding="utf-8") as f:
         chunks = [json.loads(line) for line in f]

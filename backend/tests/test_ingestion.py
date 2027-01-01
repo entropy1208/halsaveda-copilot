@@ -1,4 +1,4 @@
-"""Stage 1 tests: extraction, chunking, URL filtering, fetching. No network."""
+"""Parsing, chunking, URL filter, fetching and audit tests. No network."""
 
 import json
 import sys
@@ -6,11 +6,11 @@ import sys
 import pytest
 import requests
 
-from ingestion import run_scraper
+from ingestion import run_scraper, scraper
+from ingestion.audit import lost_in_chunking, lost_in_parsing, squash
 from ingestion.chunker import MAX_CHARS, chunk_page, chunk_pages, split_sentences
-from ingestion.scrapers.base_scraper import ScrapedPage
-from ingestion.scrapers.html_extract import Section, parse_html, skipped_text
-from ingestion.scrapers.scraper_1177 import SECTIONS, Scraper1177
+from ingestion.html_extract import Section, parse_html, skipped_text
+from ingestion.scraper import SECTIONS, ScrapedPage, Scraper, is_allowed, parse_page
 
 URL = "https://www.1177.se/barn--gravid/guide/"
 FILLER = "Detta är en vanlig mening som fyller ut texten. " * 6
@@ -37,7 +37,7 @@ DISEASES = "".join(
 
 
 def extract(html, url=URL):
-    return Scraper1177().extract_content(parse_html(html), url)
+    return parse_page(parse_html(html), url)
 
 
 def make_page(sections, title="T", url=URL):
@@ -186,6 +186,23 @@ def test_sentence_split_respects_abbreviations():
         "Du kan t.ex. Alvedon ta.", "Vila sedan."]
 
 
+# -- audit
+
+def test_audit_finds_text_missing_from_the_parser_or_the_chunks():
+    html = article("<h2>A</h2><p>Viktigt.</p>")
+    page = extract(html)
+    main = parse_html(html).find("main")
+    _, unexplained = lost_in_parsing(main, squash(page.title + page.content))
+    assert not unexplained
+    main = parse_html(html).find("main")
+    _, unexplained = lost_in_parsing(main, squash(page.content.replace("Viktigt.", "")))
+    assert "Viktigt." in unexplained
+
+    chunks = [c.to_dict() for c in chunk_page(page)]
+    assert lost_in_chunking([page.to_dict()], chunks) == []
+    assert lost_in_chunking([page.to_dict()], chunks[:1]) == [(URL, "Viktigt.")]
+
+
 # -- URL filter and discovery
 
 @pytest.mark.parametrize("path,ok", [
@@ -198,11 +215,11 @@ def test_sentence_split_respects_abbreviations():
     ("/liv--halsa/kontakt/", False),
 ])
 def test_url_filter(path, ok):
-    assert Scraper1177().is_allowed("https://www.1177.se" + path) is ok
+    assert is_allowed("https://www.1177.se" + path) is ok
 
 
 def test_missing_section_stops_the_run(monkeypatch):
-    s = Scraper1177()
+    s = Scraper()
     monkeypatch.setattr(s, "_parse_sitemap",
                         lambda url: [f"https://www.1177.se{p}a/" for p in SECTIONS[:-1]])
     with pytest.raises(RuntimeError, match="sa-fungerar-varden"):
@@ -219,8 +236,8 @@ def response(status=200, body=b"", url=URL, headers=None):
 
 
 def test_rate_limited_request_is_retried(monkeypatch, tmp_path):
-    s = Scraper1177(cache_dir=tmp_path)
-    s.REQUEST_DELAY = 0
+    s = Scraper(cache_dir=tmp_path)
+    monkeypatch.setattr(scraper, "REQUEST_DELAY", 0)
     replies = [response(429, headers={"Retry-After": "0"}), response(body=b"ok")]
     monkeypatch.setattr(s.session, "get", lambda *a, **k: replies.pop(0))
     assert s.fetch_html(URL) == (b"ok", URL)
@@ -228,7 +245,7 @@ def test_rate_limited_request_is_retried(monkeypatch, tmp_path):
 
 
 def test_aliases_and_drops_are_recorded(monkeypatch):
-    s = Scraper1177()
+    s = Scraper()
     other = "https://www.1177.se/liv--halsa/kopia/"
     moved = "https://www.1177.se/liv--halsa/flyttad/"
     html = article(DISEASES)
@@ -236,7 +253,7 @@ def test_aliases_and_drops_are_recorded(monkeypatch):
     bodies = {URL: (html, URL), other: (html, other), moved: (html, URL),
               URL + "i/": (index, URL + "i/")}
     monkeypatch.setattr(s, "fetch_html", lambda u: bodies[u])
-    pages = s.scrape_all(urls=list(bodies))
+    pages = s.scrape_all(list(bodies))
     assert len(pages) == 1
     assert set(pages[0].url_aliases) == {other, moved}
     assert s.outcomes == {"kept": 1, "alias_duplicate": 1, "alias_redirect": 1, "index_page": 1}
@@ -245,13 +262,13 @@ def test_aliases_and_drops_are_recorded(monkeypatch):
 def test_dry_run_and_failed_run_leave_output_alone(monkeypatch, tmp_path):
     (tmp_path / "chunks.jsonl").write_text("old corpus")
     monkeypatch.setattr(run_scraper, "DATA", tmp_path)
-    monkeypatch.setattr(Scraper1177, "discover_urls", lambda self: [URL])
+    monkeypatch.setattr(Scraper, "discover_urls", lambda self: [URL])
     monkeypatch.setattr(sys, "argv", ["x", "--dry-run"])
     run_scraper.main()
 
     def fail(self, url):
         raise requests.exceptions.ConnectionError
-    monkeypatch.setattr(Scraper1177, "fetch_html", fail)
+    monkeypatch.setattr(Scraper, "fetch_html", fail)
     monkeypatch.setattr(sys, "argv", ["x"])
     with pytest.raises(SystemExit):
         run_scraper.main()
@@ -260,7 +277,7 @@ def test_dry_run_and_failed_run_leave_output_alone(monkeypatch, tmp_path):
 
 def test_trial_run_writes_embedder_fields_to_trial_dir(monkeypatch, tmp_path):
     monkeypatch.setattr(run_scraper, "DATA", tmp_path)
-    monkeypatch.setattr(Scraper1177, "fetch_html", lambda self, u: (article(DISEASES), u))
+    monkeypatch.setattr(Scraper, "fetch_html", lambda self, u: (article(DISEASES), u))
     monkeypatch.setattr(sys, "argv", ["x", "--urls", URL])
     run_scraper.main()
     chunk = json.loads((tmp_path / "trial/chunks.jsonl").read_text().splitlines()[0])

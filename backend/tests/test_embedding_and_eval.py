@@ -1,4 +1,4 @@
-"""Stage 2 tests with in-memory fakes for Pinecone and OpenAI."""
+"""Embedding, evaluation and search tests, with in-memory fakes for Pinecone and OpenAI."""
 
 import json
 from types import SimpleNamespace as NS
@@ -8,6 +8,7 @@ import pytest
 from eval.compare_indexes import compare, mcnemar, review, summarise, take
 from ingestion import embedder
 from ingestion.embedder import METADATA, sync
+from vectordb.query import HealthQueryEngine
 
 
 class FakeIndex:
@@ -99,11 +100,10 @@ def test_mcnemar():
 
 
 def test_search_collapses_repeats_and_still_fills_top_k():
-    from vectordb.query import HealthQueryEngine
     texts = [f"Prov {i} > Svar\nsamma text" for i in range(82)] + ["A\nett", "B\ntvå"]
     matches = [{"score": 1 - i / 100, "metadata": {"text": t, "title": "", "url": ""}}
                for i, t in enumerate(texts)]
     engine = HealthQueryEngine.__new__(HealthQueryEngine)
-    engine.generate_query_embedding = lambda q: [0.0]
+    engine.embed = lambda q: [0.0]
     engine.index = NS(query=lambda top_k, **k: {"matches": matches[:top_k]})
     assert [c["text"] for c in engine.search("q", top_k=3)] == [texts[0], "A\nett", "B\ntvå"]

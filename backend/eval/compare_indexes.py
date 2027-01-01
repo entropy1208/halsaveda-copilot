@@ -22,6 +22,11 @@ import time
 from math import comb
 from pathlib import Path
 
+from openai import OpenAI
+
+from api.chatbot import CHAT_MODEL, model_options
+from vectordb.query import HealthQueryEngine
+
 EVAL_DIR = Path(__file__).parent
 FETCH_K = 30
 
@@ -58,7 +63,7 @@ def take(results: list[dict], budget: int) -> list[dict]:
 def judge(client, model: str, question: str, chunks: list[dict]) -> dict:
     context = "\n\n".join(f"[{c['title']}]\n{c['text']}" for c in chunks)
     response = client.chat.completions.create(
-        model=model, temperature=0, response_format={"type": "json_object"},
+        model=model, response_format={"type": "json_object"}, **model_options(model),
         messages=[{"role": "system", "content": PROMPT},
                   {"role": "user", "content": f"QUESTION: {question}\n\nCONTEXT:\n{context}"}])
     raw = json.loads(response.choices[0].message.content)
@@ -69,6 +74,7 @@ def judge(client, model: str, question: str, chunks: list[dict]) -> dict:
 
 
 def mcnemar(only_a: int, only_b: int) -> float:
+    """Exact McNemar test: could the difference between the indexes be chance?"""
     n = only_a + only_b
     if n == 0:
         return 1.0
@@ -90,22 +96,17 @@ def compare(engines: dict, client, model: str, questions: list[str], budgets: li
 
 
 def summarise(rows: list[dict], old: str, new: str) -> list[dict]:
-    out = []
+    """Questions fully answered by each index, per budget."""
+    summary = []
     for budget in sorted({r["budget"] for r in rows}):
-        subset = [r for r in rows if r["budget"] == budget]
-        full = lambda r, name: r[name]["verdict"] == "full"
-        only_old = sum(full(r, old) and not full(r, new) for r in subset)
-        only_new = sum(full(r, new) and not full(r, old) for r in subset)
-        out.append({
-            "budget": budget, "n": len(subset),
-            old: sum(full(r, old) for r in subset), new: sum(full(r, new) for r in subset),
-            "only_old": only_old, "only_new": only_new,
-            "p": round(mcnemar(only_old, only_new), 3),
-            "chars_old": round(sum(len(c["text"]) for r in subset for c in r[old]["chunks"]) / len(subset)),
-            "chars_new": round(sum(len(c["text"]) for r in subset for c in r[new]["chunks"]) / len(subset)),
-            "chunks_old": round(sum(len(r[old]["chunks"]) for r in subset) / len(subset), 1),
-            "chunks_new": round(sum(len(r[new]["chunks"]) for r in subset) / len(subset), 1)})
-    return out
+        answered = [(r[old]["verdict"] == "full", r[new]["verdict"] == "full")
+                    for r in rows if r["budget"] == budget]
+        only_old, only_new = answered.count((True, False)), answered.count((False, True))
+        summary.append({"budget": budget, "questions": len(answered),
+                        old: sum(o for o, _ in answered), new: sum(n for _, n in answered),
+                        "only_old": only_old, "only_new": only_new,
+                        "p": round(mcnemar(only_old, only_new), 3)})
+    return summary
 
 
 def review(rows: list[dict], old: str, new: str) -> str:
@@ -122,14 +123,11 @@ def review(rows: list[dict], old: str, new: str) -> str:
 
 
 def main() -> None:
-    from openai import OpenAI
-    from vectordb.query import HealthQueryEngine
-
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--old", default="halsaveda-index")
     parser.add_argument("--new", default="halsaveda-v2")
-    parser.add_argument("--judge", default="gpt-4o-mini")
+    parser.add_argument("--judge", default=CHAT_MODEL)
     parser.add_argument("--budgets", type=int, nargs="+", default=[2500, 4500])
     args = parser.parse_args()
 

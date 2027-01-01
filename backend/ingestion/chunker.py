@@ -20,8 +20,8 @@ import re
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 
-from .scrapers.base_scraper import ScrapedPage
-from .scrapers.html_extract import Section
+from .html_extract import Section
+from .scraper import ScrapedPage
 
 MAX_CHARS = 1400            # body size, excluding the breadcrumb
 MIN_SHARED_CHUNKS = 3

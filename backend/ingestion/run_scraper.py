@@ -22,10 +22,9 @@ from collections import Counter
 from pathlib import Path
 
 from .chunker import MAX_CHARS, chunk_pages
-from .scrapers.scraper_1177 import Scraper1177
+from .scraper import Scraper
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-SOURCES = {"1177": Scraper1177}    # other sites were tried and excluded
 
 logger = logging.getLogger("ingestion")
 
@@ -68,7 +67,6 @@ def build_stats(pages, chunks, outcomes) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--source", choices=SOURCES, default="1177")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--urls", nargs="+", help="scrape only these URLs")
     parser.add_argument("--dry-run", action="store_true")
@@ -77,14 +75,13 @@ def main() -> None:
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(message)s")
 
-    scraper = SOURCES[args.source](cache_dir=DATA / "raw", refresh=args.refresh)
-    url_list = DATA / f"urls_{args.source}.json"
+    scraper = Scraper(cache_dir=DATA / "raw", refresh=args.refresh)
+    url_list = DATA / "urls_1177.json"
 
     if args.rechunk_only:
         if args.refresh:
             parser.error("--rechunk-only and --refresh contradict each other")
-        urls = [u for u in args.urls or json.loads(url_list.read_text())
-                if scraper._cache_path(scraper.normalise_url(u)).exists()]
+        urls = [u for u in args.urls or json.loads(url_list.read_text()) if scraper.is_cached(u)]
     elif args.urls:
         urls = args.urls
     else:
@@ -94,7 +91,7 @@ def main() -> None:
             return
         write_atomic(url_list, json.dumps(urls))
 
-    pages = scraper.scrape_all(limit=args.limit, urls=urls)
+    pages = scraper.scrape_all(urls, limit=args.limit)
     if not pages:
         raise SystemExit("No pages kept. Existing output left untouched.")
     chunks = chunk_pages(pages)

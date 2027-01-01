@@ -36,7 +36,7 @@ HälsaVeda has two parts: an offline pipeline that turns 1177.se into a searchab
 halsaveda-copilot/
 ├── frontend/          Web application
 └── backend/
-    ├── api/           API and answer generation
+    ├── api/           API, answer generation and the model's instructions
     ├── vectordb/      Search
     ├── ingestion/     Collecting, splitting, verifying and indexing
     ├── eval/          Search and safety evaluation

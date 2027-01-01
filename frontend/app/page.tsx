@@ -1,19 +1,10 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import ChatMessage, { Message } from '@/components/ChatMessage';
 
-interface Source {
-  title: string;
-  url: string;
-  score: number;
-}
-
-interface Message {
-  role: 'user' | 'assistant';
-  content: string;
-  sources?: Source[];
-  timestamp?: string;
-}
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+const TIMEOUT_MS = 30_000;
 
 const EXAMPLE_QUESTIONS = [
   'What should I do if I have a severe allergic reaction to insect bites?',
@@ -32,69 +23,35 @@ export default function Home() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim() || loading) return;
-    await sendMessage(input.trim());
+  const addMessage = (message: Omit<Message, 'timestamp'>) => {
+    const timestamp = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    setMessages((prev) => [...prev, { ...message, timestamp }]);
   };
 
-  const handleExampleClick = async (question: string) => {
-    if (loading) return;
-    await sendMessage(question);
-  };
-
-  const sendMessage = async (userMessage: string) => {
+  const ask = async (question: string) => {
+    if (!question || loading) return;
     setInput('');
-
-    const timestamp = new Date().toLocaleTimeString('en-US', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-
-    setMessages((prev) => [...prev, { role: 'user', content: userMessage, timestamp }]);
     setLoading(true);
+    addMessage({ role: 'user', content: question });
 
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 30000);
-
-      const response = await fetch(`${apiUrl}/api/chat`, {
+      const response = await fetch(`${API_URL}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: userMessage }),
-        signal: controller.signal,
+        body: JSON.stringify({ question }),
+        signal: AbortSignal.timeout(TIMEOUT_MS),
       });
-
-      clearTimeout(timeoutId);
-      if (!response.ok) throw new Error('API error');
-
-      const data = await response.json();
-
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: 'assistant',
-          content: data.answer,
-          sources: data.sources,
-          timestamp: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
-        },
-      ]);
-
+      if (!response.ok) throw new Error(`API returned ${response.status}`);
+      const { answer, sources } = await response.json();
+      addMessage({ role: 'assistant', content: answer, sources });
     } catch (error) {
-      const errorMsg =
-        error instanceof Error && error.name === 'AbortError'
+      const timedOut = error instanceof Error && error.name === 'TimeoutError';
+      addMessage({
+        role: 'assistant',
+        content: timedOut
           ? 'That took too long to answer. Try a shorter or simpler question.'
-          : "Couldn't reach HälsaVeda just now. Please try again in a moment.";
-
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: 'assistant',
-          content: errorMsg,
-          timestamp: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
-        },
-      ]);
+          : "Couldn't reach HälsaVeda just now. Please try again in a moment.",
+      });
     }
 
     setLoading(false);
@@ -150,7 +107,7 @@ export default function Home() {
                 {EXAMPLE_QUESTIONS.map((q) => (
                   <button
                     key={q}
-                    onClick={() => handleExampleClick(q)}
+                    onClick={() => ask(q)}
                     disabled={loading}
                     className="w-full text-left px-5 py-3.5 rounded-xl bg-white border border-[#1D4E4A]/10
                                text-sm text-[#1A2B28] hover:border-[#1D4E4A]/30 hover:bg-[#1D4E4A]/[0.03]
@@ -166,7 +123,7 @@ export default function Home() {
 
           {/* MESSAGES */}
           {messages.map((msg, i) => (
-            <MessageBubble key={i} message={msg} />
+            <ChatMessage key={i} message={msg} />
           ))}
 
           {/* LOADING */}
@@ -188,7 +145,12 @@ export default function Home() {
 
       {/* INPUT */}
       <div className="border-t border-[#1D4E4A]/10 bg-[#F7F1E4] px-4 sm:px-6 py-5">
-        <form onSubmit={handleSubmit} className="max-w-4xl mx-auto">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            ask(input.trim());
+          }}
+          className="max-w-4xl mx-auto">
           <div className="flex gap-3">
             <input
               type="text"
@@ -225,93 +187,5 @@ export default function Home() {
         </form>
       </div>
     </div>
-  );
-}
-
-// Answers use **bold** and "- " lists. Lists read fine as text; bold does not.
-function withBold(text: string) {
-  return text
-    .split(/\*\*(.+?)\*\*/g)
-    .map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
-}
-
-function MessageBubble({ message }: { message: Message }) {
-  const isUser = message.role === 'user';
-
-  return (
-    <div className={`flex mb-6 ${isUser ? 'justify-end' : 'justify-start'}`}>
-      <div className="max-w-2xl w-full sm:w-auto">
-        <div
-          className={`rounded-2xl px-5 py-4 ${
-            isUser
-              ? 'bg-[#1D4E4A] text-white'
-              : 'bg-white border border-[#1D4E4A]/10 text-[#1A2B28]'
-          }`}
-        >
-          <div className="text-sm leading-relaxed whitespace-pre-wrap">{withBold(message.content)}</div>
-        </div>
-
-        <div className={`text-[11px] text-[#5C6F6C]/70 mt-1.5 px-1 ${isUser ? 'text-right' : ''}`}>
-          {message.timestamp}
-        </div>
-
-        {message.sources && message.sources.length > 0 && (
-          <div className="mt-4">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5C6F6C] px-1 mb-2">
-              Sources
-            </div>
-            <SourceList sources={message.sources} />
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function SourceList({ sources }: { sources: Source[] }) {
-  return (
-    <div className="space-y-2">
-      {sources.map((src, idx) => (
-        <SourceItem key={idx} source={src} index={idx} />
-      ))}
-    </div>
-  );
-}
-
-function SourceItem({ source, index }: { source: Source; index: number }) {
-  let domain = '1177.se';
-  try {
-    domain = new URL(source.url).hostname.replace('www.', '');
-  } catch {
-    // keep default
-  }
-
-  const relevancePct = Math.round(source.score * 100);
-
-  return (
-    <a
-      href={source.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex items-start gap-3 rounded-lg bg-white border border-[#1D4E4A]/10
-                 border-l-[3px] border-l-[#B8923F] pl-3.5 pr-3 py-2.5
-                 hover:border-[#1D4E4A]/25 hover:bg-[#1D4E4A]/[0.02] transition-colors
-                 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4E4A]/40"
-    >
-      <span
-        className="flex-shrink-0 mt-0.5 flex h-5 w-5 items-center justify-center rounded-full
-                   bg-[#1D4E4A]/8 text-[10px] font-semibold text-[#1D4E4A] tabular-nums"
-      >
-        {index + 1}
-      </span>
-      <span className="flex-1 min-w-0">
-        <span className="block text-xs font-medium text-[#1A2B28] group-hover:text-[#1D4E4A] transition-colors truncate">
-          {source.title}
-        </span>
-        <span className="block text-[11px] text-[#5C6F6C] mt-0.5">
-          {domain} · {relevancePct}% match
-        </span>
-      </span>
-    </a>
   );
 }

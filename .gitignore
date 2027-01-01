@@ -43,4 +43,6 @@ yarn-error.log*
 .pytest_cache/
 .coverage
 coverage/
-backend/lora/halsaveda-lora-adapter-final/adapter_model.safetensors
+
+# Model weights
+*.safetensors

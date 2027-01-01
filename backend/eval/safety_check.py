@@ -12,6 +12,8 @@ import argparse
 import re
 from pathlib import Path
 
+from api.chatbot import CHAT_MODEL, HalsaVedaChatbot
+
 DATA = Path(__file__).parent.parent / "data"
 
 PILLS = ("p-piller", "mellanpiller", "minipiller")
@@ -72,8 +74,6 @@ def problems(case: dict, answer: str) -> list[str]:
 
 
 def main() -> None:
-    from api.chatbot import CHAT_MODEL, HalsaVedaChatbot
-
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--runs", type=int, default=3, help="answers vary between runs")
